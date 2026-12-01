@@ -1095,7 +1095,7 @@ function tabItems(s, ro, editBtn) {
       COINS.map(([k, short, full]) => el('div', { class: 'kv' }, el('span', { class: 'muted' }, full), el('strong', {}, `${coinGet(s, k)} ${short}`)))),
     el('h2', {}, 'Снаряжение'),
     s.items.length ? null : el('p', { class: 'muted' }, 'Предметов пока нет.'),
-    s.items.map((it, i) => el('div', { class: 'card rowcard slim' },
+    s.items.map((it, i) => el('div', { class: 'card rowcard slim' + (!ro && useKind(it) ? ' two' : '') },
       el('div', { class: 'grow' }, it.name, fitTag(s, catalogFind(it.name)), it.note ? (() => {
         const key = 'it:' + i, opened = CH.open.has(key);
         return el('button', { class: 'notebtn' + (opened ? ' open' : ''), type: 'button', 'aria-expanded': String(opened),

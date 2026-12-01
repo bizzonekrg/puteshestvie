@@ -450,3 +450,8 @@ select {
 .artbig { width: 100%; max-height: 72vh; max-height: 72dvh; object-fit: contain; border-radius: 12px; background: #000; }
 
 .shoprow .grow.full .muted.small { display: block; -webkit-line-clamp: unset; overflow: visible; }
+
+/* вещь с кнопкой «Выпить» или «Потратить»: название на своей строке, кнопки под ним */
+.rowcard.two { flex-wrap: wrap; row-gap: 8px; }
+.rowcard.two > .grow { flex: 1 1 100%; }
+.rowcard.two > .muted.nowrap { margin-right: auto; }
