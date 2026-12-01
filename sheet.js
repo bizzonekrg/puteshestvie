@@ -665,6 +665,40 @@ function bioCard(s, ro, editBtn) {
       String(text || '').split('\n').filter((t) => t.trim() && !/^Название\s*:/i.test(t)).map((t) => el('p', {}, t.replace(/^Описание\s*:\s*/i, ''))))) : null);
 }
 
+// «История героя»: вопросы о личности персонажа и ответы игрока. Свои вопросы (например, от ведущего) можно добавлять.
+const STORY_DEFAULT = ['Почему выбрал этот путь?', 'Откуда родом и кто семья?', 'Чего хочет больше всего?', 'Чего боится?', 'Как оказался в этом отряде?'];
+function storyCard(s, ro, editBtn) {
+  const list = Array.isArray(s.story) ? s.story : STORY_DEFAULT.map((q) => ({ q, a: '' }));
+  if (ro && !list.some((x) => String(x.a || '').trim())) return null;
+  const keep = () => { if (!Array.isArray(s.story)) s.story = list; };
+  const form = (row, isNew) => openForm({
+    title: isNew ? 'Новый вопрос' : 'История героя',
+    fields: [
+      { key: 'q', label: 'Вопрос', value: row.q, hint: isNew ? 'Например, вопрос от ведущего.' : null },
+      { key: 'a', label: 'Ответ', area: true, value: row.a },
+    ],
+    onSave: (v) => {
+      if (!v.q) return;
+      keep();
+      row.q = v.q.slice(0, 200); row.a = v.a.slice(0, 4000);
+      if (isNew) s.story.push(row);
+      changed();
+    },
+    onDelete: isNew ? null : () => { keep(); s.story.splice(s.story.indexOf(row), 1); changed(); },
+    deleteText: 'Удалить вопрос',
+  });
+  const done = list.filter((x) => String(x.a || '').trim()).length;
+  const open = CH && CH.storyOpen;
+  return el('div', { class: 'card' },
+    el('div', { class: 'cardhead' }, el('div', { class: 'title' }, 'История героя'), el('p', { class: 'muted nowrap' }, `Ответов: ${done} из ${list.length}`)),
+    el('p', { class: 'muted small' }, s.cls ? `Каким вы видите героя и почему он ${s.cls.toLowerCase()}. Ответы помогают ведущему строить сюжет.` : 'Каким вы видите героя. Ответы помогают ведущему строить сюжет.'),
+    el('button', { class: 'mini wide', type: 'button', onclick: () => { CH.storyOpen = !CH.storyOpen; renderChar(); } }, open ? 'Скрыть' : 'Показать вопросы'),
+    open ? list.filter((x) => !ro || String(x.a || '').trim()).map((row) => el('div', { class: 'biopart' },
+      el('div', { class: 'cardhead' }, el('div', { class: 'label' }, row.q), editBtn('Изм.', () => form(row, false))),
+      String(row.a || '').trim() ? String(row.a).split('\n').filter((x) => x.trim()).map((x) => el('p', {}, x)) : el('p', { class: 'muted' }, 'Ответа пока нет.'))) : null,
+    open && !ro ? el('button', { class: 'btn dashed', type: 'button', onclick: () => form({ q: '', a: '' }, true) }, '+ Добавить вопрос') : null);
+}
+
 // Уровень, с которого умение работает: из таблицы класса, подкласса или из текста («С 5 уровня…»)
 function featureLevel(s, f) {
   const key = hintKey(f.name), cd = classData(s.cls);
@@ -901,7 +935,7 @@ function tabMain(s, ro, editBtn) {
       return lines.length ? el('div', { class: 'card' }, el('div', { class: 'title' }, 'Владения'), lines.map((t) => el('p', { class: 'muted' }, t))) : null;
     })(),
     polymorphCard(s, ro),
-    bioCard(s, ro, editBtn),
+    bioCard(s, ro, editBtn), storyCard(s, ro, editBtn),
     ro ? null : el('button', { class: 'btn outline', type: 'button', onclick: mainForm }, 'Изменить имя, уровень, КД'),
   ];
 }
