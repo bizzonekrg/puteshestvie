@@ -193,7 +193,7 @@ function openShop(c) {
     chips.hidden = search.hidden = mode === 'sell';
     chips.replaceChildren(...SHOP_CATS.map(([key, label]) => el('button', { class: 'chipbtn', type: 'button', 'aria-pressed': String(key === cat), onclick: () => { cat = key; draw(); } }, label)));
     const row = (it, right, dim) => el('div', { class: 'shoprow' + (dim ? ' dim' : '') },
-      el('div', { class: 'grow' }, el('div', { class: 'title' }, it.name), el('div', { class: 'muted small' }, it.kind === 'weapon' ? `${it.group} · ${it.dmg}` : it.descr), fitTag(s, it)),
+      el('div', { class: 'grow', onclick: (e) => e.currentTarget.classList.toggle('full') }, el('div', { class: 'title' }, it.name), el('div', { class: 'muted small' }, it.kind === 'weapon' ? `${it.group} · ${it.dmg}` : it.descr), fitTag(s, it)),
       el('div', { class: 'shopside' }, right));
     if (mode === 'sell') {
       const list = shopSellList(s);
