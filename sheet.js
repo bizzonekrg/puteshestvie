@@ -1374,7 +1374,8 @@ function tabMagic(s, ro, editBtn) {
         f.usesMax > 0 ? el('div', { class: 'cardhead' },
           el('p', { class: 'muted' }, `Осталось ${f.usesLeft} из ${f.usesMax}`),
           ro ? null : el('button', { class: 'mini solid', type: 'button', disabled: f.usesLeft <= 0, onclick: () => { f.usesLeft = Math.max(0, f.usesLeft - 1); changed(); } }, 'Применить')) : null,
-        opened ? f.text.split('\n').map((t) => el('p', { class: 'muted' }, t)) : null);
+        // в файлах CharBox абзацы иногда склеены («НетЭффекты», «отдых.Каждый») — разводим по строкам при показе
+        opened ? f.text.replace(/([а-яё.!?:;)»])([А-ЯЁ])/g, '$1\n$2').split('\n').filter((t) => t.trim()).map((t) => el('p', { class: 'muted' }, t)) : null);
     }),
     ro ? null : el('button', { class: 'btn dashed', type: 'button', onclick: () => featureForm({ name: '', text: '', usesMax: 0, usesLeft: 0 }, true) }, '+ Добавить умение'),
     collegeChange,
