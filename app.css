@@ -435,3 +435,7 @@ select {
 .shopside { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .price { font-size: 14px; font-weight: 700; color: var(--gold); white-space: nowrap; }
 .modal.full.fixed > .results[hidden], .chips[hidden] { display: none; }
+
+.fit { font-size: 12px; font-weight: 600; margin-top: 2px; }
+.fit.ok { color: #7FC98A; }
+.fit.no { color: var(--gold); }

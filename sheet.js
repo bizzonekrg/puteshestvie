@@ -923,7 +923,7 @@ function tabItems(s, ro, editBtn) {
     el('h2', {}, 'Снаряжение'),
     s.items.length ? null : el('p', { class: 'muted' }, 'Предметов пока нет.'),
     s.items.map((it, i) => el('div', { class: 'card rowcard slim' },
-      el('div', { class: 'grow' }, it.name, it.note ? (() => {
+      el('div', { class: 'grow' }, it.name, fitTag(s, catalogFind(it.name)), it.note ? (() => {
         const key = 'it:' + i, opened = CH.open.has(key);
         return el('button', { class: 'notebtn' + (opened ? ' open' : ''), type: 'button', 'aria-expanded': String(opened),
           onclick: () => { if (opened) CH.open.delete(key); else CH.open.add(key); renderChar(); } }, opened ? it.note : 'Описание ▾');

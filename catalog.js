@@ -219,3 +219,66 @@ function catalogLine(it) {
   if (it.kind === 'weapon') return `${it.dmg}${it.short ? ' · ' + it.short : ''} · мастерство: ${it.mastery}`;
   return `${it.group} · ${it.descr}`;
 }
+
+// ---------- подходит ли вещь персонажу ----------
+// Владения по классам — из таблиц «Основные черты» базовых правил 2024. light/medium/heavy/shield — доспехи; simple/martial — оружие.
+// martial: 'light' — только воинское со свойством «лёгкое» (монах); 'finesse' — с «фехтовальное» или «лёгкое» (плут).
+const CLASS_PROF = [
+  [/варвар/i, { armor: ['light', 'medium', 'shield'], simple: true, martial: true }],
+  [/бард/i, { armor: ['light'], simple: true }],
+  [/жрец/i, { armor: ['light', 'medium', 'shield'], simple: true }],
+  [/друид/i, { armor: ['light', 'shield'], simple: true }],
+  [/воин/i, { armor: ['light', 'medium', 'heavy', 'shield'], simple: true, martial: true }],
+  [/монах/i, { armor: [], simple: true, martial: 'light' }],
+  [/паладин/i, { armor: ['light', 'medium', 'heavy', 'shield'], simple: true, martial: true }],
+  [/следопыт/i, { armor: ['light', 'medium', 'shield'], simple: true, martial: true }],
+  [/плут/i, { armor: ['light'], simple: true, martial: 'finesse' }],
+  [/чародей/i, { armor: [], simple: true }],
+  [/колдун/i, { armor: ['light'], simple: true }],
+  [/волшебник/i, { armor: [], simple: true }],
+];
+const FOCUS_FOR = { arcane: [/волшебник|колдун|чародей/i, 'волшебника, колдуна, чародея'], druid: [/друид|следопыт/i, 'друида и следопыта'], holy: [/жрец|паладин/i, 'жреца и паладина'] };
+const ARMOR_WORD = { light: 'лёгкими доспехами', medium: 'средними доспехами', heavy: 'тяжёлыми доспехами', shield: 'щитами' };
+for (const it of CATALOG) {
+  if (it.group === 'Доспехи') it.armor = it.name === 'Щит' ? 'shield' : /^Лёгкий/.test(it.descr) ? 'light' : /^Средний/.test(it.descr) ? 'medium' : 'heavy';
+  if (it.group === 'Фокусировка') it.focus = /^Магическая/.test(it.name) ? 'arcane' : /^Фокусировка друида/.test(it.name) ? 'druid' : /^Священный/.test(it.name) ? 'holy' : null;
+}
+function catalogFind(name) {
+  const n = String(name || '').trim().toLowerCase();
+  return CATALOG.find((it) => it.name.toLowerCase() === n) || null;
+}
+// Возвращает null (пометка не нужна) или { ok, text }
+function itemFit(s, it) {
+  if (!s || !it) return null;
+  const cls = String(s.cls || '');
+  const row = CLASS_PROF.find(([re]) => re.test(cls));
+  // строки «Владения» из листа: всё, кроме языков и инструментов
+  const text = String(s.profText || '').split('\n').filter((t) => !/^\s*(?:знание\s+)?язык|^\s*инструмент/i.test(t)).join(' ').toLowerCase();
+  if (!row && !text.trim()) return null;
+  const p = row ? row[1] : { armor: [] };
+  if (it.kind === 'weapon' && /оружие/i.test(it.group || '')) {
+    const martial = /воинск/i.test(it.group);
+    const props = String(it.short || '');
+    let ok = martial ? (p.martial === true || (p.martial === 'light' && /лёгкое/.test(props)) || (p.martial === 'finesse' && /лёгкое|фехтовальное/.test(props))) : !!p.simple;
+    if (!ok && new RegExp(martial ? 'воинск' : 'прост').test(text)) ok = true;
+    if (!ok) { // оружие названо во владениях поимённо: «длинные мечи, рапиры»
+      const stem = it.name.toLowerCase().split(/\s+/).map((w) => w.slice(0, 4).replace(/[^a-zа-яё]/g, '')).filter(Boolean).join('\\S*\\s+') + '\\S*';
+      if (new RegExp('(^|[^а-яё])' + stem).test(text)) ok = true;
+    }
+    return ok ? { ok: true, text: 'Владеете' } : { ok: false, text: `Нет владения (${martial ? 'воинское' : 'простое'} оружие): к атаке не прибавляется бонус мастерства` };
+  }
+  if (it.armor) {
+    const inText = { light: /л[её]гки/, medium: /средни/, heavy: /тяж[её]л/, shield: /щит/ }[it.armor].test(text) || /все\S*\s+(?:вид\S*\s+)?доспех/.test(text) && it.armor !== 'shield';
+    if (!(p.armor.includes(it.armor) || inText)) return { ok: false, text: `Нет владения ${ARMOR_WORD[it.armor]}: помеха на проверки Силы и Ловкости, колдовать нельзя` };
+    const need = /Нужна Сила (\d+)/.exec(it.descr || '');
+    const str = s.stats ? parseInt(s.stats.str, 10) : NaN;
+    if (need && str < Number(need[1])) return { ok: false, text: `Владеете, но нужна Сила ${need[1]} (у вас ${str}): скорость −10 фт` };
+    return { ok: true, text: 'Владеете' };
+  }
+  if (it.focus) {
+    const [re, who] = FOCUS_FOR[it.focus];
+    if (!row) return null;
+    return re.test(cls) ? { ok: true, text: 'Подходит вашему классу' } : { ok: false, text: `Не для вашего класса: фокусировка ${who}` };
+  }
+  return null;
+}

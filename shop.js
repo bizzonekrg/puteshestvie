@@ -83,6 +83,12 @@ function shopSell(s, it, n) {
   return got;
 }
 
+// Пометка «Владеете» / «Нет владения…» под названием вещи
+function fitTag(s, it) {
+  const f = itemFit(s, it);
+  return f ? el('div', { class: 'fit ' + (f.ok ? 'ok' : 'no') }, f.text) : null;
+}
+
 const SHOP_CATS = [
   ['all', 'Всё', () => true],
   ['weapon', 'Оружие', (it) => it.kind === 'weapon'],
@@ -167,6 +173,7 @@ function openShop(c) {
     b2.append(el('div', { class: 'modal stack' },
       el('div', { class: 'title' }, (sell ? 'Продать: ' : 'Купить: ') + it.name),
       el('div', { class: 'field' }, el('label', { for: 'shopn' }, sell ? `Сколько штук (есть ${max})` : (it.pack > 1 ? `Сколько пачек (в пачке ${it.pack} шт.)` : 'Сколько')), qty),
+      sell ? null : fitTag(s, it),
       kv(sell ? 'Цена в лавке' : 'Цена', el('strong', {}, priceText(it.price) + (it.pack > 1 ? ` за ${it.pack} шт.` : ''))),
       kv(sell ? 'За это дадут' : 'Всего', total),
       kv('В кошельке сейчас', el('strong', {}, priceText(walletCp(s)))),
@@ -186,7 +193,7 @@ function openShop(c) {
     chips.hidden = search.hidden = mode === 'sell';
     chips.replaceChildren(...SHOP_CATS.map(([key, label]) => el('button', { class: 'chipbtn', type: 'button', 'aria-pressed': String(key === cat), onclick: () => { cat = key; draw(); } }, label)));
     const row = (it, right, dim) => el('div', { class: 'shoprow' + (dim ? ' dim' : '') },
-      el('div', { class: 'grow' }, el('div', { class: 'title' }, it.name), el('div', { class: 'muted small' }, it.kind === 'weapon' ? `${it.group} · ${it.dmg}` : it.descr)),
+      el('div', { class: 'grow' }, el('div', { class: 'title' }, it.name), el('div', { class: 'muted small' }, it.kind === 'weapon' ? `${it.group} · ${it.dmg}` : it.descr), fitTag(s, it)),
       el('div', { class: 'shopside' }, right));
     if (mode === 'sell') {
       const list = shopSellList(s);
