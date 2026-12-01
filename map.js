@@ -17,7 +17,7 @@ function openPicture(url, title) {
 function mapCard(profile, gid, canEdit) {
   const err = errorBox();
   const body = el('div', { class: 'stack' });
-  const card = el('div', { class: 'card', hidden: !canEdit }, el('div', { class: 'title' }, 'Карта местности'), body, err.node);
+  const card = el('div', { class: 'card' }, el('div', { class: 'title' }, 'Карта местности'), body, err.node);
   let st = { url: null, path: null, is_master: false };
   const input = el('input', { id: 'mapfile', type: 'file', accept: 'image/*', class: 'filehide' });
   const pick = el('label', { class: 'btn outline', for: 'mapfile' }, '');
@@ -49,7 +49,6 @@ function mapCard(profile, gid, canEdit) {
   });
   function draw() {
     const edit = canEdit && st.is_master;
-    card.hidden = !st.url && !edit;
     pick.textContent = st.url ? 'Заменить карту' : 'Загрузить карту';
     const del = edit && st.url ? el('button', { class: 'btn link', type: 'button' }, 'Убрать карту') : null;
     if (del) del.addEventListener('click', async () => {
@@ -64,7 +63,7 @@ function mapCard(profile, gid, canEdit) {
     });
     body.replaceChildren(...[
       st.url ? el('button', { class: 'mapthumb', type: 'button', 'aria-label': 'Открыть карту', onclick: () => openPicture(st.url, 'Карта местности') }, el('img', { src: st.url, alt: 'Карта местности' }))
-        : el('p', { class: 'muted' }, 'Карты пока нет. Загрузите картинку — её увидят все в группе.'),
+        : el('p', { class: 'muted' }, edit ? 'Карты пока нет. Загрузите картинку — её увидят все в группе.' : 'Ведущий ещё не загрузил карту. Когда загрузит, она появится здесь сама.'),
       st.url ? el('p', { class: 'muted small' }, 'Нажмите на карту, чтобы открыть на весь экран.') : null,
       edit ? input : null, edit ? pick : null, del].filter(Boolean));
   }
