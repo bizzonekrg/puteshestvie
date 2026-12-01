@@ -666,11 +666,14 @@ function bioCard(s, ro, editBtn) {
 }
 
 // «История героя»: вопросы о личности персонажа и ответы игрока. Свои вопросы (например, от ведущего) можно добавлять.
-const STORY_DEFAULT = ['Почему выбрал этот путь?', 'Откуда родом и кто семья?', 'Чего хочет больше всего?', 'Чего боится?', 'Как оказался в этом отряде?'];
+const STORY_DEFAULT = ['Почему выбрал этот путь?', 'Откуда родом и кто семья?', 'Чего боится?', 'Как оказался в этом отряде?'];
+// Вопросы ведущего, добавленные позже: дописываются и тем, кто уже начал отвечать (s.storyExtra — сколько из них уже в листе)
+const STORY_EXTRA = ['Промежуточная цель: чего хочет добиться в ближайшее время?', 'Великая цель: ради чего всё это?'];
 function storyCard(s, ro, editBtn) {
-  const list = Array.isArray(s.story) ? s.story : STORY_DEFAULT.map((q) => ({ q, a: '' }));
+  const fresh = STORY_EXTRA.slice(Array.isArray(s.story) ? toInt(s.storyExtra, 0) : 0).map((q) => ({ q, a: '' }));
+  const list = Array.isArray(s.story) ? (fresh.length ? s.story.concat(fresh) : s.story) : STORY_DEFAULT.map((q) => ({ q, a: '' })).concat(fresh);
   if (ro && !list.some((x) => String(x.a || '').trim())) return null;
-  const keep = () => { if (!Array.isArray(s.story)) s.story = list; };
+  const keep = () => { s.story = list; s.storyExtra = STORY_EXTRA.length; };
   const form = (row, isNew) => openForm({
     title: isNew ? 'Новый вопрос' : 'История героя',
     fields: [
