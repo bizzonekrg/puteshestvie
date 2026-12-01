@@ -672,7 +672,10 @@ const STORY_EXTRA = ['Промежуточная цель: чего хочет �
 function storyCard(s, ro, editBtn) {
   const fresh = STORY_EXTRA.slice(Array.isArray(s.story) ? toInt(s.storyExtra, 0) : 0).map((q) => ({ q, a: '' }));
   const list = Array.isArray(s.story) ? (fresh.length ? s.story.concat(fresh) : s.story) : STORY_DEFAULT.map((q) => ({ q, a: '' })).concat(fresh);
-  if (ro && !list.some((x) => String(x.a || '').trim())) return null;
+  const lore = s.lore || { text: '', arts: [] };
+  const arts = Array.isArray(lore.arts) ? lore.arts : [];
+  const hasLore = String(lore.text || '').trim() || arts.length;
+  if (ro && !hasLore && !list.some((x) => String(x.a || '').trim())) return null;
   const keep = () => { s.story = list; s.storyExtra = STORY_EXTRA.length; };
   const form = (row, isNew) => openForm({
     title: isNew ? 'Новый вопрос' : 'История героя',
@@ -699,7 +702,91 @@ function storyCard(s, ro, editBtn) {
     open ? list.filter((x) => !ro || String(x.a || '').trim()).map((row) => el('div', { class: 'biopart' },
       el('div', { class: 'cardhead' }, el('div', { class: 'label' }, row.q), editBtn('Изм.', () => form(row, false))),
       String(row.a || '').trim() ? String(row.a).split('\n').filter((x) => x.trim()).map((x) => el('p', {}, x)) : el('p', { class: 'muted' }, 'Ответа пока нет.'))) : null,
-    open && !ro ? el('button', { class: 'btn dashed', type: 'button', onclick: () => form({ q: '', a: '' }, true) }, '+ Добавить вопрос') : null);
+    open && !ro ? el('button', { class: 'btn dashed', type: 'button', onclick: () => form({ q: '', a: '' }, true) }, '+ Добавить вопрос') : null,
+    open && (!ro || hasLore) ? loreBlock(s, ro, editBtn, lore, arts) : null);
+}
+
+// «Дополнительная предыстория»: свободный текст и арты к нему (картинки лежат в хранилище Supabase, в листе — только ссылки)
+const ART_MAX = 5;
+// Уменьшить картинку из галереи до 1400 px по длинной стороне и сжать в JPEG
+function shrinkImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.naturalWidth * k)); cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      const tryQ = (q) => cv.toBlob((b) => {
+        if (!b) return reject(new Error('blob'));
+        if (b.size > 1000000 && q > 0.45) return tryQ(q - 0.15);
+        resolve(b);
+      }, 'image/jpeg', q);
+      tryQ(0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image')); };
+    img.src = url;
+  });
+}
+function loreBlock(s, ro, editBtn, lore, arts) {
+  const c = CH;
+  const err = errorBox();
+  const save = (next) => { s.lore = next; changed(); };
+  const editText = () => openForm({
+    title: 'Дополнительная предыстория',
+    fields: [{ key: 'text', label: 'Текст', area: true, value: lore.text || '', hint: 'Всё, что не поместилось в ответы: детство, важные события, знакомые.' }],
+    onSave: (v) => save({ text: v.text.slice(0, 20000), arts }),
+  });
+  const view = (art) => {
+    const back = el('div', { class: 'modal-back artview' });
+    const close = () => back.remove();
+    const del = ro ? null : el('button', { class: 'btn outline danger', type: 'button' }, 'Удалить арт');
+    if (del) del.addEventListener('click', async () => {
+      if (!window.confirm('Удалить этот арт?')) return;
+      await busy(del, 'Удаляем…', async () => {
+        await sb.storage.from('art').remove([art.path]).then(() => {}, () => {});
+        close();
+        save({ text: lore.text || '', arts: arts.filter((x) => x !== art) });
+      });
+    });
+    back.append(el('div', { class: 'modal stack full' },
+      el('img', { class: 'artbig', src: art.url, alt: 'Арт персонажа' }),
+      el('button', { class: 'btn', type: 'button', onclick: close }, 'Закрыть'), del));
+    document.body.append(back);
+  };
+  const input = el('input', { id: 'artfile', type: 'file', accept: 'image/*', class: 'filehide' });
+  const addLabel = el('label', { class: 'btn dashed', for: 'artfile' }, `+ Добавить арт (${arts.length} из ${ART_MAX})`);
+  input.addEventListener('change', async () => {
+    err.set('');
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    addLabel.textContent = 'Загружаем…';
+    try {
+      const blob = await shrinkImage(file);
+      if (blob.size > 1000000) throw new Error('big');
+      const path = `${c.profile.id}/${c.id}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const { error } = await sb.storage.from('art').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+      if (error) throw error;
+      const url = sb.storage.from('art').getPublicUrl(path).data.publicUrl;
+      if (CH !== c) return;
+      save({ text: lore.text || '', arts: arts.concat([{ path, url }]) });
+    } catch (e) {
+      addLabel.textContent = `+ Добавить арт (${arts.length} из ${ART_MAX})`;
+      err.set(e && e.message === 'image' ? 'Не получилось открыть картинку. Попробуйте другую или сделайте её снимок экрана.'
+        : e && e.message === 'big' ? 'Картинка слишком большая даже после сжатия. Попробуйте другую.'
+          : 'Не удалось загрузить арт. Проверьте интернет и попробуйте ещё раз.');
+    }
+  });
+  return el('div', { class: 'biopart' },
+    el('div', { class: 'cardhead' }, el('div', { class: 'label' }, 'Дополнительная предыстория'), editBtn('Изм.', editText)),
+    String(lore.text || '').trim() ? String(lore.text).split('\n').filter((x) => x.trim()).map((x) => el('p', {}, x)) : el('p', { class: 'muted' }, ro ? '' : 'Пока пусто. Здесь можно написать историю героя свободным текстом.'),
+    arts.length ? el('div', { class: 'artgrid' }, arts.map((a) => el('button', { class: 'artthumb', type: 'button', 'aria-label': 'Открыть арт', onclick: () => view(a) }, el('img', { src: a.url, alt: '', loading: 'lazy' })))) : null,
+    ro || arts.length >= ART_MAX ? null : [input, addLabel],
+    !ro && arts.length >= ART_MAX ? el('p', { class: 'muted small' }, `Артов уже ${ART_MAX} — это предел. Чтобы добавить новый, удалите один из старых.`) : null,
+    err.node);
 }
 
 // Уровень, с которого умение работает: из таблицы класса, подкласса или из текста («С 5 уровня…»)
