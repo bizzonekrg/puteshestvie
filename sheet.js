@@ -709,12 +709,12 @@ function storyCard(s, ro, editBtn) {
 // «Дополнительная предыстория»: свободный текст и арты к нему (картинки лежат в хранилище Supabase, в листе — только ссылки)
 const ART_MAX = 5;
 // Уменьшить картинку из галереи до 1400 px по длинной стороне и сжать в JPEG
-function shrinkImage(file) {
+function shrinkImage(file, side) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
-      const k = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+      const k = Math.min(1, (side || 1400) / Math.max(img.naturalWidth, img.naturalHeight));
       const cv = document.createElement('canvas');
       cv.width = Math.max(1, Math.round(img.naturalWidth * k)); cv.height = Math.max(1, Math.round(img.naturalHeight * k));
       cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);

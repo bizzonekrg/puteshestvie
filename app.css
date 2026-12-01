@@ -455,3 +455,10 @@ select {
 .rowcard.two { flex-wrap: wrap; row-gap: 8px; }
 .rowcard.two > .grow { flex: 1 1 100%; }
 .rowcard.two > .muted.nowrap { margin-right: auto; }
+
+/* ---------- карта местности ---------- */
+.mapthumb { padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); width: 100%; }
+.mapthumb img { width: 100%; max-height: 240px; object-fit: cover; display: block; }
+.picscroll { overflow: auto; max-height: 62vh; max-height: 62dvh; border-radius: 12px; background: #000; -webkit-overflow-scrolling: touch; }
+.picfull { display: block; min-width: 100%; max-width: none; height: auto; width: 180%; }
+a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
