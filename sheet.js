@@ -1113,6 +1113,37 @@ function tabItems(s, ro, editBtn) {
   ];
 }
 
+// ---------- «Применить» у заклинания: тратит ячейку ----------
+// Какую ячейку возьмёт заклинание уровня lvl: своего уровня, а если таких нет — самую младшую из старших. null — ячеек нет.
+function castSlot(s, lvl) {
+  const free = (s.spell.slots || []).filter((x) => x.level >= lvl && x.max - x.used > 0).sort((a, b) => a.level - b.level);
+  return free[0] || null;
+}
+function spellIsRitual(x) {
+  const h = SPELL_HINT_INDEX.get(hintKey(x.name)) || (x.en ? SPELL_HINT_INDEX.get(hintKey(x.en)) : null);
+  return !!(h && /ритуал/i.test(h.meta || ''));
+}
+function castRow(s, x) {
+  const slot = castSlot(s, x.level);
+  const ritual = spellIsRitual(x);
+  const own = (s.spell.slots || []).find((k) => k.level === x.level);
+  const spend = () => { const k = castSlot(s, x.level); if (k) { k.used += 1; changed(); } };
+  const go = () => {
+    const ask = () => {
+      if (slot.level === x.level || /колдун/i.test(s.cls || '') || window.confirm(`Ячеек ${x.level} уровня не осталось. Потратить ячейку ${slot.level} уровня?`)) spend();
+    };
+    if (!ritual) return ask();
+    openChoice(x.name, [{ value: 'slot', label: `Обычно — потратить ячейку ${slot ? slot.level : x.level} ур.` }, { value: 'ritual', label: 'Ритуалом — без ячейки, на 10 минут дольше' }].filter((o) => slot || o.value === 'ritual'),
+      (v) => { if (v === 'slot') ask(); });
+  };
+  const text = s.form ? 'В облике зверя колдовать нельзя'
+    : slot ? (slot.level === x.level ? `Ячейки ${slot.level} ур.: осталось ${slot.max - slot.used} из ${slot.max}` : `Ячеек ${x.level} ур. нет — возьмёт ячейку ${slot.level} ур. (осталось ${slot.max - slot.used})`)
+      : (own ? `Ячейки ${x.level} ур. кончились` : `Нет ячеек ${x.level} уровня и выше`) + (ritual ? ' — можно ритуалом' : '');
+  return el('div', { class: 'cardhead' },
+    el('p', { class: 'muted small' }, text),
+    el('button', { class: 'mini solid', type: 'button', disabled: !!s.form || (!slot && !ritual), onclick: go }, 'Применить'));
+}
+
 function tabMagic(s, ro, editBtn) {
   const c = CH;
   const sp = s.spell;
@@ -1205,6 +1236,7 @@ function tabMagic(s, ro, editBtn) {
           const h = SPELL_HINT_INDEX.get(hintKey(x.name)) || (x.en ? SPELL_HINT_INDEX.get(hintKey(x.en)) : null);
           return h && /ритуал/i.test(h.meta || '') ? el('div', { class: 'small muted2' }, 'ритуалом без ячейки · дольше на 10 минут') : null;
         })()), hp.btn, editBtn('Изм.', () => spellForm(x, false))),
+        ro || x.level === 0 ? null : castRow(s, x),
         hp.box));
     }
   }
