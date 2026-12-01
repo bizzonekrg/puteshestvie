@@ -219,7 +219,7 @@ async function showGroup(profile, gid) {
       memberCards,
     ],
     (d.is_master && d.master_confirmed) ? timerMasterCard(gid) : (d.is_member ? timerBar(gid) : null),
-    (d.is_member || (d.is_master && d.master_confirmed)) ? mapCard(profile, gid, !!(d.is_master && d.master_confirmed)) : null,
+    (d.is_member || (d.is_master && d.master_confirmed)) ? mapCard(profile, gid, true) : null,
     (d.is_member || (d.is_master && d.master_confirmed)) ? el('div', { class: 'card' },
       el('div', { class: 'title' }, 'Поле боя'),
       el('p', { class: 'muted' }, 'Сетка с фишками героев и врагов. Свою фишку двигает игрок, ведущий — любые.'),

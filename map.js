@@ -1,4 +1,4 @@
-// Карта местности группы: одну картинку закрепляет ведущий, видят все участники.
+// Карта местности группы: одну картинку загружает любой участник или ведущий, видят все.
 // Общие помощники: el, errorBox, busy, sb — app.js; rpcError — groups.js; shrinkImage — sheet.js. Картинки лежат в хранилище «art».
 
 // Картинка на весь экран (общий просмотр для карты)
@@ -63,7 +63,7 @@ function mapCard(profile, gid, canEdit) {
     });
     body.replaceChildren(...[
       st.url ? el('button', { class: 'mapthumb', type: 'button', 'aria-label': 'Открыть карту', onclick: () => openPicture(st.url, 'Карта местности') }, el('img', { src: st.url, alt: 'Карта местности' }))
-        : el('p', { class: 'muted' }, edit ? 'Карты пока нет. Загрузите картинку — её увидят все в группе.' : 'Ведущий ещё не загрузил карту. Когда загрузит, она появится здесь сама.'),
+        : el('p', { class: 'muted' }, edit ? 'Карты пока нет. Загрузить может любой участник — её увидят все в группе.' : 'Карты нет.'),
       st.url ? el('p', { class: 'muted small' }, 'Нажмите на карту, чтобы открыть на весь экран.') : null,
       edit ? input : null, edit ? pick : null, del].filter(Boolean));
   }
