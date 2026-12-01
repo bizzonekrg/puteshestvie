@@ -439,3 +439,6 @@ select {
 .fit { font-size: 12px; font-weight: 600; margin-top: 2px; }
 .fit.ok { color: #7FC98A; }
 .fit.no { color: var(--gold); }
+.modal .shoprow .title { font-family: inherit; font-size: 15px; font-weight: 600; }
+.shoprow { padding: 8px 12px; }
+.shoprow .mini { min-height: 36px; }
