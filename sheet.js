@@ -1432,7 +1432,8 @@ function tabGroup(c, ro) {
       el('div', { class: 'title' }, g.name),
       el('p', { class: 'muted' }, `Предводитель: ${g.leader_name || '—'} · игроков: ${g.members}`),
       el('button', { class: 'btn', type: 'button', onclick: () => go(() => showGroup(c.profile, g.id)) }, 'Открыть группу'),
-      chatButton(c.profile, g.id, null, 'btn outline', () => go(() => showChat(c.profile, g.id, () => openCharacter(c.profile, c.id, 'group')))))];
+      chatButton(c.profile, g.id, null, 'btn outline', () => go(() => showChat(c.profile, g.id, () => openCharacter(c.profile, c.id, 'group')))),
+      el('button', { class: 'btn outline', type: 'button', onclick: () => go(() => showField(c.profile, g.id, () => openCharacter(c.profile, c.id, 'group'))) }, 'Поле боя'))];
   }
   return [el('div', { class: 'card' },
     el('div', { class: 'title' }, 'Группа'),

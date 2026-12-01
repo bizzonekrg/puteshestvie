@@ -462,3 +462,22 @@ select {
 .picscroll { overflow: auto; max-height: 62vh; max-height: 62dvh; border-radius: 12px; background: #000; -webkit-overflow-scrolling: touch; }
 .picfull { display: block; min-width: 100%; max-width: none; height: auto; width: 180%; }
 a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* ---------- поле боя ---------- */
+.fieldscroll { overflow: auto; border-radius: 10px; border: 1px solid var(--line); -webkit-overflow-scrolling: touch; }
+.fieldgrid { display: grid; background: var(--bg); background-size: 100% 100%; background-repeat: no-repeat; }
+.fcell { aspect-ratio: 1 / 1; padding: 0; margin: 0; border: 1px solid #2C303A; border-radius: 0; background: var(--card); display: flex; align-items: center; justify-content: center; min-width: 0; font: inherit; }
+.fieldgrid.hasbg .fcell { background: transparent; border-color: rgba(255, 255, 255, 0.28); }
+.fcell.wall, .fieldgrid.hasbg .fcell.wall { background: #4A4F5C; }
+.fieldgrid.hasbg .fcell.wall { background: rgba(20, 22, 28, 0.78); }
+.fcell.reach, .fieldgrid.hasbg .fcell.reach { background: rgba(110, 190, 110, 0.28); }
+.ftok { display: flex; align-items: center; justify-content: center; width: 84%; aspect-ratio: 1 / 1; border-radius: 50%; font-size: 11px; font-weight: 700; line-height: 1; overflow: hidden; }
+.ftok.own { background: var(--gold); color: var(--gold-ink); }
+.ftok.pc { background: #7FB7E3; color: #15171D; }
+.ftok.npc { background: #C8554B; color: #fff; }
+.ftok.sel { box-shadow: 0 0 0 3px #fff; }
+.ftok.mini { width: 24px; flex: 0 0 24px; font-size: 10px; }
+.fieldlegend { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.fname { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.btn.small { min-height: 46px; font-size: 15px; }
+.cellwrap { display: block; position: relative; }
