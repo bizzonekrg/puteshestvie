@@ -223,6 +223,7 @@ async function showGroup(profile, gid) {
       el('div', { class: 'title' }, 'Чат группы'),
       el('p', { class: 'muted' }, 'Переписка игроков и ведущего. Можно писать на языках персонажей и бросать кости.'),
       chatButton(profile, gid)) : null,
+    (d.is_master && d.master_confirmed) ? shopMasterCard(gid) : null,
     (d.is_master && d.master_confirmed) ? el('div', { class: 'card' },
       el('div', { class: 'title' }, 'Во время игры'),
       el('p', { class: 'muted' }, 'Выдайте предмет, зелье или золото всем сразу или выбранным персонажам.'),

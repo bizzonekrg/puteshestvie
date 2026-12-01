@@ -930,6 +930,7 @@ function tabItems(s, ro, editBtn) {
       })() : null),
       el('span', { class: 'muted nowrap' }, `${it.qty} шт.`),
       editBtn('Изм.', () => itemForm(it, false)))),
+    ro ? null : el('button', { class: 'btn', type: 'button', onclick: () => openShop(CH) }, 'Лавка: купить или продать'),
     ro ? null : el('button', { class: 'btn dashed', type: 'button', onclick: () => openGiftModal((r) => {
       for (const g of r.gifts) CH.notices.push(Object.assign(applyGift(s, g), { own: true }));
       changed();
