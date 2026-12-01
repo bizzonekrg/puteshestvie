@@ -668,7 +668,7 @@ function bioCard(s, ro, editBtn) {
 // «История героя»: вопросы о личности персонажа и ответы игрока. Свои вопросы (например, от ведущего) можно добавлять.
 const STORY_DEFAULT = ['Почему выбрал этот путь?', 'Откуда родом и кто семья?', 'Чего боится?', 'Как оказался в этом отряде?'];
 // Вопросы ведущего, добавленные позже: дописываются и тем, кто уже начал отвечать (s.storyExtra — сколько из них уже в листе)
-const STORY_EXTRA = ['Промежуточная цель: чего хочет добиться в ближайшее время?', 'Великая цель: ради чего всё это?', 'Как боролся с упырями?'];
+const STORY_EXTRA = ['Промежуточная цель: чего хочет добиться в ближайшее время?', 'Великая цель: ради чего всё это?'];
 function storyCard(s, ro, editBtn) {
   const fresh = STORY_EXTRA.slice(Array.isArray(s.story) ? toInt(s.storyExtra, 0) : 0).map((q) => ({ q, a: '' }));
   const list = Array.isArray(s.story) ? (fresh.length ? s.story.concat(fresh) : s.story) : STORY_DEFAULT.map((q) => ({ q, a: '' })).concat(fresh);
