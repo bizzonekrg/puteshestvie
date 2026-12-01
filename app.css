@@ -481,3 +481,6 @@ a.btn { display: flex; align-items: center; justify-content: center; text-decora
 .fname { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
 .btn.small { min-height: 46px; font-size: 15px; }
 .cellwrap { display: block; position: relative; }
+
+.ftok.mini { width: 24px; height: 24px; min-height: 0; aspect-ratio: auto; flex: 0 0 24px; }
+.fcell { min-height: 0; }

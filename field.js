@@ -67,7 +67,7 @@ function showField(profile, gid, back) {
     if (sel && !picked) sel = null;
     const grid = el('div', { class: 'fieldgrid' + (f.bg ? ' hasbg' : '') });
     grid.style.gridTemplateColumns = `repeat(${f.cols}, 1fr)`;
-    grid.style.minWidth = (f.cols * 34) + 'px';
+    grid.style.minWidth = (f.cols * 28) + 'px'; // до 8 клеток помещается в экран телефона без прокрутки
     if (f.bg && f.bg.url) grid.style.backgroundImage = `url("${f.bg.url}")`;
     for (let y = 0; y < f.rows; y++) {
       for (let x = 0; x < f.cols; x++) {
