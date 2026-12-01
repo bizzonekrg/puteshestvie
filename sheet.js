@@ -1030,6 +1030,55 @@ function tabMain(s, ro, editBtn) {
   ];
 }
 
+// ---------- расход вещей ----------
+// 'drink' — зелье (остаётся пустая склянка), 'spend' — прочее расходуемое, null — кнопки нет
+const SPENDABLE = new Set(['рационы (1 день)', 'факел', 'свеча', 'масло (фляга)', 'кислота (склянка)', 'алхимический огонь', 'святая вода', 'яд простой',
+  'калтропы', 'шарикоподшипники', 'бумага (лист)', 'пергамент (лист)', 'хлеб (буханка)', 'сыр (головка)', 'вяленое мясо', 'эль (кружка)', 'вино (бутылка)']);
+function useKind(it) {
+  const n = String(it.name || '').trim().toLowerCase();
+  const cat = catalogFind(n);
+  if ((cat && cat.group === 'Зелье') || /^зелье(\s|$)/.test(n)) return 'drink';
+  if ((cat && cat.group === 'Боеприпасы') || SPENDABLE.has(n)) return 'spend';
+  return null;
+}
+// Сколько лечит зелье: «2к4+2» из описания в списке; null — не зелье лечения
+function potionHeal(it) {
+  const cat = catalogFind(it.name);
+  const m = /Восстанавливает\s+(\S+)\s+хитов/.exec((cat && cat.descr) || it.note || '');
+  return m ? m[1] : null;
+}
+function takeOne(s, it) {
+  const q = Math.max(1, toInt(it.qty, 1)) - 1;
+  if (q > 0) it.qty = q; else s.items.splice(s.items.indexOf(it), 1);
+}
+function useItem(s, it) {
+  if (useKind(it) === 'spend') { takeOne(s, it); changed(); return; }
+  const dice = potionHeal(it);
+  const drink = (heal) => {
+    takeOne(s, it);
+    addItem(s, 'Склянка', 1, '');
+    let sub = 'В вещах осталась пустая склянка.';
+    if (heal > 0) {
+      const was = s.hp.cur;
+      s.hp.cur = clamp(s.hp.cur + heal, 0, s.hp.max);
+      sub = `Хиты: ${was} → ${s.hp.cur} из ${s.hp.max}. ` + sub;
+    } else if (!dice) {
+      const cat = catalogFind(it.name);
+      if ((cat && cat.descr) || it.note) sub = ((cat && cat.descr) || it.note) + ' ' + sub;
+    }
+    CH.notices.push({ title: `Выпито: ${it.name}`, sub, own: true });
+    changed();
+  };
+  if (!dice) return drink(0);
+  openForm({
+    title: `Выпить: ${it.name}`,
+    fields: [{ key: 'heal', label: `Бросьте ${dice} и впишите результат`, numeric: true, value: '', fallback: 0,
+      hint: `Сайт прибавит хиты (сейчас ${s.hp.cur} из ${s.hp.max}), но не выше максимума. Оставьте пустым — хиты не изменятся, поправите сами.` }],
+    saveText: 'Выпить',
+    onSave: (v) => drink(Math.max(0, v.heal)),
+  });
+}
+
 function tabItems(s, ro, editBtn) {
   const itemForm = (it, isNew) => openForm({
     title: isNew ? 'Новый предмет' : 'Предмет',
@@ -1053,6 +1102,7 @@ function tabItems(s, ro, editBtn) {
           onclick: () => { if (opened) CH.open.delete(key); else CH.open.add(key); renderChar(); } }, opened ? it.note : 'Описание ▾');
       })() : null),
       el('span', { class: 'muted nowrap' }, `${it.qty} шт.`),
+      useKind(it) ? editBtn(useKind(it) === 'drink' ? 'Выпить' : 'Потратить', () => useItem(s, it)) : null,
       editBtn('Изм.', () => itemForm(it, false)))),
     ro ? null : el('button', { class: 'btn', type: 'button', onclick: () => openShop(CH) }, 'Лавка: купить или продать'),
     ro ? null : el('button', { class: 'btn dashed', type: 'button', onclick: () => openGiftModal((r) => {
