@@ -30,14 +30,36 @@ function aiCard(profile, gid, d) {
     const left = Math.max(0, st.limit - st.spent);
     const stop = st.is_leader ? el('button', { class: 'btn link', type: 'button' }, 'Отпустить ИИ-ведущего') : null;
     if (stop) stop.addEventListener('click', () => { if (window.confirm('Отпустить ИИ-ведущего? Игра не завершится, позвать его снова можно в любой момент.')) toggle(stop, false); });
+    // Завершение: ИИ делает последний ход — эпилог и награды, после чего группа распускается
+    const end = st.is_leader && left > 0 ? el('button', { class: 'btn outline', type: 'button' }, 'Завершить игру') : null;
+    if (end) end.addEventListener('click', () => {
+      if (!window.confirm('Завершить игру? ИИ напишет эпилог и сам выдаст героям награды. После этого группа распустится.')) return;
+      busy(end, 'Ведущий подводит итоги…', async () => {
+        err.set('');
+        const { error } = await sb.rpc('ai_final', { p_group: gid, p_on: true });
+        if (error) return err.set(rpcError(error));
+        let text = '', done = false;
+        try {
+          const { data, error: e2 } = await sb.functions.invoke('ai-master', { body: { group: gid } });
+          if (e2) text = 'ИИ не ответил. Проверьте интернет и попробуйте ещё раз.';
+          else if (data && data.error) text = data.error;
+          else done = !!(data && data.ok);
+        } catch (_) { text = 'ИИ не ответил. Проверьте интернет и попробуйте ещё раз.'; }
+        if (done) return route();
+        // не вышло — снимаем отметку, чтобы обычный ход не стал последним
+        await sb.rpc('ai_final', { p_group: gid, p_on: false });
+        err.set(text || 'ИИ не смог завершить игру. Попробуйте ещё раз или выдайте награды вручную.');
+      });
+    });
+    const manual = st.is_leader ? el('button', { class: end ? 'btn link' : 'btn outline', type: 'button', onclick: () => showFinish(profile, gid, d, true) },
+      end ? 'Завершить и выдать награды вручную' : 'Завершить игру и выдать награды') : null;
     body.replaceChildren(...[
       el('div', { class: 'cardhead' }, el('div', { class: 'title' }, 'Ведущий: ИИ'), el('span', { class: 'small warn nowrap' }, 'ведёт игру')),
       el('div', { class: 'kv' }, el('span', { class: 'muted' }, 'Потрачено за эту игру'), el('strong', {}, `${usd(st.spent)} из ${usd(st.limit)}`)),
       el('p', { class: 'muted small' }, left > 0 ? 'В чате: напишите, что делают герои, бросьте кости кнопкой «Кости» и нажмите «Ход ведущего».'
         : 'Лимит на эту игру исчерпан — ИИ больше не отвечает. Игру можно завершить.'),
       chatButton(profile, gid),
-      st.is_leader ? el('button', { class: 'btn outline', type: 'button', onclick: () => showFinish(profile, gid, d, true) }, 'Завершить игру и выдать награды') : null,
-      stop].filter(Boolean));
+      end, manual, stop].filter(Boolean));
   };
   sb.rpc('ai_state', { p_group: gid }).then(({ data, error }) => { if (!error && data) draw(data); });
   return card;
