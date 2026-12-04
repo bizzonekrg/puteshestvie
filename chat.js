@@ -53,6 +53,9 @@ async function showChat(profile, gid, back) {
   const bubble = (m) => {
     if (m.kind === 'sys') return el('p', { class: 'chatsys' }, m.text);
     if (m.kind === 'roll') return el('p', { class: 'chatsys roll' }, `${m.author} бросает ${m.text}`);
+    if (m.kind === 'ai') return el('div', { class: 'chatmsg ai' },
+      el('div', { class: 'chathead' }, el('strong', {}, m.author), el('span', { class: 'muted2' }, time(m.at))),
+      String(m.text || '').split('\n').filter((t) => t.trim()).map((t) => el('div', { class: 'chattext' }, t)));
     const tags = [m.is_master ? 'ведущий' : '', m.lang ? 'на языке: ' + m.lang.toLowerCase() : ''].filter(Boolean).join(' · ');
     const body = m.known ? m.text : (m.text || 'делает знаки руками');
     return el('div', { class: 'chatmsg' + (m.mine ? ' mine' : '') },
@@ -168,6 +171,7 @@ async function showChat(profile, gid, back) {
     d.can_write ? timerBar(gid) : null,
     fxBox, list,
     empty,
+    d.can_write && !d.is_master ? aiTurnBar(gid, (f) => refresh(f)) : null,
     d.can_write ? el('div', { class: 'chatbar' }, err.node,
       el('div', { class: 'chips wrap' }, langBtn, diceBtn, d.is_master ? null : skillBtn), form) : null);
   empty.textContent = d.messages.length ? '' : 'Сообщений пока нет.';

@@ -3,7 +3,8 @@
 
 // ---------- ведущий: завершение игры ----------
 
-function showFinish(profile, gid, d) {
+// ai — игру вёл ИИ-ведущий, завершает предводитель: награды те же, оценки ведущему нет
+function showFinish(profile, gid, d, ai) {
   const err = errorBox();
   const rows = (d.members || []).map((m, i) => {
     const input = (id, placeholder, numeric) => el('input', { id: id + i, type: 'text', inputmode: numeric ? 'numeric' : null, placeholder, autocomplete: 'off' });
@@ -52,12 +53,12 @@ function showFinish(profile, gid, d) {
       level_up: r.level.checked,
     }));
     await busy(submit, 'Завершаем…', async () => {
-      const { error } = await sb.rpc('finish_game', { p_group: gid, p_rewards: rewards });
+      const { error } = await sb.rpc(ai ? 'ai_finish' : 'finish_game', { p_group: gid, p_rewards: rewards });
       if (error) { err.set(rpcError(error)); return; }
       show(true,
         el('div', { class: 'card notice' },
           el('div', { class: 'title' }, 'Игра завершена'),
-          el('p', { class: 'muted' }, 'Награды выданы, группа распущена. Игроки увидят награду и поставят вам оценку при следующем входе.')),
+          el('p', { class: 'muted' }, ai ? 'Награды выданы, группа распущена. Каждый увидит свою награду при следующем входе.' : 'Награды выданы, группа распущена. Игроки увидят награду и поставят вам оценку при следующем входе.')),
         el('button', { class: 'btn', type: 'button', onclick: () => route() }, 'Готово'));
     });
   });

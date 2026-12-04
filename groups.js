@@ -214,6 +214,7 @@ async function showGroup(profile, gid) {
     err.node,
     el('div', { class: 'card tight' }, el('div', { class: 'label' }, 'Предводитель группы'), el('div', { class: 'title' }, d.leader ? d.leader.name : '—')),
     masterCard,
+    d.is_member ? aiCard(profile, gid, d) : null,
     (d.is_master && !d.master_confirmed) ? el('p', { class: 'muted' }, 'Состав группы откроется, когда предводитель подтвердит вас.') : [
       el('h2', {}, `Игроки: ${(d.members || []).length}`),
       memberCards,

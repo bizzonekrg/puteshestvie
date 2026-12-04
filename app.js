@@ -353,6 +353,7 @@ async function showAdmin(profile) {
   });
 
   const guildCard = await guildAdminBlock(profile, () => showAdmin(profile));
+  const aiBlock = await aiAdminCard();
 
   show(false,
     el('div', { class: 'head' },
@@ -360,6 +361,7 @@ async function showAdmin(profile) {
       el('p', { class: 'muted' }, 'Этот экран видит только админ сайта.')),
     err.node,
     guildCard,
+    aiBlock,
     el('h2', {}, 'Заявки на вход'),
     cards.length ? cards : (error ? null : el('div', { class: 'card' }, el('p', { class: 'muted' }, 'Новых заявок нет.'))),
     el('h1', { class: 'small', style: 'margin-top:10px' }, 'Участники'),
