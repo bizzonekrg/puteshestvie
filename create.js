@@ -320,7 +320,13 @@ function showCreate(profile) {
     return [head('Новый персонаж', 'Имя, уровень и класс. Класс определяет, что персонаж умеет.'), bar(),
       el('div', { class: 'card' },
         el('button', { class: 'btn outline', type: 'button', onclick: randomize }, w.random ? 'Другой случайный персонаж' : 'Случайный персонаж'),
-        w.random ? el('p', { class: 'warn small' }, `Выпало: ${w.random}. Имя: ${w.name}. Листайте «Дальше» — на каждом шаге можно поменять.`)
+        w.random ? el('p', { class: 'warn small' }, `Выпало: ${w.random}. Имя: ${w.name}, уровень ${w.level}.`) : null,
+        w.random ? (() => {
+          const now = el('button', { class: 'btn', type: 'button' }, 'Создать сразу');
+          now.addEventListener('click', () => createNow(now));
+          return now;
+        })() : null,
+        w.random ? el('p', { class: 'muted small' }, '«Создать сразу» — персонаж готов в одно нажатие. Или листайте «Дальше»: на каждом шаге можно поменять то, что выпало.')
           : el('p', { class: 'muted small' }, 'Сайт сам выберет класс, вид, предысторию, навыки и языки. Потом всё можно поменять.')),
       el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'wn' }, 'Имя персонажа'), name),
         select('wl', 'Уровень', Array.from({ length: 20 }, (_, i) => [String(i + 1), String(i + 1)]), String(w.level), (v) => { w.level = toInt(v, 1); }),
@@ -439,16 +445,21 @@ function showCreate(profile) {
       err.node, nav(() => go(w.classSkills.length < can ? `Выберите навыки класса: ещё ${can - w.classSkills.length}.` : w.langs.length < 2 ? `Выберите языки: ещё ${2 - w.langs.length}.` : ''))];
   }
 
+  // Записать персонажа в базу и открыть его лист
+  const createNow = (button) => busy(button, 'Создаём…', async () => {
+    if (String(w.name).trim().length < 2) return err.set('Впишите имя персонажа.');
+    const s = buildCreatedSheet(w), c = cls();
+    const { data, error } = await sb.from('characters').insert({ owner_id: profile.id, name: s.name, class_name: s.cls, species: s.species, level: s.level, sheet: s }).select('id').single();
+    if (error || !data) return err.set('Не получилось создать персонажа. Попробуйте ещё раз.');
+    await openCharacter(profile, data.id, c.cast ? 'magic' : 'main');
+  });
+
   function step6() {
     const s = buildCreatedSheet(w), c = cls();
     const kv = (a, b) => el('div', { class: 'kv' }, el('span', { class: 'muted' }, a), el('strong', {}, b));
     const tile = (a, b) => el('div', { class: 'tile' }, el('div', { class: 'label' }, a), el('div', { class: 'tval' }, b));
     const save = el('button', { class: 'btn', type: 'button' }, 'Создать персонажа');
-    save.addEventListener('click', () => busy(save, 'Создаём…', async () => {
-      const { data, error } = await sb.from('characters').insert({ owner_id: profile.id, name: s.name, class_name: s.cls, species: s.species, level: s.level, sheet: s }).select('id').single();
-      if (error || !data) return err.set('Не получилось создать персонажа. Попробуйте ещё раз.');
-      await openCharacter(profile, data.id, c.cast ? 'magic' : 'main');
-    }));
+    save.addEventListener('click', () => createNow(save));
     const todo = [];
     if (c.cast) todo.push('Выбрать заклинания: в «Магии» кнопка «+ Добавить из справочника», счётчик покажет, сколько положено.');
     if (s.level >= 3) todo.push('Выбрать подкласс: карточка появится в «Магии» над умениями.');
