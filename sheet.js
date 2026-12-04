@@ -696,7 +696,7 @@ function storyCard(s, ro, editBtn) {
   const done = list.filter((x) => String(x.a || '').trim()).length;
   const open = CH && CH.storyOpen;
   return el('div', { class: 'card' },
-    el('div', { class: 'cardhead' }, el('div', { class: 'title' }, 'История героя'), el('p', { class: 'muted nowrap' }, `Ответов: ${done} из ${list.length}`)),
+    el('div', { class: 'cardhead' }, el('div', { class: 'title nowrap' }, 'История героя'), el('p', { class: 'muted nowrap' }, `${done} из ${list.length}`)),
     el('p', { class: 'muted small' }, s.cls ? `Каким вы видите героя и почему он ${s.cls.toLowerCase()}. Ответы помогают ведущему строить сюжет.` : 'Каким вы видите героя. Ответы помогают ведущему строить сюжет.'),
     el('button', { class: 'mini wide', type: 'button', onclick: () => { CH.storyOpen = !CH.storyOpen; renderChar(); } }, open ? 'Скрыть' : 'Показать вопросы'),
     open ? list.filter((x) => !ro || String(x.a || '').trim()).map((row) => el('div', { class: 'biopart' },
