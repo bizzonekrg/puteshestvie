@@ -8,6 +8,42 @@ function fieldLabel(t) {
   return (t.name || '?').slice(0, 2);
 }
 
+// Клетки как на шахматной доске: буква столбца (без Ё, Й, Ъ, Ы, Ь) и номер ряда сверху вниз. Те же обозначения знает ИИ-ведущий.
+const FIELD_ABC = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ';
+function fieldCol(x) { return x < 28 ? FIELD_ABC[x] : FIELD_ABC[Math.floor(x / 28) - 1] + FIELD_ABC[x % 28]; }
+function fieldCell(x, y) { return fieldCol(x) + (y + 1); }
+// Сетка с буквами сверху и цифрами слева
+function fieldFrame(cols, rows, grid, cellPx) {
+  const top = el('div', { class: 'faxis top', 'aria-hidden': 'true' });
+  top.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  for (let x = 0; x < cols; x++) top.append(el('span', {}, fieldCol(x)));
+  const left = el('div', { class: 'faxis left', 'aria-hidden': 'true' });
+  left.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+  for (let y = 0; y < rows; y++) left.append(el('span', {}, String(y + 1)));
+  const frame = el('div', { class: 'fieldframe' }, el('span', { class: 'faxis corner' }), top, left, grid);
+  frame.style.minWidth = (cols * cellPx + 20) + 'px';
+  return frame;
+}
+// Снимок поля для чата: расстановка на момент хода ведущего, без нажатий
+function fieldMini(f) {
+  const walls = new Set(f.walls || []);
+  const byCell = new Map((f.tokens || []).map((t) => [t.x + ',' + t.y, t]));
+  const grid = el('div', { class: 'fieldgrid' });
+  grid.style.gridTemplateColumns = `repeat(${f.cols}, 1fr)`;
+  for (let y = 0; y < f.rows; y++) {
+    for (let x = 0; x < f.cols; x++) {
+      const key = x + ',' + y, tok = byCell.get(key);
+      const cell = el('div', { class: 'fcell' + (walls.has(key) ? ' wall' : '') });
+      if (tok) cell.append(el('span', { class: 'ftok ' + (tok.kind === 'npc' ? 'npc' : 'pc') }, fieldLabel(tok)));
+      grid.append(cell);
+    }
+  }
+  const who = (f.tokens || []).map((t) => `${t.name}${t.num ? ' ' + t.num : ''} — ${fieldCell(t.x, t.y)}`).join(' · ');
+  return el('div', { class: 'stack fieldmini' },
+    el('div', { class: 'fieldscroll', role: 'img', 'aria-label': 'Расстановка на поле боя: ' + who }, fieldFrame(f.cols, f.rows, grid, 22)),
+    el('p', { class: 'muted small' }, who));
+}
+
 function showField(profile, gid, back) {
   const err = errorBox();
   let st = null;          // { field, is_master, active, mine }
@@ -67,14 +103,13 @@ function showField(profile, gid, back) {
     if (sel && !picked) sel = null;
     const grid = el('div', { class: 'fieldgrid' + (f.bg ? ' hasbg' : '') });
     grid.style.gridTemplateColumns = `repeat(${f.cols}, 1fr)`;
-    grid.style.minWidth = (f.cols * 28) + 'px'; // до 8 клеток помещается в экран телефона без прокрутки
     if (f.bg && f.bg.url) grid.style.backgroundImage = `url("${f.bg.url}")`;
     for (let y = 0; y < f.rows; y++) {
       for (let x = 0; x < f.cols; x++) {
         const key = x + ',' + y, tok = byCell.get(key), wall = walls.has(key);
         const reach = picked && picked.kind === 'pc' && !tok && fieldFeet(picked, { x, y }) <= (picked.speed || 30);
         const cell = el('button', { class: 'fcell' + (wall ? ' wall' : '') + (reach ? ' reach' : ''), type: 'button',
-          'aria-label': tok ? tok.name + (tok.num ? ' ' + tok.num : '') : wall ? 'Стена' : `Клетка ${x + 1}, ${y + 1}` });
+          'aria-label': tok ? tok.name + (tok.num ? ' ' + tok.num : '') + ', ' + fieldCell(x, y) : wall ? 'Стена ' + fieldCell(x, y) : 'Клетка ' + fieldCell(x, y) });
         if (tok && !wallMode) {
           const own = tok.id === mine;
           cell.append(el('span', { class: 'ftok ' + (tok.kind === 'npc' ? 'npc' : own ? 'own' : 'pc') + (tok.id === sel ? ' sel' : '') }, fieldLabel(tok)));
@@ -94,16 +129,16 @@ function showField(profile, gid, back) {
       }
     }
     const keepLeft = gridBox.scrollLeft, keepTop = gridBox.scrollTop;
-    gridBox.replaceChildren(grid);
+    gridBox.replaceChildren(fieldFrame(f.cols, f.rows, grid, 28)); // до 8 клеток помещается в экран телефона без прокрутки
     gridBox.scrollLeft = keepLeft; gridBox.scrollTop = keepTop;
 
     info.textContent = !st.active ? 'Игра завершена — поле только для просмотра.'
       : wallMode ? 'Нажимайте клетки: стена ставится и снимается. Потом «Готово».'
         : picked ? (picked.kind === 'pc' ? `Выбрано: ${picked.name}. Зелёные клетки — куда хватает скорости (${picked.speed || 30} фт). Нажмите клетку, чтобы перейти.` : `Выбрано: ${picked.name} ${picked.num || ''}. Нажмите клетку, чтобы передвинуть.`)
           : canAll ? 'Нажмите на любую фишку, потом на клетку. 1 клетка = 5 фт.'
-            : mine ? 'Нажмите на свою фишку (золотая), потом на клетку. 1 клетка = 5 фт.' : '1 клетка = 5 фт.';
+            : mine ? 'Нажмите на свою фишку (золотая), потом на клетку. 1 клетка = 5 фт. Ведущему можно назвать клетку словами: «иду на Д4».' : '1 клетка = 5 фт.';
 
-    const names = (f.tokens || []).map((t) => el('span', { class: 'fname' }, el('span', { class: 'ftok mini ' + (t.kind === 'npc' ? 'npc' : t.id === mine ? 'own' : 'pc') }, fieldLabel(t)), t.name + (t.num ? ' ' + t.num : '')));
+    const names = (f.tokens || []).map((t) => el('span', { class: 'fname' }, el('span', { class: 'ftok mini ' + (t.kind === 'npc' ? 'npc' : t.id === mine ? 'own' : 'pc') }, fieldLabel(t)), t.name + (t.num ? ' ' + t.num : '') + ' · ' + fieldCell(t.x, t.y)));
     legend.replaceChildren(...names);
 
     if (!canAll) { tools.replaceChildren(); return; }

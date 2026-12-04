@@ -53,6 +53,15 @@ async function showChat(profile, gid, back) {
   const bubble = (m) => {
     if (m.kind === 'sys') return el('p', { class: 'chatsys' }, m.text);
     if (m.kind === 'roll') return el('p', { class: 'chatsys roll' }, `${m.author} бросает ${m.text}`);
+    if (m.kind === 'field') {
+      let f = null;
+      try { f = JSON.parse(m.text); } catch (_) { f = null; }
+      if (!f || !f.cols || !f.rows) return el('p', { class: 'chatsys' }, 'Ведущий обновил поле боя');
+      return el('div', { class: 'chatmsg ai' },
+        el('div', { class: 'chathead' }, el('strong', {}, 'Поле боя'), el('span', { class: 'muted2' }, time(m.at))),
+        fieldMini(f),
+        d.status === 'active' ? el('button', { class: 'btn outline small', type: 'button', onclick: () => showField(profile, gid, () => showChat(profile, gid, back)) }, 'Открыть поле боя') : null);
+    }
     if (m.kind === 'ai') return el('div', { class: 'chatmsg ai' },
       el('div', { class: 'chathead' }, el('strong', {}, m.author), el('span', { class: 'muted2' }, time(m.at))),
       String(m.text || '').split('\n').filter((t) => t.trim()).map((t) => el('div', { class: 'chattext' }, t)));

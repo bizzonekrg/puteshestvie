@@ -496,3 +496,13 @@ a.btn { display: flex; align-items: center; justify-content: center; text-decora
 
 /* закреплённая верхняя строка: «Назад» всегда на экране */
 .topbar.stick { position: sticky; top: 0; z-index: 6; background: var(--bg); margin: -28px -20px 0; padding: calc(10px + env(safe-area-inset-top)) 20px 10px; border-bottom: 1px solid var(--line); }
+
+/* поле боя: буквы и цифры как на шахматной доске */
+.fieldframe { display: grid; grid-template-columns: 20px 1fr; grid-template-rows: 18px auto; }
+.faxis { display: grid; font-size: 10px; font-weight: 700; color: var(--muted, #A9ADB8); background: var(--bg); }
+.faxis span { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.faxis.top { grid-column: 2; }
+.faxis.left { grid-row: 2; grid-column: 1; position: sticky; left: 0; z-index: 1; }
+.fieldframe .fieldgrid { grid-row: 2; grid-column: 2; }
+.fieldmini .ftok { font-size: 9px; }
+.fieldmini .fcell { cursor: default; }
