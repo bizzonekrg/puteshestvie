@@ -109,13 +109,13 @@ Deno.serve(async (req: Request) => {
     };
     const user = `ПАМЯТЬ ВЕДУЩЕГО (твой конспект прошлых ходов):\n${ctx.memory || "Игра только начинается. Придумай завязку и начни приключение."}\n\n` +
       `СОСТОЯНИЕ ИГРЫ (данные сайта):\n${JSON.stringify(state)}\n\n` +
-      `ПОСЛЕДНИЕ СООБЩЕНИЯ ЧАТА (старые сверху):\n${transcript || "(пусто)"}\n\nСделай ход ведущего.`;
+      `ПОСЛЕДНИЕ СООБЩЕНИЯ ЧАТА (старые сверху):\n${transcript || "(пусто)"}\n\nСделай ход ведущего: вызови инструмент gm_turn.`;
 
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": ctx.key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
-        model: ctx.model, max_tokens: 1500,
+        model: ctx.model, max_tokens: 2500,
         system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
         tools: [TOOL], tool_choice: { type: "auto" }, // принудительный выбор инструмента эта модель не поддерживает
         messages: [{ role: "user", content: user }],
@@ -133,10 +133,15 @@ Deno.serve(async (req: Request) => {
     const out = await res.json();
     const use = (out.content || []).find((b: any) => b.type === "tool_use");
     const text = use?.input?.narration || (out.content || []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("\n");
-    if (!text || !String(text).trim()) return await fail("ИИ ответил пусто. Нажмите «Ход ведущего» ещё раз.");
     const u = out.usage || {};
     const p = PRICES[ctx.model] || PRICES["claude-sonnet-5-5"];
     const usd = ((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1] + (u.cache_creation_input_tokens || 0) * p[2] + (u.cache_read_input_tokens || 0) * p[3]) / 1e6;
+    if (!text || !String(text).trim()) {
+      console.error("empty answer", JSON.stringify(out).slice(0, 800));
+      // запрос оплачен, даже если ответ пустой: расход записываем
+      await admin.rpc("ai_commit", { p_group: group, p_user: who.user.id, p_text: "", p_actions: [], p_memory: "", p_in: u.input_tokens || 0, p_out: u.output_tokens || 0, p_usd: usd });
+      return json({ error: "ИИ ответил пусто. Нажмите «Ход ведущего» ещё раз." });
+    }
     const commit = await admin.rpc("ai_commit", {
       p_group: group, p_user: who.user.id, p_text: String(text), p_actions: Array.isArray(use?.input?.actions) ? use.input.actions : [],
       p_memory: String(use?.input?.memory || ""),
