@@ -53,6 +53,11 @@ async function showChat(profile, gid, back) {
   const bubble = (m) => {
     if (m.kind === 'sys') return el('p', { class: 'chatsys' }, m.text);
     if (m.kind === 'roll') return el('p', { class: 'chatsys roll' }, `${m.author} бросает ${m.text}`);
+    if (m.kind === 'map') {
+      const open = el('button', { class: 'btn outline small', type: 'button' }, 'Открыть карту');
+      open.addEventListener('click', () => busy(open, '…', async () => { if (!(await openGroupMap(gid))) err.set('Этой карты уже нет: её заменили или убрали.'); }));
+      return el('div', { class: 'stack' }, el('p', { class: 'chatsys' }, m.text), open);
+    }
     if (m.kind === 'field') {
       let f = null;
       try { f = JSON.parse(m.text); } catch (_) { f = null; }
