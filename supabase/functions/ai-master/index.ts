@@ -117,7 +117,7 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         model: ctx.model, max_tokens: 1500,
         system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
-        tools: [TOOL], tool_choice: { type: "tool", name: "gm_turn" },
+        tools: [TOOL], tool_choice: { type: "auto" }, // принудительный выбор инструмента эта модель не поддерживает
         messages: [{ role: "user", content: user }],
       }),
     });
