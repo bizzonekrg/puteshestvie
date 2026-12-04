@@ -149,7 +149,7 @@ function showField(profile, gid, back) {
         el('span', { class: 'cellwrap' }, bgInput, bgLabel),
         b('Размер поля', () => openForm({
           title: 'Размер поля',
-          fields: [{ key: 'cols', label: 'Клеток в ширину (5–20)', numeric: true, value: f.cols, fallback: f.cols }, { key: 'rows', label: 'Клеток в высоту (5–20)', numeric: true, value: f.rows, fallback: f.rows }],
+          fields: [{ key: 'cols', label: 'Клеток в ширину (3–40)', numeric: true, value: f.cols, fallback: f.cols }, { key: 'rows', label: 'Клеток в высоту (3–40)', numeric: true, value: f.rows, fallback: f.rows }],
           onSave: (v) => master(null, 'size', { cols: v.cols, rows: v.rows }),
         }))),
       f.bg ? b('Убрать подложку', (x) => { const old = f.bg.path; master(x, 'bg', { url: null, path: null }).then((ok) => { if (ok && old) sb.storage.from('art').remove([old]).then(() => {}, () => {}); }); }, 'btn link') : null,
