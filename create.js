@@ -249,6 +249,45 @@ function buildCreatedSheet(w) {
 
 // ---------- экраны мастера ----------
 
+// Для «Создать сразу»: случайный подкласс (если уровень позволяет) и случайные заклинания по счёту правил.
+// Общие помощники: classData, hintKey, SPELL_HINTS, SPELL_HINT_INDEX — hints.js; spellLimits, ownSpells — sheet.js; spellListCode — spellclasses.js.
+function randomFill(s) {
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const mix = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const has = (h) => s.spells.some((x) => (x.en && x.en === h.en) || hintKey(x.name) === hintKey(h.names[0]));
+  const cd = classData(s.cls);
+  if (cd && s.level >= cd.subLevel && cd.subs && cd.subs.length) {
+    const col = pick(cd.subs);
+    s.college = col.key; s.collegeAdded = [];
+    for (const [lv, n] of col.features) {
+      if (lv > s.level || s.features.some((f) => hintKey(f.name) === hintKey(n))) continue;
+      s.features.push({ name: n, text: col.name, usesMax: 0, usesLeft: 0 }); s.collegeAdded.push(n);
+    }
+    for (const [lv, n, lvl, en] of col.spells) {
+      if (lv > s.level) continue;
+      const h = SPELL_HINT_INDEX.get(hintKey(en));
+      const name = h ? cap(h.names[0]) : n;
+      if (!s.spells.some((x) => hintKey(x.name) === hintKey(name))) s.spells.push({ name, level: h ? h.level : lvl, en });
+      s.collegeAdded.push(n); if (name !== n) s.collegeAdded.push(name);
+    }
+  }
+  const lim = spellLimits(s), code = spellListCode(s);
+  if (lim && code) {
+    const pool = SPELL_HINTS.filter((h) => h && h.en && h.classes && h.classes.includes(code));
+    const add = (list, count) => { for (const h of list) { if (count <= 0) break; if (has(h)) continue; s.spells.push({ name: cap(h.names[0]), level: h.level, en: h.en }); count -= 1; } };
+    // волшебнику счёт не задан: в книге 6 заклинаний на 1 уровне и по 2 за каждый следующий
+    const total = lim.spell == null ? Math.min(30, 6 + 2 * (s.level - 1)) : lim.spell;
+    // два прохода: заклинание с именем, как у умения подкласса, в счёт не идёт — добираем ещё одно
+    for (let i = 0; i < 2 && lim.cantrip; i++) add(mix(pool.filter((h) => h.level === 0)), lim.cantrip - ownSpells(s, true).length);
+    const leveled = pool.filter((h) => h.level >= 1 && h.level <= lim.maxLv);
+    add(mix(leveled.filter((h) => h.level === 1)), Math.min(2, total - ownSpells(s, false).length)); // хотя бы два заклинания 1 уровня
+    for (let i = 0; i < 2; i++) add(mix(leveled), total - ownSpells(s, false).length);
+    s.spells.sort((p, q) => p.level - q.level);
+  }
+  return s;
+}
+
 function showCreate(profile) {
   const w = { step: 1, name: '', cls: '', level: 1, bg: '', bgMode: '21', b2: '', b1: '', customBg: '', customFeat: '', customSkills: [], bgEq: 'pack',
     species: '', speciesOpt: '', speciesSkill: '', humanFeat: '', method: 'array', base: {}, bonus: {}, classSkills: [], eq: 0, langs: [] };
@@ -326,7 +365,7 @@ function showCreate(profile) {
           now.addEventListener('click', () => createNow(now));
           return now;
         })() : null,
-        w.random ? el('p', { class: 'muted small' }, '«Создать сразу» — персонаж готов в одно нажатие. Или листайте «Дальше»: на каждом шаге можно поменять то, что выпало.')
+        w.random ? el('p', { class: 'muted small' }, '«Создать сразу» — герой готов в одно нажатие: подкласс (с 3 уровня) и заклинания сайт тоже выберет случайно. Или листайте «Дальше»: на каждом шаге можно поменять то, что выпало, а заклинания выбрать самому.')
           : el('p', { class: 'muted small' }, 'Сайт сам выберет класс, вид, предысторию, навыки и языки. Потом всё можно поменять.')),
       el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'wn' }, 'Имя персонажа'), name),
         select('wl', 'Уровень', Array.from({ length: 20 }, (_, i) => [String(i + 1), String(i + 1)]), String(w.level), (v) => { w.level = toInt(v, 1); }),
@@ -449,9 +488,11 @@ function showCreate(profile) {
   const createNow = (button) => busy(button, 'Создаём…', async () => {
     if (String(w.name).trim().length < 2) return err.set('Впишите имя персонажа.');
     const s = buildCreatedSheet(w), c = cls();
+    const quick = !!w.random && w.step === 1; // «Создать сразу»: подкласс и заклинания тоже случайные
+    if (quick) randomFill(s);
     const { data, error } = await sb.from('characters').insert({ owner_id: profile.id, name: s.name, class_name: s.cls, species: s.species, level: s.level, sheet: s }).select('id').single();
     if (error || !data) return err.set('Не получилось создать персонажа. Попробуйте ещё раз.');
-    await openCharacter(profile, data.id, c.cast ? 'magic' : 'main');
+    await openCharacter(profile, data.id, c.cast && !quick ? 'magic' : 'main');
   });
 
   function step6() {
