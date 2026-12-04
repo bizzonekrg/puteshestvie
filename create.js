@@ -290,10 +290,38 @@ function showCreate(profile) {
     if (w.b1 && w.b1 !== w.b2) w.bonus[w.b1] = 1;
   };
 
+  // «Случайный персонаж»: сайт сам выбирает класс, вид, предысторию, навыки и языки; характеристики — как советуют классу
+  const R_NAMES = ['Арден', 'Бранн', 'Велла', 'Гарет', 'Дара', 'Илвен', 'Кайра', 'Лиор', 'Мирра', 'Норд', 'Орин', 'Рейна', 'Сигрид', 'Торвальд', 'Фенн', 'Хальда', 'Эльма', 'Юстас', 'Яра', 'Зорин'];
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  const randomize = () => {
+    const c = rnd(C_CLASSES), b = rnd(C_BACKGROUNDS.filter((x) => !x.custom)), sp0 = rnd(C_SPECIES);
+    w.cls = c.name; w.eq = 0;
+    // прибавки предыстории — в те характеристики, которые классу важнее
+    const order = b.abil.slice().sort((p, q) => c.rec.indexOf(p) - c.rec.indexOf(q));
+    w.bg = b.name; w.bgMode = '21'; w.b2 = order[0]; w.b1 = order[1]; w.bgEq = 'pack';
+    w.species = sp0.name; w.speciesOpt = sp0.pick ? rnd(sp0.pick.opts).name : '';
+    const taken = b.skills.slice();
+    w.speciesSkill = sp0.skillOf || sp0.anySkill ? rnd((sp0.skillOf || ALL_SKILLS).filter((x) => !taken.includes(x))) || '' : '';
+    if (w.speciesSkill) taken.push(w.speciesSkill);
+    w.humanFeat = sp0.anyFeat ? rnd(Object.keys(C_FEATS)) : '';
+    w.method = 'array'; w.base = {}; c.rec.forEach((k, i) => { w.base[k] = STD[i]; });
+    calcBonus();
+    w.classSkills = shuffle((c.skills || ALL_SKILLS).filter((x) => !taken.includes(x))).slice(0, c.n);
+    w.langs = shuffle(CHAT_LANGS.filter((x) => x !== 'Общий' && x !== 'Язык зверей')).slice(0, 2);
+    if (String(w.name).trim().length < 2 || R_NAMES.includes(w.name)) w.name = rnd(R_NAMES);
+    w.random = `${c.name} · ${sp0.name} · ${b.name}`;
+    err.set(''); draw();
+  };
+
   function step1() {
     const name = el('input', { id: 'wn', type: 'text', placeholder: 'Как зовут персонажа', autocomplete: 'off', maxlength: '80' });
     name.value = w.name; name.addEventListener('input', () => { w.name = name.value; });
     return [head('Новый персонаж', 'Имя, уровень и класс. Класс определяет, что персонаж умеет.'), bar(),
+      el('div', { class: 'card' },
+        el('button', { class: 'btn outline', type: 'button', onclick: randomize }, w.random ? 'Другой случайный персонаж' : 'Случайный персонаж'),
+        w.random ? el('p', { class: 'warn small' }, `Выпало: ${w.random}. Имя: ${w.name}. Листайте «Дальше» — на каждом шаге можно поменять.`)
+          : el('p', { class: 'muted small' }, 'Сайт сам выберет класс, вид, предысторию, навыки и языки. Потом всё можно поменять.')),
       el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'wn' }, 'Имя персонажа'), name),
         select('wl', 'Уровень', Array.from({ length: 20 }, (_, i) => [String(i + 1), String(i + 1)]), String(w.level), (v) => { w.level = toInt(v, 1); }),
         el('p', { class: 'muted small' }, 'Новичкам обычно говорят начинать с 1 уровня. Если ведущий назвал другой, поставьте его.')),
