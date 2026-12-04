@@ -83,7 +83,7 @@ function showReward(profile, r, moreCount) {
   if (r.gold) got[r.coin || 'gp'] = toInt(got[r.coin || 'gp'], 0) + toInt(r.gold, 0);
   const gotText = coinsText(got);
   const empty = !r.xp && !gotText && !r.item && !r.level_up;
-  const accept = el('button', { class: 'btn', type: 'button' }, 'Принять награду');
+  const accept = el('button', { class: 'btn', type: 'button' }, empty ? 'Продолжить' : 'Принять награду');
   accept.addEventListener('click', async () => {
     err.set('');
     await busy(accept, 'Принимаем…', async () => {
@@ -92,6 +92,21 @@ function showReward(profile, r, moreCount) {
       await route();
     });
   });
+
+  // При завершении ничего не добавили (обычно так после игры с ИИ-ведущим: он выдаёт всё по ходу игры)
+  if (empty) {
+    return show(true,
+      el('div', { class: 'head' },
+        el('h1', { class: 'small' }, 'Игра завершена'),
+        el('p', { class: 'muted' }, `«${r.group}» · ${r.character}`)),
+      el('div', { class: 'card notice' },
+        el('p', {}, 'При завершении игры наград не добавляли.'),
+        el('p', { class: 'muted' }, 'Всё, что ведущий выдал по ходу игры — опыт, уровень, монеты, предметы, — никуда не пропало: опыт и уровень уже в листе, а предметы и монеты появятся, когда вы откроете персонажа.')),
+      moreCount > 0 ? el('p', { class: 'muted' }, `Ещё завершённых игр: ${moreCount}`) : null,
+      err.node,
+      accept,
+      el('button', { class: 'btn link', type: 'button', onclick: logout }, 'Выйти'));
+  }
 
   show(true,
     el('div', { class: 'head' },
