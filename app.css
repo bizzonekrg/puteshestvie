@@ -493,3 +493,6 @@ a.btn { display: flex; align-items: center; justify-content: center; text-decora
 .aiturn { display: flex; flex-direction: column; gap: 4px; }
 .aiturn[hidden] { display: none; }
 .aiturn .muted.small { font-size: 12px; margin: 0; }
+
+/* закреплённая верхняя строка: «Назад» всегда на экране */
+.topbar.stick { position: sticky; top: 0; z-index: 6; background: var(--bg); margin: -28px -20px 0; padding: calc(10px + env(safe-area-inset-top)) 20px 10px; border-bottom: 1px solid var(--line); }
