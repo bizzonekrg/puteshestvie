@@ -46,9 +46,9 @@ function aiCard(profile, gid, d) {
 // Кнопка «Ход ведущего» для чата. Возвращает null-карточку, пока ИИ не ведёт игру.
 function aiTurnBar(gid, refresh) {
   const err = errorBox();
-  const btn = el('button', { class: 'btn', type: 'button' }, 'Ход ведущего');
+  const btn = el('button', { class: 'btn small', type: 'button' }, 'Ход ведущего');
   const note = el('p', { class: 'muted small center' }, '');
-  const bar = el('div', { class: 'stack', hidden: true }, btn, note, err.node);
+  const bar = el('div', { class: 'aiturn', hidden: true }, err.node, btn, note);
   let st = null, thinking = false;
   const draw = () => {
     bar.hidden = !(st && st.on);
@@ -57,7 +57,7 @@ function aiTurnBar(gid, refresh) {
     btn.disabled = thinking || over || st.busy;
     btn.textContent = thinking || st.busy ? 'Ведущий думает…' : 'Ход ведущего';
     note.textContent = over ? `Лимит ${usd(st.limit)} на эту игру исчерпан — ИИ больше не отвечает.`
-      : `ИИ отвечает только по этой кнопке. Потрачено ${usd(st.spent)} из ${usd(st.limit)}.`;
+      : `Потрачено ${usd(st.spent)} из ${usd(st.limit)}`;
   };
   const load = async () => {
     const { data, error } = await sb.rpc('ai_state', { p_group: gid });

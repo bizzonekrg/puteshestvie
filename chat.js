@@ -171,8 +171,8 @@ async function showChat(profile, gid, back) {
     d.can_write ? timerBar(gid) : null,
     fxBox, list,
     empty,
-    d.can_write && !d.is_master ? aiTurnBar(gid, (f) => refresh(f)) : null,
     d.can_write ? el('div', { class: 'chatbar' }, err.node,
+      d.is_master ? null : aiTurnBar(gid, (f) => refresh(f)),
       el('div', { class: 'chips wrap' }, langBtn, diceBtn, d.is_master ? null : skillBtn), form) : null);
   empty.textContent = d.messages.length ? '' : 'Сообщений пока нет.';
   add(d.messages, true);

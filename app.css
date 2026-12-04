@@ -489,3 +489,7 @@ a.btn { display: flex; align-items: center; justify-content: center; text-decora
 .chatmsg.ai { background: #2A2618; border: 1px solid #5A4A22; }
 .chatmsg.ai .chathead strong { color: var(--gold); }
 .chatmsg.ai .chattext + .chattext { margin-top: 6px; }
+
+.aiturn { display: flex; flex-direction: column; gap: 4px; }
+.aiturn[hidden] { display: none; }
+.aiturn .muted.small { font-size: 12px; margin: 0; }
