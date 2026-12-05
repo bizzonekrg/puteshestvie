@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>КП — капитанская подготовка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#111214;color:#F3F1EC;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+#app{max-width:480px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:18px;min-height:100vh}
+h1,h2{font-family:Oswald,Inter,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;margin:0;line-height:1.15}
+h1{font-size:28px}h2{font-size:21px}
+p{margin:0}
+a{color:#F0604E}
+.logo{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:1px;color:#F0604E;font-size:22px}
+.big{font-size:60px;line-height:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:#A6A9B0}.small{font-size:14px}.xs{font-size:13px}
+.card{padding:16px;border-radius:12px;background:#1B1D21;border:1px solid #2C2F36;display:flex;flex-direction:column;gap:12px}
+.card.hot{border-color:#D4402F;background:#1F1615}
+.note{padding:12px 14px;border-radius:10px;background:#26221A;border:1px solid #5A4A22;color:#E9C46A;font-size:14px}
+.err{padding:12px 14px;border-radius:10px;background:#2A1614;border:1px solid #D4402F;color:#FFB4A8;font-size:14px}
+.ok{color:#7FD49B}
+.col{display:flex;flex-direction:column;gap:6px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.between{display:flex;justify-content:space-between;gap:10px;align-items:center}
+label{font-size:14px;color:#A6A9B0}
+input[type=text],input[type=tel],input[type=password],input[type=number],input[type=datetime-local],select{width:100%;height:50px;border-radius:10px;border:1px solid #3A3E47;background:#111214;color:#F3F1EC;font-size:16px;padding:0 14px;font-family:inherit}
+input[type=checkbox]{width:26px;height:26px;accent-color:#D4402F;margin:0;flex:none}
+.chk{display:flex;align-items:center;gap:12px;font-size:15px;color:#F3F1EC}
+button,.btn{min-height:50px;border-radius:10px;border:0;background:#D4402F;color:#fff;font-size:16px;font-weight:600;font-family:inherit;padding:0 14px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;text-align:center}
+button.ghost,.btn.ghost{background:transparent;border:1px solid #3A3E47;color:#F3F1EC;font-weight:500}
+button.line,.btn.line{background:transparent;border:1px solid #F0604E;color:#F0604E}
+button.sm,.btn.sm{min-height:44px;font-size:14px}
+button:disabled{opacity:.5}
+.file{min-height:96px;border:1px dashed #5A5F6B;background:#111214;color:#F3F1EC;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:600;font-size:15px;cursor:pointer}
+.file input{display:none}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kv>span:first-child{color:#A6A9B0}.kv>span:last-child{text-align:right}
+.timer{display:flex;justify-content:center;gap:12px;font-family:Oswald,sans-serif}
+.timer div{display:flex;flex-direction:column;align-items:center}.timer b{font-size:44px;font-weight:600;line-height:1}.timer i{font-style:normal;font-family:Inter,sans-serif;font-size:12px;color:#A6A9B0}
+.tag{align-self:flex-start;padding:5px 10px;border-radius:14px;background:#26272B;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+var SB_URL = 'https://puyrnyhpojwjtktoqmqc.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1eXJueWhwb2p3anRrdG9xbXFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM3ODIwMzQsImV4cCI6MjA5OTM1ODAzNH0.BM8P6mcZoO_tIRxneuvk7kiaFQBHJ-d1XhSRaJE8WDg';
+var S = { token: null, me: null, programs: [], view: 'login', pid: null, panel: null, admin: [], err: '', info: '', busy: false, fileName: '' };
+var ROLE = { curator: 'Куратор', organizer: 'Организатор', capcap: 'Капитан капитанов', assistant: 'Ассистент' };
+var ERR = {
+  auth: 'Сессия закончилась, войдите снова', forbidden: 'Нет прав на это действие', bad_phone: 'Проверьте номер телефона',
+  bad_pin: 'Код должен быть из 4 цифр', wrong_pin: 'Неверный код', locked: 'Слишком много попыток. Вход по этому номеру закрыт на 15 минут',
+  no_requisites: 'В этой КП ещё не указаны реквизиты', already: 'Заявка уже подана', is_staff: 'Вы в составе старших этой КП',
+  no_receipt: 'Прикрепите чек об оплате', no_cash_to: 'Напишите, кому отдали наличные', is_candidate: 'Этот человек — участник этой КП',
+  after_start: 'После старта заявки одобряют куратор или организатор', self: 'Свою роль менять нельзя', no_title: 'Напишите название КП',
+  bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Выберите роль', not_pending: 'Заявка уже рассмотрена',
+  upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
+};
+var TODO = { no_requisites: 'Реквизиты не указаны — участники не смогут оплатить', no_start: 'Не задан старт КП', no_dz_deadline: 'Не задан срок сдачи ДЗ', pending_apps: 'Есть неодобренные заявки' };
+
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function phone(p) { p = String(p || ''); return p.length === 11 ? '+7 ' + p.slice(1, 4) + ' ' + p.slice(4, 7) + ' ' + p.slice(7, 9) + ' ' + p.slice(9) : p; }
+function who(o) { return o.full_name ? esc(o.full_name) + ' · ' + phone(o.phone) : phone(o.phone); }
+function money(n) { return n == null ? '—' : Number(n).toLocaleString('ru-RU') + ' ₸'; }
+function dt(iso) { if (!iso) return 'не задано'; return new Date(iso).toLocaleString('ru-RU', { timeZone: 'Asia/Almaty', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
+function toInput(iso) { if (!iso) return ''; return new Date(Date.parse(iso) + 5 * 3600000).toISOString().slice(0, 16); }
+function fromInput(v) { return v ? v + ':00+05:00' : null; }
+function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+function checked(id) { var e = document.getElementById(id); return !!(e && e.checked); }
+function save(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+async function rpc(fn, args) {
+  var r;
+  try {
+    r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify(args || {}) });
+  } catch (e) { throw new Error('network'); }
+  var t = await r.text(), j = null;
+  try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) {
+    var m = /KAP:([a-z_]+)/.exec((j && j.message) || '');
+    var code = m ? m[1] : 'unknown';
+    if (code === 'auth') { S.token = null; save('kap_token', null); S.view = 'login'; }
+    throw new Error(code);
+  }
+  return j;
+}
+function T(extra) { var a = { p_token: S.token }; for (var k in (extra || {})) a[k] = extra[k]; return a; }
+
+async function run(fn) {
+  if (S.busy) return;
+  S.busy = true; S.err = ''; S.info = '';
+  try { await fn(); } catch (e) { S.err = ERR[e.message] || ERR.unknown; }
+  S.busy = false; render();
+}
+async function refresh() {
+  S.me = await rpc('kap_me', T());
+  S.programs = await rpc('kap_programs_list', T());
+}
+function prog() { for (var i = 0; i < S.programs.length; i++) if (S.programs[i].id === S.pid) return S.programs[i]; return null; }
+
+var A = {
+  login: function () { return run(async function () {
+    var j = await rpc('kap_login', { p_phone: val('tel'), p_pin: val('pin') });
+    if (!j.ok) throw new Error(j.error);
+    S.token = j.token; save('kap_token', j.token);
+    await refresh(); S.view = S.me.full_name ? 'home' : 'name';
+  }); },
+  saveName: function () { return run(async function () { await rpc('kap_set_name', T({ p_name: val('fio') })); await refresh(); S.view = 'home'; }); },
+  logout: function () { return run(async function () { try { await rpc('kap_logout', T()); } catch (e) {} S.token = null; save('kap_token', null); S.view = 'login'; }); },
+  home: function () { return run(async function () { await refresh(); S.view = 'home'; S.pid = null; }); },
+  openApply: function (id) { S.pid = id; S.view = 'apply'; S.err = ''; S.fileName = ''; render(); },
+  openKp: function (id) { S.pid = id; S.view = 'kp'; S.err = ''; render(); },
+  openPanel: function (id) { return run(async function () { S.pid = id; S.panel = await rpc('kap_program_panel', T({ p_program: id })); S.view = 'panel'; }); },
+  openCreate: function () { S.view = 'create'; S.err = ''; render(); },
+  openAdmin: function () { return run(async function () { S.admin = await rpc('kap_admin_list', T()); S.view = 'admin'; }); },
+  apply: function () { return run(async function () {
+    var cash = checked('cash'), path = null;
+    if (!cash) {
+      var f = document.getElementById('receipt').files[0];
+      if (!f) throw new Error('no_receipt');
+      var ext = (/\.([A-Za-z0-9]{1,5})$/.exec(f.name) || [])[1] || 'jpg';
+      path = await rpc('kap_upload_ticket', T({ p_kind: 'receipt', p_ext: ext }));
+      var up;
+      try { up = await fetch(SB_URL + '/storage/v1/object/kap/' + path, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': f.type || 'application/octet-stream' }, body: f }); } catch (e) { throw new Error('network'); }
+      if (!up.ok) throw new Error('upload');
+    }
+    await rpc('kap_apply', T({ p_program: S.pid, p_method: cash ? 'cash' : 'receipt', p_receipt_path: path, p_cash_to: cash ? val('cashto') : null, p_repeat: checked('repeat') }));
+    await refresh(); S.view = 'home';
+  }); },
+  create: function () { return run(async function () {
+    var id = await rpc('kap_program_create', T({ p_title: val('ctitle'), p_city: val('ccity'), p_start_at: fromInput(val('cstart')) }));
+    await refresh(); S.pid = id; S.panel = await rpc('kap_program_panel', T({ p_program: id })); S.view = 'panel';
+  }); },
+  reloadPanel: async function () { S.panel = await rpc('kap_program_panel', T({ p_program: S.pid })); },
+  saveSettings: function () { return run(async function () {
+    var p = S.panel.program, full = S.panel.my_role !== 'capcap';
+    await rpc('kap_program_update', T({ p_program: S.pid, p_title: full ? val('ptitle') : p.title, p_city: full ? val('pcity') : p.city, p_start_at: full ? fromInput(val('pstart')) : p.start_at, p_dz_deadline: fromInput(val('pdz')) }));
+    await A.reloadPanel(); S.info = 'Сохранено';
+  }); },
+  savePay: function () { return run(async function () {
+    await rpc('kap_program_set_payment', T({ p_program: S.pid, p_pay_to: val('payto'), p_recipient: val('payrec'), p_price: Number(String(val('price')).replace(/\s/g, '').replace(',', '.')) || null }));
+    await A.reloadPanel(); S.info = 'Реквизиты сохранены';
+  }); },
+  decide: function (id, yes) { if (yes !== '1' && !confirm('Отклонить заявку?')) return; return run(async function () { await rpc('kap_application_decide', T({ p_app: id, p_approve: yes === '1' })); await A.reloadPanel(); }); },
+  addStaff: function () { return run(async function () { await rpc('kap_staff_add', T({ p_program: S.pid, p_phone: val('stel'), p_role: val('srole') })); await A.reloadPanel(); S.info = 'Добавлен'; }); },
+  delStaff: function (id) { if (!confirm('Убрать из старших этой КП?')) return; return run(async function () { await rpc('kap_staff_remove', T({ p_program: S.pid, p_user: id })); await A.reloadPanel(); }); },
+  resetPin: function (id) { if (!confirm('Сбросить код? При следующем входе человек придумает новый.')) return; return run(async function () { await rpc('kap_pin_reset', T({ p_program: S.pid, p_user: id })); S.info = 'Код сброшен'; }); },
+  grant: function () { return run(async function () { await rpc('kap_admin_grant', T({ p_phone: val('gtel'), p_role: val('grole') })); S.admin = await rpc('kap_admin_list', T()); S.info = 'Роль выдана'; }); },
+  revoke: function (ph) { if (!confirm('Снять право создавать КП?')) return; return run(async function () { await rpc('kap_admin_revoke', T({ p_phone: ph })); S.admin = await rpc('kap_admin_list', T()); }); }
+};
+
+function head(right) { return '<div class="top"><div class="logo">КП</div><div class="small muted">' + (right || '') + '</div></div>'; }
+function msgs() { return (S.err ? '<div class="err">' + esc(S.err) + '</div>' : '') + (S.info ? '<div class="small ok">' + esc(S.info) + '</div>' : ''); }
+function back() { return '<button class="ghost sm" data-a="home">← К списку КП</button>'; }
+function dis() { return S.busy ? ' disabled' : ''; }
+
+var V = {
+  login: function () {
+    return '<div style="padding-top:36px" class="stack"><div class="logo big">КП</div><h1>Капитанская подготовка</h1>' +
+      '<p class="muted">Войдите по номеру телефона. Если вы здесь впервые, придумайте свой код из 4 цифр и запомните его.</p></div>' + msgs() +
+      '<div class="col"><label for="tel">Номер телефона</label><input id="tel" type="tel" autocomplete="tel" placeholder="+7 ___ ___ __ __"></div>' +
+      '<div class="col"><label for="pin">Код из 4 цифр</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="• • • •" style="font-size:24px;letter-spacing:10px"></div>' +
+      '<button data-a="login"' + dis() + '>Войти</button>' +
+      '<div class="card small muted">Забыли код? Обратитесь к куратору, организатору или капитану капитанов — любой из них сбросит код, и вы придумаете новый.</div>';
+  },
+  name: function () {
+    return head(phone(S.me.phone)) + '<h1>Как вас зовут</h1>' + msgs() +
+      '<div class="col"><label for="fio">Фамилия, имя, отчество</label><input id="fio" type="text" autocomplete="name"></div><button data-a="saveName"' + dis() + '>Сохранить</button>';
+  },
+  home: function () {
+    var h = head(esc(S.me.full_name || phone(S.me.phone))) + msgs();
+    if (S.me.is_admin) h += '<button class="ghost" data-a="openAdmin">Администратор: роли</button>';
+    if (S.me.is_admin || S.me.creator_role) h += '<button class="line" data-a="openCreate">Создать новую КП</button>';
+    h += '<h1>Выберите КП</h1>';
+    if (!S.programs.length) h += '<p class="muted">Пока нет ни одной КП.</p>';
+    S.programs.forEach(function (p) {
+      var c = '<div class="col" style="gap:4px"><div style="font-size:18px;font-weight:600">' + esc(p.title) + '</div><div class="small muted">' + (p.city ? esc(p.city) + ' · ' : '') + 'старт: ' + dt(p.start_at) + '</div></div>';
+      if (p.my_role) c += '<div class="tag">Вы — ' + ROLE[p.my_role].toLowerCase() + '</div><button class="line" data-a="openPanel" data-id="' + p.id + '">Открыть</button>';
+      else if (p.is_member) c += '<div class="small ok">Заявка одобрена</div><button class="line" data-a="openKp" data-id="' + p.id + '">Войти в КП</button>';
+      else if (p.app_status === 'pending') c += '<div class="note">Заявка отправлена. Ждёт одобрения куратора, организатора или капитана капитанов.</div>';
+      else if (!p.pay_to || p.price == null) c += '<div class="small muted">Приём заявок ещё не открыт.</div>';
+      else c += (p.app_status === 'rejected' ? '<div class="small muted">Заявка отклонена.</div>' : '') + '<button data-a="openApply" data-id="' + p.id + '">Подать заявку</button>';
+      h += '<div class="card">' + c + '</div>';
+    });
+    return h + '<button class="ghost sm" data-a="logout">Выйти</button>';
+  },
+  apply: function () {
+    var p = prog(); if (!p) return V.home();
+    return head(esc(p.title)) + '<h1>Заявка в КП</h1>' + msgs() +
+      '<p class="muted small">Заявку можно подать после оплаты: прикрепите чек или укажите, что оплатили наличными.</p>' +
+      '<div class="card"><div class="kv"><span>Сумма</span><span id="amt" style="font-weight:600"></span></div><div class="kv"><span>Куда платить</span><span>' + esc(p.pay_to) + '</span></div>' +
+      (p.pay_recipient ? '<div class="kv"><span>Получатель</span><span>' + esc(p.pay_recipient) + '</span></div>' : '') + '</div>' +
+      (p.repeat_auto ? '<div class="small muted">Вы проходите КП повторно — скидка 50%.</div><input id="repeat" type="checkbox" checked hidden>' :
+        '<label class="chk"><input id="repeat" type="checkbox"> Прохожу КП повторно (скидка 50%)</label>') +
+      '<label class="file"><input id="receipt" type="file" accept="image/*,application/pdf"><span id="fname">Прикрепить чек об оплате</span></label>' +
+      '<div class="xs muted" style="text-align:center">или</div>' +
+      '<label class="chk"><input id="cash" type="checkbox"> Оплатил наличными</label>' +
+      '<div class="col"><label for="cashto">Кому отдал</label><input id="cashto" type="text"></div>' +
+      '<button data-a="apply"' + dis() + '>' + (S.busy ? 'Отправляю…' : 'Подать заявку') + '</button>' + back();
+  },
+  kp: function () {
+    var p = prog(); if (!p) return V.home();
+    var h = head(esc(p.title));
+    if (p.start_at && !p.started) h += '<div class="card hot" style="align-items:center"><div class="xs" style="font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#F0604E">До старта КП</div><div class="timer" id="timer" data-t="' + esc(p.start_at) + '"></div><div class="small muted">Старт: ' + dt(p.start_at) + '</div></div>';
+    else if (p.started) h += '<div class="card hot"><div style="font-weight:600">КП стартовала ' + dt(p.start_at) + '</div></div>';
+    else h += '<div class="card"><div class="muted">Дата старта ещё не объявлена.</div></div>';
+    return h + '<h1>' + esc(p.title) + '</h1><div class="card small muted">Вы в составе КП. Следующие разделы сайта — выбор бади, ДЗ и ритуалы — откроются здесь.</div>' + back();
+  },
+  create: function () {
+    return head('Новая КП') + '<h1>Создать КП</h1>' + msgs() +
+      '<div class="col"><label for="ctitle">Название</label><input id="ctitle" type="text"></div>' +
+      '<div class="col"><label for="ccity">Город</label><input id="ccity" type="text"></div>' +
+      '<div class="col"><label for="cstart">Старт КП (время Астаны)</label><input id="cstart" type="datetime-local"></div>' +
+      '<button data-a="create"' + dis() + '>Создать</button>' + back();
+  },
+  admin: function () {
+    var h = head('Администратор сайта') + '<h1>Роли</h1>' + msgs() +
+      '<p class="small muted">Кому разрешено создавать КП. В своей КП куратор или организатор сам добавляет остальных старших.</p>' +
+      '<div class="card"><div class="col"><label for="gtel">Номер телефона</label><input id="gtel" type="tel" placeholder="+7 ___ ___ __ __"></div>' +
+      '<div class="col"><label for="grole">Роль</label><select id="grole"><option value="curator">Куратор</option><option value="organizer">Организатор</option></select></div>' +
+      '<button data-a="grant"' + dis() + '>Выдать роль</button></div><h2>Уже выданы</h2>';
+    if (!S.admin.length) h += '<p class="muted small">Пока никому.</p>';
+    S.admin.forEach(function (r) { h += '<div class="card"><div class="between"><div><div>' + who(r) + '</div><div class="small muted">' + ROLE[r.role] + '</div></div><button class="ghost sm" style="flex:none" data-a="revoke" data-id="' + esc(r.phone) + '">Снять</button></div></div>'; });
+    return h + back();
+  },
+  panel: function () {
+    var d = S.panel, p = d.program, r = d.my_role, h = head(ROLE[r] + ' · ' + esc(p.title)) + msgs();
+    if (d.todo.length) h += '<div class="note"><div class="xs" style="font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + d.todo.map(function (t) { return '<div>' + TODO[t] + '</div>'; }).join('') + '</div>';
+    if (r !== 'assistant') {
+      var full = r !== 'capcap';
+      h += '<h2>КП</h2><div class="card">' +
+        (full ? '<div class="col"><label for="ptitle">Название</label><input id="ptitle" type="text" value="' + esc(p.title) + '"></div><div class="col"><label for="pcity">Город</label><input id="pcity" type="text" value="' + esc(p.city) + '"></div><div class="col"><label for="pstart">Старт КП (время Астаны)</label><input id="pstart" type="datetime-local" value="' + toInput(p.start_at) + '"></div>'
+              : '<div class="kv"><span>Старт КП</span><span>' + dt(p.start_at) + '</span></div>') +
+        '<div class="col"><label for="pdz">Срок сдачи ДЗ (время Астаны)</label><input id="pdz" type="datetime-local" value="' + toInput(p.dz_deadline) + '"></div>' +
+        '<div class="kv"><span>Утренний ритуал</span><span>06:00 – 08:59</span></div><div class="kv"><span>Вечерний ритуал</span><span>20:00 – 22:59</span></div>' +
+        '<button data-a="saveSettings"' + dis() + '>Сохранить</button></div>';
+    }
+    h += '<h2>Реквизиты</h2>';
+    if (r === 'assistant' || r === 'organizer') h += '<div class="card"><div class="col"><label for="payto">Куда платить</label><input id="payto" type="text" placeholder="например, номер Kaspi" value="' + esc(p.pay_to) + '"></div><div class="col"><label for="payrec">Получатель</label><input id="payrec" type="text" value="' + esc(p.pay_recipient) + '"></div><div class="col"><label for="price">Сумма, ₸ (повторным — 50% автоматически)</label><input id="price" type="text" inputmode="numeric" value="' + (p.price == null ? '' : Number(p.price)) + '"></div><button data-a="savePay"' + dis() + '>Сохранить реквизиты</button></div>';
+    else h += '<div class="card"><div class="kv"><span>Сумма</span><span>' + money(p.price) + '</span></div><div class="kv"><span>Куда платить</span><span>' + (p.pay_to ? esc(p.pay_to) : 'не указано') + '</span></div><div class="xs muted">Реквизиты вносит ассистент или организатор.</div></div>';
+    function payLine(a) { return a.pay_method === 'cash' ? '<div class="small">Наличными. Кому отдал: ' + esc(a.cash_to) + '</div>' : '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + SB_URL + '/storage/v1/object/public/kap/' + esc(a.receipt_path) + '">Открыть чек</a>'; }
+    if (d.applications) {
+      h += '<h2>Заявки</h2>';
+      if (!d.applications.length) h += '<p class="muted small">Новых заявок нет.</p>';
+      d.applications.forEach(function (a) {
+        h += '<div class="card"><div class="between"><div style="font-weight:600">' + who(a) + '</div><div style="flex:none">' + money(a.amount) + '</div></div>' +
+          (a.repeat_auto ? '<div class="xs muted">Проходит повторно (сайт узнал по номеру), скидка 50%</div>' : a.repeat_claim ? '<div class="xs" style="color:#E9C46A">Отметил «прохожу повторно» — проверьте, скидка 50%</div>' : '') + payLine(a) +
+          (d.can_decide ? '<div class="row"><button class="sm" data-a="decide" data-id="' + a.id + '" data-x="1"' + dis() + '>Одобрить</button><button class="ghost sm" data-a="decide" data-id="' + a.id + '" data-x="0"' + dis() + '>Отклонить</button></div>' : '<div class="xs muted">После старта заявки одобряют куратор или организатор.</div>') + '</div>';
+      });
+      h += '<h2>Кандидаты на капитаны</h2>';
+      if (!d.members.length) h += '<p class="muted small">Пока никого.</p>';
+      d.members.forEach(function (m) { h += '<div class="card"><div style="font-weight:600">' + who(m) + '</div><button class="ghost sm" data-a="resetPin" data-id="' + m.user_id + '">Сбросить код</button></div>'; });
+    }
+    if (d.payments) {
+      h += '<h2>Оплаты</h2>';
+      if (!d.payments.length) h += '<p class="muted small">Оплат пока нет.</p>';
+      d.payments.forEach(function (a) { h += '<div class="card"><div class="between"><div style="font-weight:600">' + who(a) + '</div><div style="flex:none">' + money(a.amount) + '</div></div><div class="xs muted">' + (a.repeat ? 'повторно, скидка 50% · ' : 'первый раз · ') + (a.status === 'approved' ? 'заявка одобрена' : 'заявка ждёт') + '</div>' + payLine(a) + '</div>'; });
+    }
+    if (d.staff) {
+      h += '<h2>Старшие этой КП</h2>';
+      d.staff.forEach(function (s) { h += '<div class="card"><div class="between"><div><div>' + who(s) + '</div><div class="small muted">' + ROLE[s.role] + '</div></div>' + (r !== 'capcap' && s.user_id !== S.me.id ? '<button class="ghost sm" style="flex:none" data-a="delStaff" data-id="' + s.user_id + '">Убрать</button>' : '') + '</div></div>'; });
+      if (r !== 'capcap') h += '<div class="card"><div style="font-weight:600">Добавить старшего</div><div class="col"><label for="stel">Номер телефона</label><input id="stel" type="tel" placeholder="+7 ___ ___ __ __"></div><div class="col"><label for="srole">Роль</label><select id="srole"><option value="curator">Куратор</option><option value="organizer">Организатор</option><option value="capcap">Капитан капитанов</option><option value="assistant">Ассистент</option></select></div><button data-a="addStaff"' + dis() + '>Добавить</button></div>';
+    }
+    return h + back();
+  }
+};
+
+function updAmount() {
+  var p = prog(), e = document.getElementById('amt'); if (!p || !e) return;
+  e.textContent = money(p.repeat_auto || checked('repeat') ? Math.round(p.price * 50) / 100 : p.price);
+}
+function tick() {
+  var e = document.getElementById('timer'); if (!e) return;
+  var ms = Date.parse(e.getAttribute('data-t')) - Date.now();
+  if (ms <= 0) { A.home(); return; }
+  var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  function z(n) { return (n < 10 ? '0' : '') + n; }
+  e.innerHTML = '<div><b>' + z(d) + '</b><i>дней</i></div><div><b>' + z(h) + '</b><i>часов</i></div><div><b>' + z(m) + '</b><i>минут</i></div><div><b>' + z(ss) + '</b><i>секунд</i></div>';
+}
+function render() {
+  var keep = {};
+  ['tel', 'fio', 'cashto', 'ctitle', 'ccity', 'cstart', 'gtel', 'stel', 'payto', 'payrec', 'price', 'ptitle', 'pcity', 'pstart', 'pdz'].forEach(function (id) { var e = document.getElementById(id); if (e && S.err) keep[id] = e.value; });
+  var keepChk = {}; ['repeat', 'cash'].forEach(function (id) { var e = document.getElementById(id); if (e && S.err) keepChk[id] = e.checked; });
+  document.getElementById('app').innerHTML = (V[S.view] || V.login)();
+  for (var k in keep) { var e = document.getElementById(k); if (e) e.value = keep[k]; }
+  for (var c in keepChk) { var x = document.getElementById(c); if (x) x.checked = keepChk[c]; }
+  updAmount(); tick();
+}
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-a]'); if (!b || b.disabled) return;
+  var f = A[b.getAttribute('data-a')]; if (f) f(b.getAttribute('data-id'), b.getAttribute('data-x'));
+});
+document.addEventListener('change', function (ev) {
+  if (ev.target.id === 'repeat') updAmount();
+  if (ev.target.id === 'receipt') { var f = ev.target.files[0], n = document.getElementById('fname'); if (n) n.textContent = f ? 'Чек: ' + f.name : 'Прикрепить чек об оплате'; }
+});
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
+setInterval(tick, 1000);
+
+(async function () {
+  S.token = load('kap_token');
+  if (S.token) { try { await refresh(); S.view = S.me.full_name ? 'home' : 'name'; } catch (e) { S.token = null; S.view = 'login'; } }
+  render();
+})();
+</script>
+</body>
+</html>
