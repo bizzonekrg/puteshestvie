@@ -9,43 +9,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#0B0B0C;--card:#151516;--line:#2B2820;--line2:#3D382B;--text:#F5F1E6;--muted:#A9A396;--gold:#D4AF37;--goldt:#E6C65C;--hot:#19160C}
 *{box-sizing:border-box}
-html,body{margin:0;background:#111214;color:#F3F1EC;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
-#app{max-width:480px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:18px;min-height:100vh}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+#app{max-width:480px;margin:0 auto;padding:24px 20px 48px;display:flex;flex-direction:column;gap:18px;min-height:100vh}
 h1,h2{font-family:Oswald,Inter,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;margin:0;line-height:1.15}
 h1{font-size:28px}h2{font-size:21px}
 p{margin:0}
-a{color:#F0604E}
-.logo{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:1px;color:#F0604E;font-size:22px}
+a{color:var(--goldt)}
+.logo{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:2px;color:var(--gold);font-size:22px}
 .big{font-size:60px;line-height:1}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.muted{color:#A6A9B0}.small{font-size:14px}.xs{font-size:13px}
-.card{min-width:0;overflow:hidden;padding:16px;border-radius:12px;background:#1B1D21;border:1px solid #2C2F36;display:flex;flex-direction:column;gap:12px}
-.card.hot{border-color:#D4402F;background:#1F1615}
-.note{padding:12px 14px;border-radius:10px;background:#26221A;border:1px solid #5A4A22;color:#E9C46A;font-size:14px}
-.err{padding:12px 14px;border-radius:10px;background:#2A1614;border:1px solid #D4402F;color:#FFB4A8;font-size:14px}
-.ok{color:#7FD49B}
+.muted{color:var(--muted)}.small{font-size:14px}.xs{font-size:13px}.b{font-weight:600}
+.card{min-width:0;overflow:hidden;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.card.hot{border-color:var(--gold);background:var(--hot)}
+.note{padding:12px 14px;border-radius:10px;background:var(--hot);border:1px solid #6B5A1E;color:var(--goldt);font-size:14px}
+.err{padding:12px 14px;border-radius:10px;background:#2A1614;border:1px solid #B5483B;color:#FFB4A8;font-size:14px}
+.ok{color:#8FD6A4}
 .col{display:flex;flex-direction:column;gap:6px;min-width:0}
-input[type=datetime-local]{text-align:left;line-height:48px}
-select{background-image:linear-gradient(45deg,transparent 50%,#A6A9B0 50%),linear-gradient(135deg,#A6A9B0 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:36px}
-.stack{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .between{display:flex;justify-content:space-between;gap:10px;align-items:center}
-label{font-size:14px;color:#A6A9B0}
-input[type=text],input[type=tel],input[type=password],input[type=number],input[type=datetime-local],select{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;height:50px;border-radius:10px;border:1px solid #3A3E47;background:#111214;color:#F3F1EC;font-size:16px;padding:0 14px;font-family:inherit}
-input[type=checkbox]{width:26px;height:26px;accent-color:#D4402F;margin:0;flex:none}
-.chk{display:flex;align-items:center;gap:12px;font-size:15px;color:#F3F1EC}
-button,.btn{min-height:50px;border-radius:10px;border:0;background:#D4402F;color:#fff;font-size:16px;font-weight:600;font-family:inherit;padding:0 14px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;text-align:center}
-button.ghost,.btn.ghost{background:transparent;border:1px solid #3A3E47;color:#F3F1EC;font-weight:500}
-button.line,.btn.line{background:transparent;border:1px solid #F0604E;color:#F0604E}
+label{font-size:14px;color:var(--muted)}
+input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],input[type=datetime-local],select,textarea{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:16px;padding:0 14px;font-family:inherit}
+input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],input[type=datetime-local],select{height:50px}
+input[type=date],input[type=datetime-local]{text-align:left;line-height:48px}
+textarea{padding:12px 14px;resize:vertical;min-height:84px;line-height:1.4}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:36px}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--gold);margin:0;flex:none}
+.chk{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--text)}
+button,.btn{min-height:50px;border-radius:10px;border:0;background:var(--gold);color:#111;font-size:16px;font-weight:600;font-family:inherit;padding:0 14px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;text-align:center}
+button.ghost,.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:500}
+button.line,.btn.line{background:transparent;border:1px solid var(--gold);color:var(--goldt)}
 button.sm,.btn.sm{min-height:44px;font-size:14px}
 button:disabled{opacity:.5}
-.file{min-height:96px;border:1px dashed #5A5F6B;background:#111214;color:#F3F1EC;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:600;font-size:15px;cursor:pointer}
+.file{min-height:84px;border:1px dashed #6B6452;background:var(--bg);color:var(--text);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:600;font-size:15px;cursor:pointer}
 .file input{display:none}
-.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kv>span:first-child{color:#A6A9B0}.kv>span:last-child{text-align:right}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kv>span:first-child{color:var(--muted);flex:none}.kv>span:last-child{text-align:right;word-break:break-word}
 .timer{display:flex;justify-content:center;gap:12px;font-family:Oswald,sans-serif}
-.timer div{display:flex;flex-direction:column;align-items:center}.timer b{font-size:44px;font-weight:600;line-height:1}.timer i{font-style:normal;font-family:Inter,sans-serif;font-size:12px;color:#A6A9B0}
-.tag{align-self:flex-start;padding:5px 10px;border-radius:14px;background:#26272B;font-size:13px}
+.timer div{display:flex;flex-direction:column;align-items:center}.timer b{font-size:44px;font-weight:600;line-height:1;color:var(--goldt)}.timer i{font-style:normal;font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
+.tag{align-self:flex-start;padding:5px 10px;border-radius:14px;background:#24221C;font-size:13px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:42px;border-radius:21px;font-size:14px;padding:0 16px;background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:500}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
+img.ph{width:100%;border-radius:10px;display:block}video{width:100%;border-radius:10px;background:#000}
+.pre{white-space:pre-wrap;word-break:break-word}
 </style>
 </head>
 <body>
@@ -53,30 +60,40 @@ button:disabled{opacity:.5}
 <script>
 'use strict';
 var SB_URL = 'https://puyrnyhpojwjtktoqmqc.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1eXJueWhwb2p3anRrdG9xbXFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM3ODIwMzQsImV4cCI6MjA5OTM1ODAzNH0.BM8P6mcZoO_tIRxneuvk7kiaFQBHJ-d1XhSRaJE8WDg';
-var S = { token: null, me: null, programs: [], view: 'login', pid: null, panel: null, admin: [], err: '', info: '', busy: false, fileName: '' };
+var S = { token: null, me: null, programs: [], view: 'login', pid: null, panel: null, admin: [], err: '', info: '', busy: false, b: null, dz: null, task: null, r: null, rk: 'morning', g: null, people: [], m: null, f: null };
 var ROLE = { curator: 'Куратор', organizer: 'Организатор', capcap: 'Капитан капитанов', assistant: 'Ассистент' };
+var SCOPE = { self: 'индивидуальная ответственность', buddy: 'ответственность с бади', group: 'ответственность малой группы', team: 'общая ответственность за команду' };
 var ERR = {
   auth: 'Сессия закончилась, войдите снова', forbidden: 'Нет прав на это действие', bad_phone: 'Проверьте номер телефона',
   bad_pin: 'Код должен быть из 4 цифр', wrong_pin: 'Неверный код', locked: 'Слишком много попыток. Вход по этому номеру закрыт на 15 минут',
-  no_requisites: 'В этой КП ещё не указаны реквизиты', already: 'Заявка уже подана', is_staff: 'Вы в составе старших этой КП',
+  no_requisites: 'В этой КП ещё не указаны реквизиты', already: 'Уже отправлено', is_staff: 'Вы в составе старших этой КП',
   no_receipt: 'Прикрепите чек об оплате', no_cash_to: 'Напишите, кому отдали наличные', is_candidate: 'Этот человек — участник этой КП',
-  after_start: 'После старта заявки одобряют куратор или организатор', self: 'Свою роль менять нельзя', no_title: 'Напишите название КП',
-  bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Выберите роль', not_pending: 'Заявка уже рассмотрена',
+  after_start: 'После старта заявки одобряют куратор или организатор', self: 'С самим собой так нельзя', no_title: 'Напишите название',
+  bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
+  has_buddy: 'У одного из вас уже есть бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
+  not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 720p', has_group: 'Вы уже в малой группе',
+  group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
-var TODO = { no_requisites: 'Реквизиты не указаны — участники не смогут оплатить', no_start: 'Не задан старт КП', no_dz_deadline: 'Не задан срок сдачи ДЗ', pending_apps: 'Есть неодобренные заявки' };
+var TODO = { no_requisites: 'Реквизиты не указаны — участники не смогут оплатить', no_start: 'Не задан старт КП', no_dz_deadline: 'Не задан срок сдачи ДЗ', pending_apps: 'Есть неодобренные заявки',
+  buddy_decision: 'Участник покинул проект — решите, остаётся ли его бади', new_fails: 'Есть новые залёты', no_groups: 'Малые группы ещё не введены' };
+var ANK = [['fio', 'ФИО'], ['birth', 'Дата рождения'], ['address', 'Адрес проживания'], ['phones', 'Телефоны для связи'], ['work', 'Место работы'], ['activity', 'Род деятельности'], ['instagram', 'Instagram'], ['gmail', 'Почта Gmail']];
+var EVE = [['did', 'Что сделал?', 4], ['felt', 'Что понял / почувствовал?', 2], ['plan', 'План на завтра', 4], ['top3', 'Три приоритетные задачи', 2], ['state', 'Состояние, с которым хочешь прожить день', 2]];
 
 function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function phone(p) { p = String(p || ''); return p.length === 11 ? '+7 ' + p.slice(1, 4) + ' ' + p.slice(4, 7) + ' ' + p.slice(7, 9) + ' ' + p.slice(9) : p; }
 function who(o) { return o.full_name ? esc(o.full_name) + ' · ' + phone(o.phone) : phone(o.phone); }
 function money(n) { return n == null ? '—' : Number(n).toLocaleString('ru-RU') + ' ₸'; }
 function dt(iso) { if (!iso) return 'не задано'; return new Date(iso).toLocaleString('ru-RU', { timeZone: 'Asia/Almaty', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
+function tm(iso) { if (!iso) return '—'; return new Date(iso).toLocaleString('ru-RU', { timeZone: 'Asia/Almaty', hour: '2-digit', minute: '2-digit' }); }
 function toInput(iso) { if (!iso) return ''; return new Date(Date.parse(iso) + 5 * 3600000).toISOString().slice(0, 16); }
 function fromInput(v) { return v ? v + ':00+05:00' : null; }
 function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
 function checked(id) { var e = document.getElementById(id); return !!(e && e.checked); }
 function save(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function pub(path) { return SB_URL + '/storage/v1/object/public/kap/' + path; }
 
 async function rpc(fn, args) {
   var r;
@@ -86,7 +103,7 @@ async function rpc(fn, args) {
   var t = await r.text(), j = null;
   try { j = t ? JSON.parse(t) : null; } catch (e) {}
   if (!r.ok) {
-    var m = /KAP:([a-z_]+)/.exec((j && j.message) || '');
+    var m = /KAP:([a-z0-9_]+)/.exec((j && j.message) || '');
     var code = m ? m[1] : 'unknown';
     if (code === 'auth') { S.token = null; save('kap_token', null); S.view = 'login'; }
     throw new Error(code);
@@ -94,18 +111,35 @@ async function rpc(fn, args) {
   return j;
 }
 function T(extra) { var a = { p_token: S.token }; for (var k in (extra || {})) a[k] = extra[k]; return a; }
-
+function P(extra) { var a = T(extra); a.p_program = S.pid; return a; }
+async function upload(file, kind) {
+  if (file.size > 50 * 1024 * 1024) throw new Error('too_big');
+  var ext = (/\.([A-Za-z0-9]{1,5})$/.exec(file.name) || [])[1] || (kind === 'video' ? 'mp4' : 'jpg');
+  var path = await rpc('kap_upload_ticket', T({ p_kind: kind, p_ext: ext })), up;
+  try { up = await fetch(SB_URL + '/storage/v1/object/kap/' + path, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': file.type || 'application/octet-stream' }, body: file }); } catch (e) { throw new Error('network'); }
+  if (!up.ok) throw new Error('upload');
+  return path;
+}
 async function run(fn) {
   if (S.busy) return;
   S.busy = true; S.err = ''; S.info = '';
+  var b = document.querySelector('[data-busy]'); if (b) { b.disabled = true; b.textContent = 'Отправляю…'; }
   try { await fn(); } catch (e) { S.err = ERR[e.message] || ERR.unknown; }
   S.busy = false; render();
 }
-async function refresh() {
-  S.me = await rpc('kap_me', T());
-  S.programs = await rpc('kap_programs_list', T());
-}
+async function refresh() { S.me = await rpc('kap_me', T()); S.programs = await rpc('kap_programs_list', T()); }
 function prog() { for (var i = 0; i < S.programs.length; i++) if (S.programs[i].id === S.pid) return S.programs[i]; return null; }
+function isStaff() { var p = prog(); return !!(p && p.my_role); }
+var L = {
+  buddy: async function () { S.b = await rpc('kap_buddy_state', P()); },
+  dz: async function () { S.dz = await rpc('kap_dz_state', P()); },
+  rit: async function () { S.r = await rpc('kap_ritual_state', P({ p_kind: S.rk })); },
+  groups: async function () { S.g = await rpc('kap_groups_state', P()); },
+  people: async function () { S.people = await rpc('kap_people', P()); },
+  fails: async function () { S.f = await rpc('kap_fails_list', P()); },
+  panel: async function () { S.panel = await rpc('kap_program_panel', P()); }
+};
+function go(view, pre) { return run(async function () { if (pre) pre(); await L[view](); S.view = view; window.scrollTo(0, 0); }); }
 
 var A = {
   login: function () { return run(async function () {
@@ -118,64 +152,111 @@ var A = {
   editName: function () { S.view = 'name'; S.err = ''; render(); },
   logout: function () { return run(async function () { try { await rpc('kap_logout', T()); } catch (e) {} S.token = null; save('kap_token', null); S.view = 'login'; }); },
   home: function () { return run(async function () { await refresh(); S.view = 'home'; S.pid = null; }); },
-  openApply: function (id) { S.pid = id; S.view = 'apply'; S.err = ''; S.fileName = ''; render(); },
-  openKp: function (id) { S.pid = id; S.view = 'kp'; S.err = ''; render(); },
-  openPanel: function (id) { return run(async function () { S.pid = id; S.panel = await rpc('kap_program_panel', T({ p_program: id })); S.view = 'panel'; }); },
+  openApply: function (id) { S.pid = id; S.view = 'apply'; S.err = ''; render(); },
+  openKp: function (id) { S.pid = id; return go('buddy'); },
+  openPanel: function (id) { S.pid = id; return go('panel'); },
   openCreate: function () { S.view = 'create'; S.err = ''; render(); },
   openAdmin: function () { return run(async function () { S.admin = await rpc('kap_admin_list', T()); S.view = 'admin'; }); },
+  tab: function (v, k) { if (v === 'rit') S.rk = k; return go(v); },
   apply: function () { return run(async function () {
     var cash = checked('cash'), path = null;
-    if (!cash) {
-      var f = document.getElementById('receipt').files[0];
-      if (!f) throw new Error('no_receipt');
-      var ext = (/\.([A-Za-z0-9]{1,5})$/.exec(f.name) || [])[1] || 'jpg';
-      path = await rpc('kap_upload_ticket', T({ p_kind: 'receipt', p_ext: ext }));
-      var up;
-      try { up = await fetch(SB_URL + '/storage/v1/object/kap/' + path, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': f.type || 'application/octet-stream' }, body: f }); } catch (e) { throw new Error('network'); }
-      if (!up.ok) throw new Error('upload');
-    }
-    await rpc('kap_apply', T({ p_program: S.pid, p_method: cash ? 'cash' : 'receipt', p_receipt_path: path, p_cash_to: cash ? val('cashto') : null, p_repeat: checked('repeat') }));
+    if (!cash) { var f = document.getElementById('receipt').files[0]; if (!f) throw new Error('no_receipt'); path = await upload(f, 'receipt'); }
+    await rpc('kap_apply', P({ p_method: cash ? 'cash' : 'receipt', p_receipt_path: path, p_cash_to: cash ? val('cashto') : null, p_repeat: checked('repeat') }));
     await refresh(); S.view = 'home';
   }); },
   create: function () { return run(async function () {
-    var id = await rpc('kap_program_create', T({ p_title: val('ctitle'), p_city: val('ccity'), p_start_at: fromInput(val('cstart')) }));
-    await refresh(); S.pid = id; S.panel = await rpc('kap_program_panel', T({ p_program: id })); S.view = 'panel';
+    S.pid = await rpc('kap_program_create', T({ p_title: val('ctitle'), p_city: val('ccity'), p_start_at: fromInput(val('cstart')) }));
+    await refresh(); await L.panel(); S.view = 'panel';
   }); },
-  reloadPanel: async function () { S.panel = await rpc('kap_program_panel', T({ p_program: S.pid })); },
   saveSettings: function () { return run(async function () {
     var p = S.panel.program, full = S.panel.my_role !== 'capcap';
-    await rpc('kap_program_update', T({ p_program: S.pid, p_title: full ? val('ptitle') : p.title, p_city: full ? val('pcity') : p.city, p_start_at: full ? fromInput(val('pstart')) : p.start_at, p_dz_deadline: fromInput(val('pdz')) }));
-    await A.reloadPanel(); S.info = 'Сохранено';
+    await rpc('kap_program_update', P({ p_title: full ? val('ptitle') : p.title, p_city: full ? val('pcity') : p.city, p_start_at: full ? fromInput(val('pstart')) : p.start_at, p_dz_deadline: fromInput(val('pdz')) }));
+    await L.panel(); S.info = 'Сохранено';
   }); },
   savePay: function () { return run(async function () {
-    await rpc('kap_program_set_payment', T({ p_program: S.pid, p_pay_to: val('payto'), p_recipient: val('payrec'), p_price: Number(String(val('price')).replace(/\s/g, '').replace(',', '.')) || null }));
-    await A.reloadPanel(); S.info = 'Реквизиты сохранены';
+    await rpc('kap_program_set_payment', P({ p_pay_to: val('payto'), p_recipient: val('payrec'), p_price: Number(String(val('price')).replace(/\s/g, '').replace(',', '.')) || null }));
+    await L.panel(); S.info = 'Реквизиты сохранены';
   }); },
-  decide: function (id, yes) { if (yes !== '1' && !confirm('Отклонить заявку?')) return; return run(async function () { await rpc('kap_application_decide', T({ p_app: id, p_approve: yes === '1' })); await A.reloadPanel(); }); },
-  addStaff: function () { return run(async function () { await rpc('kap_staff_add', T({ p_program: S.pid, p_phone: val('stel'), p_role: val('srole') })); await A.reloadPanel(); S.info = 'Добавлен'; }); },
-  delStaff: function (id) { if (!confirm('Убрать из старших этой КП?')) return; return run(async function () { await rpc('kap_staff_remove', T({ p_program: S.pid, p_user: id })); await A.reloadPanel(); }); },
-  resetPin: function (id) { if (!confirm('Сбросить код? При следующем входе человек придумает новый.')) return; return run(async function () { await rpc('kap_pin_reset', T({ p_program: S.pid, p_user: id })); S.info = 'Код сброшен'; }); },
+  decide: function (id, yes) { if (yes !== '1' && !confirm('Отклонить заявку?')) return; return run(async function () { await rpc('kap_application_decide', T({ p_app: id, p_approve: yes === '1' })); await L.panel(); }); },
+  addStaff: function () { return run(async function () { await rpc('kap_staff_add', P({ p_phone: val('stel'), p_role: val('srole') })); await L.panel(); S.info = 'Добавлен'; }); },
+  delStaff: function (id) { if (!confirm('Убрать из старших этой КП?')) return; return run(async function () { await rpc('kap_staff_remove', P({ p_user: id })); await L.panel(); }); },
+  resetPin: function (id) { if (!confirm('Сбросить код? При следующем входе человек придумает новый.')) return; return run(async function () { await rpc('kap_pin_reset', P({ p_user: id })); S.info = 'Код сброшен'; }); },
+  leave: function (id) { if (!confirm('Отметить, что участник покинул проект?')) return; return run(async function () { await rpc('kap_member_leave', P({ p_user: id })); await L.panel(); }); },
+  stay: function (id, yes) { if (yes !== '1' && !confirm('Этот участник тоже уходит из проекта?')) return; return run(async function () { await rpc('kap_member_decide', P({ p_user: id, p_stay: yes === '1' })); await L.panel(); }); },
   grant: function () { return run(async function () { await rpc('kap_admin_grant', T({ p_phone: val('gtel'), p_role: val('grole') })); S.admin = await rpc('kap_admin_list', T()); S.info = 'Роль выдана'; }); },
-  revoke: function (ph) { if (!confirm('Снять право создавать КП?')) return; return run(async function () { await rpc('kap_admin_revoke', T({ p_phone: ph })); S.admin = await rpc('kap_admin_list', T()); }); }
+  revoke: function (ph) { if (!confirm('Снять право создавать КП?')) return; return run(async function () { await rpc('kap_admin_revoke', T({ p_phone: ph })); S.admin = await rpc('kap_admin_list', T()); }); },
+  propose: function (id) { return run(async function () { await rpc('kap_buddy_propose', P({ p_to: id, p_message: val('bmsg') })); await L.buddy(); S.info = 'Предложение отправлено'; }); },
+  trio: function (group, user) { return run(async function () { await rpc('kap_buddy_trio', P({ p_group: group || null, p_user: user || null, p_message: val('bmsg') })); await L.buddy(); S.info = 'Предложение отправлено'; }); },
+  answer: function (id, yes) { return run(async function () { await rpc('kap_buddy_answer', T({ p_request: id, p_accept: yes === '1' })); await L.buddy(); }); },
+  pickTask: function (id) { S.task = null; for (var i = 0; i < S.dz.tasks.length; i++) if (S.dz.tasks[i].id === id) S.task = S.dz.tasks[i]; },
+  openTask: function (id) { A.pickTask(id); S.view = 'task'; S.err = ''; S.info = ''; render(); window.scrollTo(0, 0); },
+  sendTask: function () { return run(async function () {
+    var t = S.task, data = {}, files = (t.my && t.my.files) ? t.my.files.slice() : [], i, f;
+    if (t.kind === 'anketa') { ANK.concat([['em_name'], ['em_rel'], ['em_phone']]).forEach(function (a) { data[a[0]] = val('a_' + a[0]).trim(); }); }
+    if (t.kind === 'text') data.text = val('t_text');
+    var n = t.kind === 'photos3' ? 3 : (t.kind === 'video' || t.kind === 'photo') ? 1 : 0;
+    for (i = 0; i < n; i++) { f = document.getElementById('f' + i).files[0]; if (f) files[i] = await upload(f, t.kind === 'video' ? 'video' : 'photo'); else if (files[i] === undefined) files[i] = ''; }
+    await rpc('kap_task_submit', T({ p_task: t.id, p_data: data, p_files: files }));
+    await L.dz(); A.pickTask(t.id); S.info = 'Отправлено';
+  }); },
+  addTask: function () { return run(async function () { await rpc('kap_task_save', P({ p_task: null, p_title: val('nt_title'), p_body: val('nt_body'), p_kind: val('nt_kind'), p_deadline: fromInput(val('nt_dl')), p_active: true })); await L.dz(); S.info = 'Задание добавлено'; }); },
+  offTask: function (id) { if (!confirm('Убрать это задание из ДЗ?')) return; return run(async function () { var t; S.dz.tasks.forEach(function (x) { if (x.id === id) t = x; }); await rpc('kap_task_save', P({ p_task: id, p_title: t.title, p_body: t.body, p_kind: t.kind, p_deadline: t.deadline, p_active: false })); await L.dz(); }); },
+  sendRit: function () { return run(async function () {
+    var d = {};
+    if (S.rk === 'morning') { d.called = checked('r_called'); d.text = val('r_text'); } else { EVE.forEach(function (e) { d[e[0]] = val('r_' + e[0]); }); d.match = checked('r_match'); }
+    await rpc('kap_ritual_submit', P({ p_kind: S.rk, p_data: d })); await L.rit(); S.info = 'Отчёт отправлен';
+  }); },
+  openMember: function (id) { return run(async function () { S.m = await rpc('kap_member_view', P({ p_user: id })); S.back = S.view; S.view = 'member'; window.scrollTo(0, 0); }); },
+  backTo: function () { S.view = S.back || 'people'; S.err = ''; render(); },
+  ack: function (id) { return run(async function () { await rpc('kap_fail_ack', T({ p_fail: id })); await L.fails(); }); },
+  saveGroup: function () { return run(async function () { await rpc('kap_group_save', P({ p_group: null, p_title: val('ng_title'), p_capacity: parseInt(val('ng_cap'), 10) || null })); await L.groups(); S.info = 'Группа создана'; }); },
+  gStaff: function (gid) { return run(async function () { await rpc('kap_group_staff_set', T({ p_group: gid, p_user: val('gs_' + gid), p_on: true })); await L.groups(); }); },
+  gStaffOff: function (gid, uid) { return run(async function () { await rpc('kap_group_staff_set', T({ p_group: gid, p_user: uid, p_on: false })); await L.groups(); }); },
+  gEnable: function () { return run(async function () { await rpc('kap_groups_enable', P({ p_deadline: fromInput(val('g_dl')) })); await L.groups(); S.info = 'Малые группы введены'; }); },
+  gReq: function (gid) { return run(async function () { await rpc('kap_group_request', T({ p_group: gid })); await L.groups(); S.info = 'Заявка отправлена'; }); },
+  gAns: function (id, yes) { return run(async function () { await rpc('kap_group_answer', T({ p_request: id, p_accept: yes === '1' })); await L.groups(); }); }
 };
 
 function head(right) { return '<div class="top"><div class="logo">КП</div><div class="small muted">' + (right || '') + '</div></div>'; }
 function msgs() { return (S.err ? '<div class="err">' + esc(S.err) + '</div>' : '') + (S.info ? '<div class="small ok">' + esc(S.info) + '</div>' : ''); }
 function back() { return '<button class="ghost sm" data-a="home">← К списку КП</button>'; }
 function dis() { return S.busy ? ' disabled' : ''; }
+function inp(id, label, v, type, ph) { return '<div class="col"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(v) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '></div>'; }
+function area(id, label, v, rows) { return '<div class="col"><label for="' + id + '">' + label + '</label><textarea id="' + id + '" rows="' + (rows || 3) + '">' + esc(v) + '</textarea></div>'; }
+function tabBtn(v, label, k) { var on = (S.view === v && (v !== 'rit' || S.rk === k)) || (v === 'dz' && S.view === 'task') || (v === 'people' && S.view === 'member'); return '<button class="' + (on ? 'on' : '') + '" data-a="tab" data-id="' + v + '" data-x="' + (k || '') + '">' + label + '</button>'; }
+function nav() {
+  var p = prog(), ge = isStaff() || (S.b && S.b.groups_enabled) || (S.g && S.g.enabled);
+  var h = head(esc(p ? p.title : '')) + '<div class="tabs">';
+  if (isStaff()) h += '<button data-a="openPanel" data-id="' + S.pid + '">← Панель</button>' + tabBtn('fails', 'Залёты'); else h += tabBtn('buddy', 'Бади');
+  h += tabBtn('dz', 'ДЗ') + tabBtn('rit', 'Утренние ритуалы', 'morning') + tabBtn('rit', 'Вечерние ритуалы', 'evening') + (ge ? tabBtn('groups', 'Малые группы') : '') + tabBtn('people', 'Участники КП');
+  return h + '</div>' + msgs();
+}
+function fileView(path) {
+  if (!path) return '';
+  var u = pub(esc(path));
+  if (/\.(jpg|jpeg|png|webp|gif)$/i.test(path)) return '<a href="' + u + '" target="_blank" rel="noopener"><img class="ph" src="' + u + '" alt="Фото"></a>';
+  if (/^video\//.test(path)) return '<video controls preload="metadata" src="' + u + '"></video>';
+  return '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + u + '">Открыть файл</a>';
+}
+function day(d) { return esc(String(d || '').split('-').reverse().join('.')); }
+function ritData(kind, d) {
+  d = d || {};
+  if (kind === 'morning') return '<div class="small">' + (d.called ? 'Созвонился с бади' : 'Созвон не отмечен') + '</div><div class="pre small">' + esc(d.text) + '</div>';
+  return EVE.map(function (e) { return '<div class="col"><div class="xs muted">' + e[1] + '</div><div class="pre small">' + esc(d[e[0]]) + '</div></div>'; }).join('') + '<div class="small">Сжигание спички: ' + (d.match ? 'да' : 'нет') + '</div>';
+}
 
 var V = {
   login: function () {
-    return '<div style="padding-top:36px" class="stack"><div class="logo big">КП</div><h1>Капитанская подготовка</h1>' +
-      '<p class="muted">Войдите по номеру телефона. Если вы здесь впервые, придумайте свой код из 4 цифр и запомните его.</p></div>' + msgs() +
-      '<div class="col"><label for="tel">Номер телефона</label><input id="tel" type="tel" autocomplete="tel" placeholder="+7 ___ ___ __ __"></div>' +
+    return '<div style="padding-top:36px" class="col"><div class="logo big">КП</div><h1>Капитанская подготовка</h1>' +
+      '<p class="muted" style="margin-top:8px">Войдите по номеру телефона. Если вы здесь впервые, придумайте свой код из 4 цифр и запомните его.</p></div>' + msgs() +
+      inp('tel', 'Номер телефона', '', 'tel', '+7 ___ ___ __ __') +
       '<div class="col"><label for="pin">Код из 4 цифр</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="• • • •" style="font-size:24px;letter-spacing:10px"></div>' +
       '<button data-a="login"' + dis() + '>Войти</button>' +
       '<div class="card small muted">Забыли код? Обратитесь к куратору, организатору или капитану капитанов — любой из них сбросит код, и вы придумаете новый.</div>';
   },
   name: function () {
-    return head(phone(S.me.phone)) + '<h1>Как вас зовут</h1>' + msgs() +
-      '<p class="muted small">Напишите через пробел, без запятых. Например: Иванов Иван Иванович</p><div class="col"><label for="fio">Фамилия Имя Отчество</label><input id="fio" type="text" autocomplete="name" placeholder="Иванов Иван Иванович" value="' + esc(S.me.full_name) + '"></div><button data-a="saveName"' + dis() + '>Сохранить</button>' + (S.me.full_name ? back() : '');
+    return head(phone(S.me.phone)) + '<h1>Как вас зовут</h1>' + msgs() + '<p class="muted small">Напишите через пробел, без запятых. Например: Иванов Иван Иванович</p>' +
+      inp('fio', 'Фамилия Имя Отчество', S.me.full_name, 'text', 'Иванов Иван Иванович') + '<button data-a="saveName"' + dis() + '>Сохранить</button>' + (S.me.full_name ? back() : '');
   },
   home: function () {
     var h = head(esc(S.me.full_name || phone(S.me.phone))) + msgs();
@@ -184,9 +265,9 @@ var V = {
     h += '<h1>Выберите КП</h1>';
     if (!S.programs.length) h += '<p class="muted">Пока нет ни одной КП.</p>';
     S.programs.forEach(function (p) {
-      var c = '<div class="col" style="gap:4px"><div style="font-size:18px;font-weight:600">' + esc(p.title) + '</div><div class="small muted">' + (p.city ? esc(p.city) + ' · ' : '') + 'старт: ' + dt(p.start_at) + '</div></div>';
+      var c = '<div class="col" style="gap:4px"><div class="b" style="font-size:18px">' + esc(p.title) + '</div><div class="small muted">' + (p.city ? esc(p.city) + ' · ' : '') + 'старт: ' + dt(p.start_at) + '</div></div>';
       if (p.my_role) c += '<div class="tag">Вы — ' + ROLE[p.my_role].toLowerCase() + '</div><button class="line" data-a="openPanel" data-id="' + p.id + '">Открыть</button>';
-      else if (p.is_member) c += '<div class="small ok">Заявка одобрена</div><button class="line" data-a="openKp" data-id="' + p.id + '">Войти в КП</button>';
+      else if (p.is_member) c += '<button class="line" data-a="openKp" data-id="' + p.id + '">Войти в КП</button>';
       else if (p.app_status === 'pending') c += '<div class="note">Заявка отправлена. Ждёт одобрения куратора, организатора или капитана капитанов.</div>';
       else if (!p.pay_to || p.price == null) c += '<div class="small muted">Приём заявок ещё не открыт.</div>';
       else c += (p.app_status === 'rejected' ? '<div class="small muted">Заявка отклонена.</div>' : '') + '<button data-a="openApply" data-id="' + p.id + '">Подать заявку</button>';
@@ -198,99 +279,215 @@ var V = {
     var p = prog(); if (!p) return V.home();
     return head(esc(p.title)) + '<h1>Заявка в КП</h1>' + msgs() +
       '<p class="muted small">Заявку можно подать после оплаты: прикрепите чек или укажите, что оплатили наличными.</p>' +
-      '<div class="card"><div class="kv"><span>Сумма</span><span id="amt" style="font-weight:600"></span></div><div class="kv"><span>Куда платить</span><span>' + esc(p.pay_to) + '</span></div>' +
+      '<div class="card"><div class="kv"><span>Сумма</span><span id="amt" class="b"></span></div><div class="kv"><span>Куда платить</span><span>' + esc(p.pay_to) + '</span></div>' +
       (p.pay_recipient ? '<div class="kv"><span>Получатель</span><span>' + esc(p.pay_recipient) + '</span></div>' : '') + '</div>' +
-      (p.repeat_auto ? '<div class="small muted">Вы проходите КП повторно — скидка 50%.</div><input id="repeat" type="checkbox" checked hidden>' :
-        '<label class="chk"><input id="repeat" type="checkbox"> Прохожу КП повторно (скидка 50%)</label>') +
-      '<label class="file"><input id="receipt" type="file" accept="image/*,application/pdf"><span id="fname">Прикрепить чек об оплате</span></label>' +
-      '<div class="xs muted" style="text-align:center">или</div>' +
-      '<label class="chk"><input id="cash" type="checkbox"> Оплатил наличными</label>' +
-      '<div class="col"><label for="cashto">Кому отдал</label><input id="cashto" type="text"></div>' +
-      '<button data-a="apply"' + dis() + '>' + (S.busy ? 'Отправляю…' : 'Подать заявку') + '</button>' + back();
-  },
-  kp: function () {
-    var p = prog(); if (!p) return V.home();
-    var h = head(esc(p.title));
-    if (p.start_at && !p.started) h += '<div class="card hot" style="align-items:center"><div class="xs" style="font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#F0604E">До старта КП</div><div class="timer" id="timer" data-t="' + esc(p.start_at) + '"></div><div class="small muted">Старт: ' + dt(p.start_at) + '</div></div>';
-    else if (p.started) h += '<div class="card hot"><div style="font-weight:600">КП стартовала ' + dt(p.start_at) + '</div></div>';
-    else h += '<div class="card"><div class="muted">Дата старта ещё не объявлена.</div></div>';
-    return h + '<h1>' + esc(p.title) + '</h1><div class="card small muted">Вы в составе КП. Следующие разделы сайта — выбор бади, ДЗ и ритуалы — откроются здесь.</div>' + back();
+      (p.repeat_auto ? '<div class="small muted">Вы проходите КП повторно — скидка 50%.</div><input id="repeat" type="checkbox" checked hidden>' : '<label class="chk"><input id="repeat" type="checkbox"> Прохожу КП повторно (скидка 50%)</label>') +
+      '<label class="file"><input id="receipt" data-f="Прикрепить чек об оплате" type="file" accept="image/*,application/pdf"><span>Прикрепить чек об оплате</span></label>' +
+      '<div class="xs muted" style="text-align:center">или</div><label class="chk"><input id="cash" type="checkbox"> Оплатил наличными</label>' + inp('cashto', 'Кому отдал', '') +
+      '<button data-a="apply" data-busy' + dis() + '>Подать заявку</button>' + back();
   },
   create: function () {
-    return head('Новая КП') + '<h1>Создать КП</h1>' + msgs() +
-      '<div class="col"><label for="ctitle">Название</label><input id="ctitle" type="text"></div>' +
-      '<div class="col"><label for="ccity">Город</label><input id="ccity" type="text"></div>' +
-      '<div class="col"><label for="cstart">Старт КП (время Астаны)</label><input id="cstart" type="datetime-local"></div>' +
-      '<button data-a="create"' + dis() + '>Создать</button>' + back();
+    return head('Новая КП') + '<h1>Создать КП</h1>' + msgs() + inp('ctitle', 'Название', '') + inp('ccity', 'Город', '') + inp('cstart', 'Старт КП (время Астаны)', '', 'datetime-local') + '<button data-a="create"' + dis() + '>Создать</button>' + back();
   },
   admin: function () {
-    var h = head('Администратор сайта') + '<h1>Роли</h1>' + msgs() +
-      '<p class="small muted">Кому разрешено создавать КП. В своей КП куратор или организатор сам добавляет остальных старших.</p>' +
-      '<div class="card"><div class="col"><label for="gtel">Номер телефона</label><input id="gtel" type="tel" placeholder="+7 ___ ___ __ __"></div>' +
-      '<div class="col"><label for="grole">Роль</label><select id="grole"><option value="curator">Куратор</option><option value="organizer">Организатор</option></select></div>' +
-      '<button data-a="grant"' + dis() + '>Выдать роль</button></div><h2>Уже выданы</h2>';
+    var h = head('Администратор сайта') + '<h1>Роли</h1>' + msgs() + '<p class="small muted">Кому разрешено создавать КП. В своей КП куратор или организатор сам добавляет остальных старших.</p>' +
+      '<div class="card">' + inp('gtel', 'Номер телефона', '', 'tel', '+7 ___ ___ __ __') + '<div class="col"><label for="grole">Роль</label><select id="grole"><option value="curator">Куратор</option><option value="organizer">Организатор</option></select></div><button data-a="grant"' + dis() + '>Выдать роль</button></div><h2>Уже выданы</h2>';
     if (!S.admin.length) h += '<p class="muted small">Пока никому.</p>';
     S.admin.forEach(function (r) { h += '<div class="card"><div class="between"><div><div>' + who(r) + '</div><div class="small muted">' + ROLE[r.role] + '</div></div><button class="ghost sm" style="flex:none" data-a="revoke" data-id="' + esc(r.phone) + '">Снять</button></div></div>'; });
     return h + back();
   },
   panel: function () {
     var d = S.panel, p = d.program, r = d.my_role, h = head(ROLE[r] + ' · ' + esc(p.title)) + msgs();
-    if (d.todo.length) h += '<div class="note"><div class="xs" style="font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + d.todo.map(function (t) { return '<div>' + TODO[t] + '</div>'; }).join('') + '</div>';
+    if (d.todo.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + d.todo.map(function (t) { return '<div>' + TODO[t] + '</div>'; }).join('') + '</div>';
     if (r !== 'assistant') {
+      h += '<div class="col" style="gap:8px"><button class="line" data-a="tab" data-id="fails">Залёты' + (d.fails_new ? ' · новых: ' + d.fails_new : '') + '</button><div class="row"><button class="ghost sm" data-a="tab" data-id="dz">ДЗ и задания</button><button class="ghost sm" data-a="tab" data-id="groups">Малые группы</button></div>' +
+        '<div class="row"><button class="ghost sm" data-a="tab" data-id="rit" data-x="morning">Утренние ритуалы</button><button class="ghost sm" data-a="tab" data-id="rit" data-x="evening">Вечерние ритуалы</button></div></div>';
       var full = r !== 'capcap';
-      h += '<h2>КП</h2><div class="card">' +
-        (full ? '<div class="col"><label for="ptitle">Название</label><input id="ptitle" type="text" value="' + esc(p.title) + '"></div><div class="col"><label for="pcity">Город</label><input id="pcity" type="text" value="' + esc(p.city) + '"></div><div class="col"><label for="pstart">Старт КП (время Астаны)</label><input id="pstart" type="datetime-local" value="' + toInput(p.start_at) + '"></div>'
-              : '<div class="kv"><span>Старт КП</span><span>' + dt(p.start_at) + '</span></div>') +
-        '<div class="col"><label for="pdz">Срок сдачи ДЗ (время Астаны)</label><input id="pdz" type="datetime-local" value="' + toInput(p.dz_deadline) + '"></div>' +
-        '<div class="kv"><span>Утренний ритуал</span><span>06:00 – 08:59</span></div><div class="kv"><span>Вечерний ритуал</span><span>20:00 – 22:59</span></div>' +
-        '<button data-a="saveSettings"' + dis() + '>Сохранить</button></div>';
+      h += '<h2>КП</h2><div class="card">' + (full ? inp('ptitle', 'Название', p.title) + inp('pcity', 'Город', p.city) + inp('pstart', 'Старт КП (время Астаны)', toInput(p.start_at), 'datetime-local') : '<div class="kv"><span>Старт КП</span><span>' + dt(p.start_at) + '</span></div>') +
+        inp('pdz', 'Срок сдачи ДЗ (время Астаны)', toInput(p.dz_deadline), 'datetime-local') +
+        '<div class="kv"><span>Утренний ритуал</span><span>06:00 – 08:59</span></div><div class="kv"><span>Вечерний ритуал</span><span>20:00 – 22:59</span></div><button data-a="saveSettings"' + dis() + '>Сохранить</button></div>';
     }
     h += '<h2>Реквизиты</h2>';
-    if (r === 'assistant' || r === 'organizer') h += '<div class="card"><div class="col"><label for="payto">Куда платить</label><input id="payto" type="text" placeholder="например, номер Kaspi" value="' + esc(p.pay_to) + '"></div><div class="col"><label for="payrec">Получатель</label><input id="payrec" type="text" value="' + esc(p.pay_recipient) + '"></div><div class="col"><label for="price">Сумма, ₸ (повторным — 50% автоматически)</label><input id="price" type="text" inputmode="numeric" value="' + (p.price == null ? '' : Number(p.price)) + '"></div><button data-a="savePay"' + dis() + '>Сохранить реквизиты</button></div>';
+    if (r === 'assistant' || r === 'organizer') h += '<div class="card">' + inp('payto', 'Куда платить', p.pay_to, 'text', 'например, номер Kaspi') + inp('payrec', 'Получатель', p.pay_recipient) + '<div class="col"><label for="price">Сумма, ₸ (повторным — 50% автоматически)</label><input id="price" type="text" inputmode="numeric" value="' + (p.price == null ? '' : Number(p.price)) + '"></div><button data-a="savePay"' + dis() + '>Сохранить реквизиты</button></div>';
     else h += '<div class="card"><div class="kv"><span>Сумма</span><span>' + money(p.price) + '</span></div><div class="kv"><span>Куда платить</span><span>' + (p.pay_to ? esc(p.pay_to) : 'не указано') + '</span></div><div class="xs muted">Реквизиты вносит ассистент или организатор.</div></div>';
-    function payLine(a) { return a.pay_method === 'cash' ? '<div class="small">Наличными. Кому отдал: ' + esc(a.cash_to) + '</div>' : '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + SB_URL + '/storage/v1/object/public/kap/' + esc(a.receipt_path) + '">Открыть чек</a>'; }
+    function payLine(a) { return a.pay_method === 'cash' ? '<div class="small">Наличными. Кому отдал: ' + esc(a.cash_to) + '</div>' : '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + pub(esc(a.receipt_path)) + '">Открыть чек</a>'; }
     if (d.applications) {
       h += '<h2>Заявки</h2>';
       if (!d.applications.length) h += '<p class="muted small">Новых заявок нет.</p>';
       d.applications.forEach(function (a) {
-        h += '<div class="card"><div class="between"><div style="font-weight:600">' + who(a) + '</div><div style="flex:none">' + money(a.amount) + '</div></div>' +
-          (a.repeat_auto ? '<div class="xs muted">Проходит повторно (сайт узнал по номеру), скидка 50%</div>' : a.repeat_claim ? '<div class="xs" style="color:#E9C46A">Отметил «прохожу повторно» — проверьте, скидка 50%</div>' : '') + payLine(a) +
+        h += '<div class="card"><div class="between"><div class="b">' + who(a) + '</div><div style="flex:none">' + money(a.amount) + '</div></div>' +
+          (a.repeat_auto ? '<div class="xs muted">Проходит повторно (сайт узнал по номеру), скидка 50%</div>' : a.repeat_claim ? '<div class="xs" style="color:var(--goldt)">Отметил «прохожу повторно» — проверьте, скидка 50%</div>' : '') + payLine(a) +
           (d.can_decide ? '<div class="row"><button class="sm" data-a="decide" data-id="' + a.id + '" data-x="1"' + dis() + '>Одобрить</button><button class="ghost sm" data-a="decide" data-id="' + a.id + '" data-x="0"' + dis() + '>Отклонить</button></div>' : '<div class="xs muted">После старта заявки одобряют куратор или организатор.</div>') + '</div>';
       });
       h += '<h2>Кандидаты на капитаны</h2>';
       if (!d.members.length) h += '<p class="muted small">Пока никого.</p>';
-      d.members.forEach(function (m) { h += '<div class="card"><div style="font-weight:600">' + who(m) + '</div><button class="ghost sm" data-a="resetPin" data-id="' + m.user_id + '">Сбросить код</button></div>'; });
+      d.members.forEach(function (m) {
+        h += '<div class="card' + (m.await ? ' hot' : '') + '"><div class="b">' + who(m) + '</div><div class="small muted">Бади: ' + (m.buddies ? esc(m.buddies) : 'нет') + '</div>';
+        if (m.await && d.can_leave) h += '<div class="small">Его бади покинул проект. Что с этим участником?</div><div class="row"><button class="sm" data-a="stay" data-id="' + m.user_id + '" data-x="1">Оставить в проекте</button><button class="ghost sm" data-a="stay" data-id="' + m.user_id + '" data-x="0">Уходит тоже</button></div>';
+        h += '<div class="row"><button class="ghost sm" data-a="openMember" data-id="' + m.user_id + '">Задания</button><button class="ghost sm" data-a="resetPin" data-id="' + m.user_id + '">Сбросить код</button></div>' +
+          (d.can_leave && !m.await ? '<button class="ghost sm" style="color:#FFB4A8;border-color:#5A2A24" data-a="leave" data-id="' + m.user_id + '">Покинул проект</button>' : '') + '</div>';
+      });
     }
     if (d.payments) {
       h += '<h2>Оплаты</h2>';
       if (!d.payments.length) h += '<p class="muted small">Оплат пока нет.</p>';
-      d.payments.forEach(function (a) { h += '<div class="card"><div class="between"><div style="font-weight:600">' + who(a) + '</div><div style="flex:none">' + money(a.amount) + '</div></div><div class="xs muted">' + (a.repeat ? 'повторно, скидка 50% · ' : 'первый раз · ') + (a.status === 'approved' ? 'заявка одобрена' : 'заявка ждёт') + '</div>' + payLine(a) + '</div>'; });
+      d.payments.forEach(function (a) { h += '<div class="card"><div class="between"><div class="b">' + who(a) + '</div><div style="flex:none">' + money(a.amount) + '</div></div><div class="xs muted">' + (a.repeat ? 'повторно, скидка 50% · ' : 'первый раз · ') + (a.status === 'approved' ? 'заявка одобрена' : 'заявка ждёт') + '</div>' + payLine(a) + '</div>'; });
     }
     if (d.staff) {
       h += '<h2>Старшие этой КП</h2>';
       d.staff.forEach(function (s) { h += '<div class="card"><div class="between"><div><div>' + who(s) + '</div><div class="small muted">' + ROLE[s.role] + '</div></div>' + (r !== 'capcap' && s.user_id !== S.me.id ? '<button class="ghost sm" style="flex:none" data-a="delStaff" data-id="' + s.user_id + '">Убрать</button>' : '') + '</div></div>'; });
-      if (r !== 'capcap') h += '<div class="card"><div style="font-weight:600">Добавить старшего</div><div class="col"><label for="stel">Номер телефона</label><input id="stel" type="tel" placeholder="+7 ___ ___ __ __"></div><div class="col"><label for="srole">Роль</label><select id="srole"><option value="curator">Куратор</option><option value="organizer">Организатор</option><option value="capcap">Капитан капитанов</option><option value="assistant">Ассистент</option></select></div><button data-a="addStaff"' + dis() + '>Добавить</button></div>';
+      if (r !== 'capcap') h += '<div class="card"><div class="b">Добавить старшего</div>' + inp('stel', 'Номер телефона', '', 'tel', '+7 ___ ___ __ __') + '<div class="col"><label for="srole">Роль</label><select id="srole"><option value="curator">Куратор</option><option value="organizer">Организатор</option><option value="capcap">Капитан капитанов</option><option value="assistant">Ассистент</option></select></div><button data-a="addStaff"' + dis() + '>Добавить</button></div>';
     }
+    return h + back();
+  },
+  buddy: function () {
+    var b = S.b, h = nav();
+    if (b.start_at && !b.started) h += '<div class="card hot" style="align-items:center"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt)">До старта КП</div><div class="timer" id="timer" data-t="' + esc(b.start_at) + '"></div><div class="small muted">Старт: ' + dt(b.start_at) + '</div></div>';
+    h += '<h1>' + (b.single ? 'Выбери бади' : 'Мои бади') + '</h1>';
+    if (b.single && !b.started) h += '<p class="muted small">До старта нужно выбрать бади.</p>';
+    b.buddies.forEach(function (x) { h += '<div class="card"><div class="between"><div><div class="b">' + esc(x.name) + '</div><div class="small muted">' + phone(x.phone) + '</div></div><a class="btn line sm" style="flex:none" href="tel:+' + esc(x.phone) + '">Позвонить</a></div></div>'; });
+    if (b.incoming.length) {
+      h += '<h2>Тебе предложили</h2>';
+      b.incoming.forEach(function (q) {
+        h += '<div class="card"><div class="b">' + esc(q.from) + '</div><div class="small muted">' + (q.kind === 'trio' ? 'Тройка бади. Третий: ' + esc(q.third) : 'Предлагает стать бади') + '</div>' + (q.message ? '<div class="small pre">' + esc(q.message) + '</div>' : '') +
+          '<div class="row"><button class="sm" data-a="answer" data-id="' + q.id + '" data-x="1">Принять</button><button class="ghost sm" data-a="answer" data-id="' + q.id + '" data-x="0">Отклонить</button></div></div>';
+      });
+    }
+    var sent = {}; b.outgoing.forEach(function (o) { sent[o.to_user || o.group_id] = 1; });
+    if (b.single && !b.await) {
+      h += area('bmsg', 'Сообщение к предложению', '', 2) + '<h2>Участники КП</h2>';
+      if (!b.members.length) h += '<p class="muted small">Пока вы один.</p>';
+      b.members.forEach(function (m) {
+        h += '<div class="card"><div class="between"><div class="b">' + esc(m.name) + '</div>' + (!m.single ? '<span class="xs muted" style="flex:none">уже бади</span>' : sent[m.user_id] ? '<span class="xs" style="flex:none;color:var(--goldt)">Предложение отправлено</span>' : '<button class="line sm" style="flex:none" data-a="propose" data-id="' + m.user_id + '">Предложить бади</button>') + '</div></div>';
+      });
+      if (b.can_join && b.pairs.length) {
+        h += '<h2>Стать третьим</h2><p class="muted small">Все остальные уже в парах. Должны согласиться оба.</p>';
+        b.pairs.forEach(function (g) { h += '<div class="card"><div class="b">' + esc(g.names) + '</div>' + (sent[g.group_id] ? '<span class="xs" style="color:var(--goldt)">Предложение отправлено</span>' : '<button class="line sm" data-a="trio" data-id="' + g.group_id + '">Попроситься третьим</button>') + '</div>'; });
+      }
+    } else if (b.can_invite) {
+      h += '<h2>Без бади</h2><div class="card"><div class="b">' + esc(b.can_invite.name) + '</div>' + (b.outgoing.length ? '<span class="xs" style="color:var(--goldt)">Предложение отправлено</span>' : '<button class="line sm" data-a="trio" data-id="" data-x="' + b.can_invite.user_id + '">Позвать третьим</button>') + '</div>';
+    }
+    if (b.notices.length) { h += '<h2>Сообщения</h2>'; b.notices.forEach(function (n) { h += '<div class="card"><div class="small">' + esc(n.body) + '</div><div class="xs muted">' + dt(n.at) + '</div></div>'; }); }
+    return h + back();
+  },
+  dz: function () {
+    var d = S.dz, h = nav() + '<h1>Домашнее задание</h1>';
+    if (!d.is_staff && !d.started) return h + '<div class="card muted small">ДЗ откроется после старта КП.</div>' + back();
+    if (!d.is_staff) h += '<div class="card small muted">Анкету, фото и видео увидят все участники вашей КП.</div>';
+    d.tasks.forEach(function (t, i) {
+      h += '<div class="card"><div class="b">' + (i + 1) + '. ' + esc(t.title) + '</div>' + (t.deadline ? '<div class="small muted">Сдать до: ' + dt(t.deadline) + '</div>' : '') +
+        (d.is_staff ? (t.body ? '<div class="small pre muted">' + esc(t.body) + '</div>' : '') + (t.is_base ? '<div class="xs muted">базовое задание</div>' : '<button class="ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать задание</button>')
+          : (t.my ? '<div class="small muted">Отправлено: ' + dt(t.my.submitted_at) + '</div>' : '') + '<button class="line sm" data-a="openTask" data-id="' + t.id + '">Открыть</button>') + '</div>';
+    });
+    if (d.is_staff) h += '<h2>Новое задание</h2><div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) +
+      '<div class="col"><label for="nt_kind">Что сдаёт кандидат</label><select id="nt_kind"><option value="text">Текст</option><option value="photo">Фото</option><option value="video">Видео</option></select></div>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + '<button data-a="addTask"' + dis() + '>Добавить задание</button></div>';
+    return h + back();
+  },
+  task: function () {
+    var t = S.task; if (!t) return V.dz();
+    var my = t.my || { data: {}, files: [] }, d = my.data || {}, h = nav() + '<h1>' + esc(t.title) + '</h1>';
+    if (t.body) h += '<p class="pre">' + esc(t.body) + '</p>';
+    if (t.deadline) h += '<p class="small muted">Сдать до: ' + dt(t.deadline) + '</p>';
+    if (my.submitted_at) h += '<p class="small muted">Отправлено: ' + dt(my.submitted_at) + '</p>';
+    function fin(i, label, accept) { return '<div class="col">' + fileView((my.files || [])[i]) + '<label class="file"><input id="f' + i + '" data-f="' + label + '" type="file" accept="' + accept + '"><span>' + label + '</span></label></div>'; }
+    if (t.kind === 'anketa') {
+      ANK.forEach(function (a) { h += inp('a_' + a[0], a[1], d[a[0]], a[0] === 'birth' ? 'date' : a[0] === 'phones' ? 'tel' : 'text'); });
+      h += '<div class="card hot"><div class="logo" style="font-size:18px">Экстренный контакт</div>' + inp('a_em_name', 'Имя', d.em_name) + inp('a_em_rel', 'Кем приходится', d.em_rel) + inp('a_em_phone', 'Телефон', d.em_phone, 'tel') + '</div>';
+    } else if (t.kind === 'photos3') {
+      h += fin(0, 'Фас — прямо', 'image/*') + fin(1, 'Левый профиль', 'image/*') + fin(2, 'Правый профиль', 'image/*');
+    } else if (t.kind === 'video') {
+      h += '<div class="card small muted"><div class="b" style="color:var(--text)">Перед съёмкой поставьте в камере качество HD 720p, 30 кадров/с — так видео загрузится быстро.</div><div>iPhone: Настройки → Камера → Запись видео.</div><div>Android: Камера → значок настроек → Разрешение видео.</div></div>' + fin(0, 'Загрузить видео', 'video/*');
+    } else if (t.kind === 'photo') { h += fin(0, 'Прикрепить фото', 'image/*'); }
+    else h += area('t_text', 'Ответ', d.text, 6);
+    return h + '<button data-a="sendTask" data-busy' + dis() + '>Отправить</button><button class="ghost sm" data-a="tab" data-id="dz">← К заданиям</button>';
+  },
+  rit: function () {
+    var r = S.r, m = S.rk === 'morning', d = (r.my && r.my.data) || {}, h = nav();
+    if (r.is_member && r.week) h += '<div class="tag" style="border:1px solid var(--gold);background:var(--hot);color:var(--goldt)">Неделя ' + r.week + ' · ' + SCOPE[r.scope] + '</div>';
+    h += '<h1>' + (m ? 'Утренний ритуал' : 'Вечерний ритуал') + '</h1><p class="muted small">' + (m ? 'Созвонись со своим бади с 06:00 до 08:59 по времени Астаны и отправь отчёт.' : 'Отчёт за день. Отправь с 20:00 до 22:59 по времени Астаны.') + '</p>';
+    if (r.is_member && !r.started) h += '<div class="card muted small">Ритуалы начнутся после старта КП.</div>';
+    else if (r.is_member) {
+      if (m) r.buddies.forEach(function (x) { h += '<div class="card"><div class="between"><div><div class="xs muted">Твой бади</div><div class="b">' + esc(x.name) + '</div><div class="small muted">' + phone(x.phone) + '</div></div><a class="btn line sm" style="flex:none" href="tel:+' + esc(x.phone) + '">Позвонить</a></div></div>'; });
+      if (r.my) h += '<p class="small muted">Отправлено в ' + tm(r.my.submitted_at) + '</p>';
+      if (m) h += '<label class="chk"><input id="r_called" type="checkbox"' + (d.called ? ' checked' : '') + '> Созвонился с бади</label>' + area('r_text', 'Отчёт', d.text, 3);
+      else h += EVE.map(function (e) { return area('r_' + e[0], e[1], d[e[0]], e[2]); }).join('') + '<label class="chk"><input id="r_match" type="checkbox"' + (d.match ? ' checked' : '') + '> Сжигание спички</label>';
+      h += '<button data-a="sendRit" data-busy' + dis() + '>Отправить отчёт</button>';
+    }
+    h += '<h2>Сегодня</h2>';
+    if (!r.today.length) h += '<p class="muted small">Пока никого.</p>';
+    r.today.forEach(function (x) { h += '<div class="card"><div class="between"><button class="ghost sm" style="flex:1;justify-content:flex-start" data-a="openMember" data-id="' + x.user_id + '">' + esc(x.name) + '</button><div style="flex:none;min-width:52px;text-align:right">' + tm(x.at) + '</div></div></div>'; });
+    return h + back();
+  },
+  groups: function () {
+    var g = S.g, h = nav() + '<h1>Малые группы</h1>';
+    if (!g.is_staff && !g.enabled) return h + back();
+    if (g.enabled && g.deadline) h += '<p class="small muted">Сформироваться до: ' + dt(g.deadline) + '</p>';
+    if (g.is_staff) h += '<div class="card hot">' + (g.enabled ? '<div class="small">Малые группы введены. Участники видят этот раздел. Без группы: ' + g.no_group + '</div>' : '<div class="small muted">Пока кнопка не нажата, участники этот раздел не видят. Группы можно собрать заранее.</div>') +
+      inp('g_dl', 'Срок формирования (время Астаны)', toInput(g.deadline), 'datetime-local') + '<button data-a="gEnable"' + dis() + '>' + (g.enabled ? 'Изменить срок' : 'Ввести малые группы') + '</button></div>';
+    if (!g.groups.length) h += '<p class="muted small">Групп пока нет.</p>';
+    g.groups.forEach(function (x) {
+      var mine = g.my_group === x.id;
+      h += '<div class="card' + (mine ? ' hot' : '') + '"><div class="between"><div class="logo" style="font-size:19px;letter-spacing:1px">' + esc(x.title) + '</div><div class="small muted" style="flex:none">' + x.count + (x.capacity ? ' из ' + x.capacity : '') + ' чел.</div></div>';
+      x.staff.forEach(function (s) { h += '<div class="kv"><span>' + (ROLE[s.role] || 'Старший') + '</span><span>' + esc(s.name) + (g.can_assign ? ' <a href="#" data-a="gStaffOff" data-id="' + x.id + '" data-x="' + s.user_id + '">убрать</a>' : '') + '</span></div>'; });
+      h += '<div class="small muted">' + (x.members.length ? 'Участники: ' + x.members.map(esc).join(', ') : 'Участников пока нет') + '</div>';
+      if (g.can_assign && g.staff_options.length) h += '<div class="row"><select id="gs_' + x.id + '">' + g.staff_options.map(function (o) { return '<option value="' + o.user_id + '">' + esc(o.name) + ' — ' + ROLE[o.role].toLowerCase() + '</option>'; }).join('') + '</select><button class="ghost sm" style="flex:none" data-a="gStaff" data-id="' + x.id + '">Назначить</button></div>';
+      x.requests.forEach(function (q) { h += '<div class="card"><div class="b">' + esc(q.name) + '</div><div class="row"><button class="sm" data-a="gAns" data-id="' + q.id + '" data-x="1">Принять</button><button class="ghost sm" data-a="gAns" data-id="' + q.id + '" data-x="0">Отклонить</button></div></div>'; });
+      if (!g.is_staff) h += mine ? '<div class="small" style="color:var(--goldt)">Ваша группа</div>' : g.my_group ? '' : g.my_request === x.id ? '<div class="small" style="color:var(--goldt)">Заявка отправлена</div>' : g.my_request ? '' : '<button class="line sm" data-a="gReq" data-id="' + x.id + '">Подать заявку</button>';
+      h += '</div>';
+    });
+    if (g.is_staff) h += '<h2>Новая группа</h2><div class="card">' + inp('ng_title', 'Название', '') + inp('ng_cap', 'Сколько человек в группе (можно пусто)', '', 'number') + '<button data-a="saveGroup"' + dis() + '>Создать группу</button></div>';
+    return h + back();
+  },
+  people: function () {
+    var h = nav() + '<h1>Участники КП</h1>';
+    if (!S.people.length) h += '<p class="muted small">Пока никого.</p>';
+    S.people.forEach(function (x) { h += '<div class="card"><div class="b">' + esc(x.name) + '</div><div class="small muted">Бади: ' + (x.buddies ? esc(x.buddies) : 'нет') + '</div><button class="line sm" data-a="openMember" data-id="' + x.user_id + '">Открыть задания</button></div>'; });
+    return h + back();
+  },
+  member: function () {
+    var m = S.m, h = nav() + '<h1>' + esc(m.name) + '</h1><p class="small muted">' + phone(m.phone) + '</p>';
+    m.tasks.forEach(function (t) {
+      h += '<div class="card"><div class="b">' + esc(t.title) + '</div>';
+      if (!t.submitted_at) { h += '<div class="small muted">—</div></div>'; return; }
+      h += '<div class="small muted">' + dt(t.submitted_at) + (t.late ? ' · <span style="color:#FFB4A8">после срока</span>' : '') + '</div>';
+      var d = t.data || {};
+      if (t.kind === 'anketa') { ANK.forEach(function (a) { h += '<div class="kv"><span>' + a[1] + '</span><span>' + esc(d[a[0]]) + '</span></div>'; }); h += '<div class="kv"><span>Экстренный контакт</span><span>' + esc(d.em_name) + ', ' + esc(d.em_rel) + ', ' + esc(d.em_phone) + '</span></div>'; }
+      if (d.text) h += '<div class="pre small">' + esc(d.text) + '</div>';
+      (t.files || []).forEach(function (f) { h += fileView(f); });
+      h += '</div>';
+    });
+    if (m.rituals.length) { h += '<h2>Ритуалы</h2>'; m.rituals.forEach(function (r) { h += '<div class="card"><div class="between"><div class="b">' + (r.kind === 'morning' ? 'Утренний' : 'Вечерний') + ' · ' + day(r.day) + '</div><div style="flex:none">' + tm(r.submitted_at) + '</div></div>' + ritData(r.kind, r.data) + '</div>'; }); }
+    return h + '<button class="ghost sm" data-a="backTo">← Назад</button>';
+  },
+  fails: function () {
+    var f = S.f, h = nav() + '<div class="between"><h1>Залёты</h1>' + (f.new ? '<span class="tag" style="background:var(--gold);color:#111;font-weight:600;align-self:center">' + f.new + ' новых</span>' : '') + '</div>';
+    if (!f.fails.length) h += '<p class="muted small">Залётов нет.</p>';
+    f.fails.forEach(function (x) {
+      var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : 'ДЗ · ' + esc(x.task);
+      h += '<div class="card' + (x.mine ? '' : ' hot') + '"><div class="xs muted">' + what + (x.day ? ' · ' + day(x.day) : '') + ' · неделя ' + x.week + '</div><div class="kv"><span>У кого</span><span class="b">' + esc(x.whose) + '</span></div><div class="kv"><span>Из-за кого</span><span class="b">' + esc(x.culprit) + '</span></div><div class="small muted">' + esc(x.detail) + '</div>' +
+        (x.mine ? '' : '<button class="sm" data-a="ack" data-id="' + x.id + '">Принял</button>') + (x.acks ? '<div class="xs ok">Приняли: ' + esc(x.acks) + '</div>' : '') + '</div>';
+    });
     return h + back();
   }
 };
 
-function updAmount() {
-  var p = prog(), e = document.getElementById('amt'); if (!p || !e) return;
-  e.textContent = money(p.repeat_auto || checked('repeat') ? Math.round(p.price * 50) / 100 : p.price);
-}
+function updAmount() { var p = prog(), e = document.getElementById('amt'); if (!p || !e) return; e.textContent = money(p.repeat_auto || checked('repeat') ? Math.round(p.price * 50) / 100 : p.price); }
 function tick() {
   var e = document.getElementById('timer'); if (!e) return;
   var ms = Date.parse(e.getAttribute('data-t')) - Date.now();
-  if (ms <= 0) { A.home(); return; }
+  if (ms <= 0) { if (!S.busy) go('buddy'); return; }
   var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
   function z(n) { return (n < 10 ? '0' : '') + n; }
   e.innerHTML = '<div><b>' + z(d) + '</b><i>дней</i></div><div><b>' + z(h) + '</b><i>часов</i></div><div><b>' + z(m) + '</b><i>минут</i></div><div><b>' + z(ss) + '</b><i>секунд</i></div>';
 }
 function render() {
-  var keep = {};
-  ['tel', 'fio', 'cashto', 'ctitle', 'ccity', 'cstart', 'gtel', 'stel', 'payto', 'payrec', 'price', 'ptitle', 'pcity', 'pstart', 'pdz'].forEach(function (id) { var e = document.getElementById(id); if (e && S.err) keep[id] = e.value; });
-  var keepChk = {}; ['repeat', 'cash'].forEach(function (id) { var e = document.getElementById(id); if (e && S.err) keepChk[id] = e.checked; });
+  var keep = {}, keepChk = {};
+  if (S.err) {
+    Array.prototype.forEach.call(document.querySelectorAll('#app input[id], #app textarea[id], #app select[id]'), function (e) {
+      if (e.type === 'file' || e.type === 'password') return;
+      if (e.type === 'checkbox') keepChk[e.id] = e.checked; else keep[e.id] = e.value;
+    });
+  }
   document.getElementById('app').innerHTML = (V[S.view] || V.login)();
   for (var k in keep) { var e = document.getElementById(k); if (e) e.value = keep[k]; }
   for (var c in keepChk) { var x = document.getElementById(c); if (x) x.checked = keepChk[c]; }
@@ -298,11 +495,13 @@ function render() {
 }
 document.addEventListener('click', function (ev) {
   var b = ev.target.closest('[data-a]'); if (!b || b.disabled) return;
+  if (b.tagName === 'A') ev.preventDefault();
   var f = A[b.getAttribute('data-a')]; if (f) f(b.getAttribute('data-id'), b.getAttribute('data-x'));
 });
 document.addEventListener('change', function (ev) {
-  if (ev.target.id === 'repeat') updAmount();
-  if (ev.target.id === 'receipt') { var f = ev.target.files[0], n = document.getElementById('fname'); if (n) n.textContent = f ? 'Чек: ' + f.name : 'Прикрепить чек об оплате'; }
+  var t = ev.target;
+  if (t.id === 'repeat') updAmount();
+  if (t.type === 'file') { var f = t.files[0], n = t.parentNode.querySelector('span'); if (n) n.textContent = f ? 'Выбрано: ' + f.name : t.getAttribute('data-f'); }
 });
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
