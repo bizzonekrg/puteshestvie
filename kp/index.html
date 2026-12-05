@@ -114,7 +114,8 @@ var A = {
     S.token = j.token; save('kap_token', j.token);
     await refresh(); S.view = S.me.full_name ? 'home' : 'name';
   }); },
-  saveName: function () { return run(async function () { await rpc('kap_set_name', T({ p_name: val('fio') })); await refresh(); S.view = 'home'; }); },
+  saveName: function () { return run(async function () { await rpc('kap_set_name', T({ p_name: val('fio').replace(/,/g, ' ').replace(/\s+/g, ' ').trim() })); await refresh(); S.view = 'home'; }); },
+  editName: function () { S.view = 'name'; S.err = ''; render(); },
   logout: function () { return run(async function () { try { await rpc('kap_logout', T()); } catch (e) {} S.token = null; save('kap_token', null); S.view = 'login'; }); },
   home: function () { return run(async function () { await refresh(); S.view = 'home'; S.pid = null; }); },
   openApply: function (id) { S.pid = id; S.view = 'apply'; S.err = ''; S.fileName = ''; render(); },
@@ -174,7 +175,7 @@ var V = {
   },
   name: function () {
     return head(phone(S.me.phone)) + '<h1>Как вас зовут</h1>' + msgs() +
-      '<div class="col"><label for="fio">Фамилия, имя, отчество</label><input id="fio" type="text" autocomplete="name"></div><button data-a="saveName"' + dis() + '>Сохранить</button>';
+      '<p class="muted small">Напишите через пробел, без запятых. Например: Иванов Иван Иванович</p><div class="col"><label for="fio">Фамилия Имя Отчество</label><input id="fio" type="text" autocomplete="name" placeholder="Иванов Иван Иванович" value="' + esc(S.me.full_name) + '"></div><button data-a="saveName"' + dis() + '>Сохранить</button>' + (S.me.full_name ? back() : '');
   },
   home: function () {
     var h = head(esc(S.me.full_name || phone(S.me.phone))) + msgs();
@@ -191,7 +192,7 @@ var V = {
       else c += (p.app_status === 'rejected' ? '<div class="small muted">Заявка отклонена.</div>' : '') + '<button data-a="openApply" data-id="' + p.id + '">Подать заявку</button>';
       h += '<div class="card">' + c + '</div>';
     });
-    return h + '<button class="ghost sm" data-a="logout">Выйти</button>';
+    return h + '<div class="row"><button class="ghost sm" data-a="editName">Изменить имя</button><button class="ghost sm" data-a="logout">Выйти</button></div>';
   },
   apply: function () {
     var p = prog(); if (!p) return V.home();
