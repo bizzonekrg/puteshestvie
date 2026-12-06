@@ -515,7 +515,7 @@ var V = {
       if (ST[q.status]) h += '<div class="small">' + ST[q.status] + (q.submitted_at ? ' · ' + dt(q.submitted_at) : '') + '</div>';
       if (q.brick) h += '<div class="xs muted">С кирпичом</div>' + fileView(q.brick);
       if (q.burpee) h += '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
-      if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить</button>';
+      if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><div class="xs muted">Снимайте в качестве 480p.</div><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Снимайте в качестве 480p. Ускорьте видео так, чтобы можно было посчитать количество берпи. Не длиннее 4 минут.</div><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить</button>';
       h += '</div>';
     });
     if (d.all.length) {
