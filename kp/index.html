@@ -76,7 +76,7 @@ var ERR = {
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
   has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
-  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 720p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', report_closed: 'Этот отчёт уже закрыт',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 720p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', report_closed: 'Эта «Цена слова» уже закрыта',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
@@ -253,7 +253,7 @@ function tabBtn(v, label, k) { var on = (S.view === v && (v !== 'rit' || S.rk ==
 function nav() {
   var p = prog(), ge = isStaff() || (S.b && S.b.groups_enabled) || (S.g && S.g.enabled);
   var h = head(esc(p ? p.title : '')) + '<div class="tabs">';
-  if (isStaff()) h += '<button data-a="openPanel" data-id="' + S.pid + '">← Панель</button>' + tabBtn('fails', 'Залёты'); else h += tabBtn('buddy', 'Бади') + tabBtn('rep', 'Отчёты за залёты');
+  if (isStaff()) h += '<button data-a="openPanel" data-id="' + S.pid + '">← Панель</button>' + tabBtn('fails', 'Залёты'); else h += tabBtn('buddy', 'Бади') + tabBtn('rep', 'Цена слова');
   h += tabBtn('dz', 'ДЗ') + tabBtn('rit', 'Утренние ритуалы', 'morning') + tabBtn('rit', 'Вечерние ритуалы', 'evening') + (ge ? tabBtn('groups', 'Малые группы') : '') + tabBtn('people', 'Участники КП');
   return h + '</div>' + msgs() + warn();
 }
@@ -507,19 +507,19 @@ var V = {
     return h + '<button class="ghost sm" data-a="backTo">← Назад</button>';
   },
   rep: function () {
-    var d = S.rep, h = nav() + '<h1>Отчёты за залёты</h1><p class="small muted">Отчёт — два видео: 2 минуты с кирпичом и отдельно 100 берпи на камеру.</p>';
+    var d = S.rep, h = nav() + '<h1>Цена слова</h1><p class="small muted">Цена слова — два видео: 2 минуты с кирпичом и отдельно 100 берпи на камеру.</p>';
     var ST = { submitted: 'Отправлено', accepted: 'Принято', redo: 'Есть нарушения', closed: 'Есть нарушения' };
     if (!d.mine.length) h += '<p class="muted small">Пусто.</p>';
     d.mine.forEach(function (q) {
-      h += '<div class="card' + (q.status === 'due' || q.status === 'redo' ? ' hot' : '') + '"><div class="logo" style="font-size:20px">Отчёт за залёт №' + q.num + '</div>';
+      h += '<div class="card' + (q.status === 'due' || q.status === 'redo' ? ' hot' : '') + '"><div class="logo" style="font-size:20px">Цена слова · залёт №' + q.num + '</div>';
       if (ST[q.status]) h += '<div class="small">' + ST[q.status] + (q.submitted_at ? ' · ' + dt(q.submitted_at) : '') + '</div>';
       if (q.brick) h += '<div class="xs muted">С кирпичом</div>' + fileView(q.brick);
       if (q.burpee) h += '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
-      if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить отчёт</button>';
+      if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить</button>';
       h += '</div>';
     });
     if (d.all.length) {
-      h += '<h2>Отчёты участников</h2>';
+      h += '<h2>Цена слова участников</h2>';
       d.all.forEach(function (q) { h += '<div class="card"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">залёт №' + q.num + '</div></div><div class="xs muted">' + dt(q.submitted_at) + '</div>' + fileView(q.brick) + fileView(q.burpee) + '</div>'; });
     }
     return h + back();
@@ -528,7 +528,7 @@ var V = {
     var f = S.f, h = nav() + '<div class="between"><h1>Залёты</h1>' + (f.new ? '<span class="tag" style="background:var(--gold);color:#111;font-weight:600;align-self:center">' + f.new + ' новых</span>' : '') + '</div>';
     if (!f.fails.length) h += '<p class="muted small">Залётов нет.</p>';
     f.fails.forEach(function (x) {
-      var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : x.kind === 'report' ? 'Отчёт за залёт не сдан' : x.kind === 'violation' ? 'Нарушения в отчёте' : 'ДЗ · ' + esc(x.task);
+      var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : x.kind === 'report' ? '«Цена слова» не сдана' : x.kind === 'violation' ? 'Нарушения в «Цене слова»' : 'ДЗ · ' + esc(x.task);
       var RS = { due: 'не сдал', submitted: 'ждёт проверки', accepted: 'принят', redo: 'есть нарушения, пересдаёт', closed: 'есть нарушения' }, reps = '';
       (x.reports || []).forEach(function (q) {
         reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · срок пропущен' : '') + '</div></div>';
@@ -537,7 +537,7 @@ var V = {
         reps += '</div>';
       });
       h += '<div class="card' + (x.mine ? '' : ' hot') + '">' + (x.num ? '<div class="logo" style="font-size:20px">Залёт №' + x.num + '</div>' : '') + '<div class="xs muted">' + what + (x.day ? ' · ' + day(x.day) : '') + ' · неделя ' + x.week + '</div><div class="kv"><span>У кого</span><span class="b">' + esc(x.whose) + '</span></div><div class="kv"><span>Из-за кого</span><span class="b">' + esc(x.culprit) + '</span></div><div class="small muted">' + esc(x.detail) + '</div>' +
-        (x.mine ? '' : '<button class="sm" data-a="ack" data-id="' + x.id + '">Принял</button>') + (x.acks ? '<div class="xs ok">Приняли: ' + esc(x.acks) + '</div>' : '') + (x.due ? '<div class="kv"><span>Отчёт сдать до</span><span class="b">' + dt(new Date(Date.parse(x.due) - 60000).toISOString()) + '</span></div>' : '') + (reps ? '<div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt);margin-top:6px">Отчёты за этот залёт</div>' + reps : '') + '</div>';
+        (x.mine ? '' : '<button class="sm" data-a="ack" data-id="' + x.id + '">Принял</button>') + (x.acks ? '<div class="xs ok">Приняли: ' + esc(x.acks) + '</div>' : '') + (x.due ? '<div class="kv"><span>«Цену слова» сдать до</span><span class="b">' + dt(new Date(Date.parse(x.due) - 60000).toISOString()) + '</span></div>' : '') + (reps ? '<div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt);margin-top:6px">Цена слова за этот залёт</div>' + reps : '') + '</div>';
     });
     return h + back();
   }
