@@ -81,7 +81,7 @@ var ERR = {
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
 var TODO = { no_requisites: 'Реквизиты не указаны — участники не смогут оплатить', no_start: 'Не задан старт КП', no_dz_deadline: 'Не задан срок сдачи ДЗ', pending_apps: 'Есть неодобренные заявки',
-  buddy_decision: 'Участник покинул проект — решите, остаётся ли его бади', single_member: 'Есть участник без бади — через сутки после ухода бади он покинет проект', new_fails: 'Есть новые залёты', no_groups: 'Малые группы ещё не введены' };
+  buddy_decision: 'Участник покинул проект — решите, остаётся ли его бади', single_member: 'Есть участник без бади — через сутки после ухода бади он покинет проект', new_fails: 'Есть новая «Цена слова»', no_groups: 'Малые группы ещё не введены' };
 var ANK = [['fio', 'ФИО'], ['birth', 'Дата рождения'], ['address', 'Адрес проживания'], ['phones', 'Телефоны для связи'], ['work', 'Место работы'], ['activity', 'Род деятельности'], ['instagram', 'Instagram'], ['gmail', 'Почта Gmail']];
 var EVE = [['did', 'Что сделал?', 4], ['felt', 'Что понял / почувствовал?', 2], ['plan', 'План на завтра', 4], ['top3', 'Три приоритетные задачи', 2], ['state', 'Состояние, с которым хочешь прожить день', 2]];
 
@@ -253,7 +253,7 @@ function tabBtn(v, label, k) { var on = (S.view === v && (v !== 'rit' || S.rk ==
 function nav() {
   var p = prog(), ge = isStaff() || (S.b && S.b.groups_enabled) || (S.g && S.g.enabled);
   var h = head(esc(p ? p.title : '')) + '<div class="tabs">';
-  if (isStaff()) h += '<button data-a="openPanel" data-id="' + S.pid + '">← Панель</button>' + tabBtn('fails', 'Залёты'); else h += tabBtn('buddy', 'Бади') + tabBtn('rep', 'Цена слова');
+  if (isStaff()) h += '<button data-a="openPanel" data-id="' + S.pid + '">← Панель</button>' + tabBtn('fails', 'Цена слова'); else h += tabBtn('buddy', 'Бади') + tabBtn('rep', 'Цена слова');
   h += tabBtn('dz', 'ДЗ') + tabBtn('rit', 'Утренние ритуалы', 'morning') + tabBtn('rit', 'Вечерние ритуалы', 'evening') + (ge ? tabBtn('groups', 'Малые группы') : '') + tabBtn('people', 'Участники КП');
   return h + '</div>' + msgs() + warn();
 }
@@ -328,7 +328,7 @@ var V = {
     if (p.started && r !== 'assistant' && bl.some(function (x) { return !x.buddy_id; })) todo.push('single_member');
     if (todo.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + todo.map(function (t) { return '<div class="todo" data-a="jump" data-id="' + t + '"><span>' + TODO[t] + '</span><span class="arr">›</span></div>'; }).join('') + '</div>';
     if (r !== 'assistant') {
-      h += '<div class="col" style="gap:8px"><button class="line" data-a="tab" data-id="fails">Залёты' + (d.fails_new ? ' · новых: ' + d.fails_new : '') + '</button><div class="row"><button class="ghost sm" data-a="tab" data-id="dz">ДЗ и задания</button><button class="ghost sm" data-a="tab" data-id="groups">Малые группы</button></div>' +
+      h += '<div class="col" style="gap:8px"><button class="line" data-a="tab" data-id="fails">Цена слова' + (d.fails_new ? ' · новых: ' + d.fails_new : '') + '</button><div class="row"><button class="ghost sm" data-a="tab" data-id="dz">ДЗ и задания</button><button class="ghost sm" data-a="tab" data-id="groups">Малые группы</button></div>' +
         '<div class="row"><button class="ghost sm" data-a="tab" data-id="rit" data-x="morning">Утренние ритуалы</button><button class="ghost sm" data-a="tab" data-id="rit" data-x="evening">Вечерние ритуалы</button></div></div>';
       var full = r !== 'capcap';
       h += '<h2 id="s_kp">КП</h2><div class="card">' + (full ? inp('ptitle', 'Название', p.title) + inp('pcity', 'Город', p.city) + inp('pstart', 'Старт КП (время Астаны)', toInput(p.start_at), 'datetime-local') : '<div class="kv"><span>Старт КП</span><span>' + dt(p.start_at) + '</span></div>') +
@@ -511,7 +511,7 @@ var V = {
     var ST = { submitted: 'Отправлено', accepted: 'Принято', redo: 'Есть нарушения. Переделайте и загрузите заново', closed: 'Есть нарушения' };
     if (!d.mine.length) h += '<p class="muted small">Пусто.</p>';
     d.mine.forEach(function (q) {
-      h += '<div class="card' + (q.status === 'due' || q.status === 'redo' ? ' hot' : '') + '"><div class="logo" style="font-size:20px">Цена слова · залёт №' + q.num + '</div>';
+      h += '<div class="card' + (q.status === 'due' || q.status === 'redo' ? ' hot' : '') + '"><div class="logo" style="font-size:20px">Цена слова №' + q.num + '</div>';
       if (ST[q.status]) h += '<div class="small">' + ST[q.status] + (q.submitted_at ? ' · ' + dt(q.submitted_at) : '') + '</div>';
       if (q.brick) h += '<div class="xs muted">С кирпичом</div>' + fileView(q.brick);
       if (q.burpee) h += '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
@@ -520,24 +520,24 @@ var V = {
     });
     if (d.all.length) {
       h += '<h2>Цена слова участников</h2>';
-      d.all.forEach(function (q) { h += '<div class="card"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">залёт №' + q.num + '</div></div><div class="xs muted">' + dt(q.submitted_at) + '</div>' + fileView(q.brick) + fileView(q.burpee) + '</div>'; });
+      d.all.forEach(function (q) { h += '<div class="card"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">цена слова №' + q.num + '</div></div><div class="xs muted">' + dt(q.submitted_at) + '</div>' + fileView(q.brick) + fileView(q.burpee) + '</div>'; });
     }
     return h + back();
   },
   fails: function () {
-    var f = S.f, h = nav() + '<div class="between"><h1>Залёты</h1>' + (f.new ? '<span class="tag" style="background:var(--gold);color:#111;font-weight:600;align-self:center">' + f.new + ' новых</span>' : '') + '</div>';
-    if (!f.fails.length) h += '<p class="muted small">Залётов нет.</p>';
+    var f = S.f, h = nav() + '<div class="between"><h1>Цена слова</h1>' + (f.new ? '<span class="tag" style="background:var(--gold);color:#111;font-weight:600;align-self:center">' + f.new + ' новых</span>' : '') + '</div>';
+    if (!f.fails.length) h += '<p class="muted small">Пока пусто.</p>';
     f.fails.forEach(function (x) {
       var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : x.kind === 'report' ? '«Цена слова» не сдана' : x.kind === 'violation' ? 'Нарушения в «Цене слова»' : 'ДЗ · ' + esc(x.task);
       var RS = { due: 'не сдал', submitted: 'ждёт проверки', accepted: 'принят', redo: 'есть нарушения, пересдаёт', closed: 'есть нарушения' }, reps = '';
       (x.reports || []).forEach(function (q) {
-        reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · по ней новый залёт' : '') + '</div></div>';
+        reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · по ней новая «Цена слова»' : '') + '</div></div>';
         if (q.submitted_at) reps += '<div class="xs muted">Отправлено: ' + dt(q.submitted_at) + '</div><div class="xs muted">С кирпичом</div>' + fileView(q.brick) + '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
         if (q.status === 'submitted') reps += '<div class="row"><button class="sm" data-a="chk" data-id="' + q.id + '" data-x="1">Принял</button><button class="ghost sm" data-a="chk" data-id="' + q.id + '" data-x="0">Есть нарушения</button></div>';
         reps += '</div>';
       });
-      h += '<div class="card' + (x.mine ? '' : ' hot') + '">' + (x.num ? '<div class="logo" style="font-size:20px">Залёт №' + x.num + '</div>' : '') + '<div class="xs muted">' + what + (x.day ? ' · ' + day(x.day) : '') + ' · неделя ' + x.week + '</div><div class="kv"><span>У кого</span><span class="b">' + esc(x.whose) + '</span></div><div class="xs muted" style="margin-top:4px">Из-за кого</div>' + (x.culprits || []).map(function (c) { return '<div class="between"><div class="b">' + esc(c.name) + '</div><div class="small muted" style="text-align:right">' + esc(c.detail || '') + '</div></div>'; }).join('') +
-        (x.mine ? '' : '<button class="sm" data-a="ack" data-id="' + x.id + '">Принял</button>') + (x.acks ? '<div class="xs ok">Приняли: ' + esc(x.acks) + '</div>' : '') + (x.due ? '<div class="kv"><span>«Цену слова» сдать до</span><span class="b">' + dt(new Date(Date.parse(x.due) - 60000).toISOString()) + '</span></div>' : '') + (reps ? '<div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt);margin-top:6px">Цена слова за этот залёт</div>' + reps : '') + '</div>';
+      h += '<div class="card' + (x.mine ? '' : ' hot') + '">' + (x.num ? '<div class="logo" style="font-size:20px">Цена слова №' + x.num + '</div>' : '') + '<div class="xs muted">' + what + (x.day ? ' · ' + day(x.day) : '') + ' · неделя ' + x.week + '</div><div class="kv"><span>У кого</span><span class="b">' + esc(x.whose) + '</span></div><div class="xs muted" style="margin-top:4px">Из-за кого</div>' + (x.culprits || []).map(function (c) { return '<div class="between"><div class="b">' + esc(c.name) + '</div><div class="small muted" style="text-align:right">' + esc(c.detail || '') + '</div></div>'; }).join('') +
+        (x.mine ? '' : '<button class="sm" data-a="ack" data-id="' + x.id + '">Принял</button>') + (x.acks ? '<div class="xs ok">Приняли: ' + esc(x.acks) + '</div>' : '') + (x.due ? '<div class="kv"><span>Видео сдать до</span><span class="b">' + dt(new Date(Date.parse(x.due) - 60000).toISOString()) + '</span></div>' : '') + (reps ? '<div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt);margin-top:6px">Видео участников</div>' + reps : '') + '</div>';
     });
     return h + back();
   }
