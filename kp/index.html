@@ -26,6 +26,7 @@ a{color:var(--goldt)}
 .muted{color:var(--muted)}.small{font-size:14px}.xs{font-size:13px}.b{font-weight:600}
 .card{min-width:0;overflow:hidden;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .card.hot{border-color:var(--gold);background:var(--hot)}
+.todo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;cursor:pointer;border-top:1px solid #4A3F17}.todo .arr{font-size:22px;line-height:1;flex:none}.todo:active{opacity:.6}input.flash{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(212,175,55,.35)}
 .note{padding:12px 14px;border-radius:10px;background:var(--hot);border:1px solid #6B5A1E;color:var(--goldt);font-size:14px}
 .err{padding:12px 14px;border-radius:10px;background:#2A1614;border:1px solid #B5483B;color:#FFB4A8;font-size:14px}
 .ok{color:#8FD6A4}
@@ -162,6 +163,14 @@ var A = {
   openCreate: function () { S.view = 'create'; S.err = ''; render(); },
   openAdmin: function () { return run(async function () { S.admin = await rpc('kap_admin_list', T()); S.view = 'admin'; }); },
   tab: function (v, k) { if (v === 'rit') S.rk = k; return go(v); },
+  jump: function (t) {
+    if (t === 'new_fails') return go('fails');
+    if (t === 'no_groups') return go('groups');
+    var m = { no_start: 'pstart', no_dz_deadline: 'pdz', no_requisites: 's_pay', pending_apps: 's_apps', buddy_decision: 's_mem', single_member: 's_mem' };
+    var el = document.getElementById(m[t]) || document.getElementById('s_kp'); if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (el.tagName === 'INPUT') { el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1800); }
+  },
   apply: function () { return run(async function () {
     var cash = checked('cash'), path = null;
     if (!cash) { var f = document.getElementById('receipt').files[0]; if (!f) throw new Error('no_receipt'); path = await upload(f, 'receipt'); }
@@ -308,28 +317,28 @@ var V = {
     var d = S.panel, p = d.program, r = d.my_role, h = head(ROLE[r] + ' · ' + esc(p.title)) + msgs();
     var bl = Array.isArray(S.bl) ? S.bl : [], todo = d.todo.slice();
     if (p.started && r !== 'assistant' && bl.some(function (x) { return !x.buddy_id; })) todo.push('single_member');
-    if (todo.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + todo.map(function (t) { return '<div>' + TODO[t] + '</div>'; }).join('') + '</div>';
+    if (todo.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + todo.map(function (t) { return '<div class="todo" data-a="jump" data-id="' + t + '"><span>' + TODO[t] + '</span><span class="arr">›</span></div>'; }).join('') + '</div>';
     if (r !== 'assistant') {
       h += '<div class="col" style="gap:8px"><button class="line" data-a="tab" data-id="fails">Залёты' + (d.fails_new ? ' · новых: ' + d.fails_new : '') + '</button><div class="row"><button class="ghost sm" data-a="tab" data-id="dz">ДЗ и задания</button><button class="ghost sm" data-a="tab" data-id="groups">Малые группы</button></div>' +
         '<div class="row"><button class="ghost sm" data-a="tab" data-id="rit" data-x="morning">Утренние ритуалы</button><button class="ghost sm" data-a="tab" data-id="rit" data-x="evening">Вечерние ритуалы</button></div></div>';
       var full = r !== 'capcap';
-      h += '<h2>КП</h2><div class="card">' + (full ? inp('ptitle', 'Название', p.title) + inp('pcity', 'Город', p.city) + inp('pstart', 'Старт КП (время Астаны)', toInput(p.start_at), 'datetime-local') : '<div class="kv"><span>Старт КП</span><span>' + dt(p.start_at) + '</span></div>') +
+      h += '<h2 id="s_kp">КП</h2><div class="card">' + (full ? inp('ptitle', 'Название', p.title) + inp('pcity', 'Город', p.city) + inp('pstart', 'Старт КП (время Астаны)', toInput(p.start_at), 'datetime-local') : '<div class="kv"><span>Старт КП</span><span>' + dt(p.start_at) + '</span></div>') +
         inp('pdz', 'Срок сдачи ДЗ (время Астаны)', toInput(p.dz_deadline), 'datetime-local') +
         '<div class="kv"><span>Утренний ритуал</span><span>06:00 – 08:59</span></div><div class="kv"><span>Вечерний ритуал</span><span>20:00 – 22:59</span></div><button data-a="saveSettings"' + dis() + '>Сохранить</button></div>';
     }
-    h += '<h2>Реквизиты</h2>';
+    h += '<h2 id="s_pay">Реквизиты</h2>';
     if (r === 'assistant' || r === 'organizer') h += '<div class="card">' + inp('payto', 'Куда платить', p.pay_to, 'text', 'например, номер Kaspi') + inp('payrec', 'Получатель', p.pay_recipient) + '<div class="col"><label for="price">Сумма, ₸ (повторным — 50% автоматически)</label><input id="price" type="text" inputmode="numeric" value="' + (p.price == null ? '' : Number(p.price)) + '"></div><button data-a="savePay"' + dis() + '>Сохранить реквизиты</button></div>';
     else h += '<div class="card"><div class="kv"><span>Сумма</span><span>' + money(p.price) + '</span></div><div class="kv"><span>Куда платить</span><span>' + (p.pay_to ? esc(p.pay_to) : 'не указано') + '</span></div><div class="xs muted">Реквизиты вносит ассистент или организатор.</div></div>';
     function payLine(a) { return a.pay_method === 'cash' ? '<div class="small">Наличными. Кому отдал: ' + esc(a.cash_to) + '</div>' : '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + pub(esc(a.receipt_path)) + '">Открыть чек</a>'; }
     if (d.applications) {
-      h += '<h2>Заявки</h2>';
+      h += '<h2 id="s_apps">Заявки</h2>';
       if (!d.applications.length) h += '<p class="muted small">Новых заявок нет.</p>';
       d.applications.forEach(function (a) {
         h += '<div class="card"><div class="between"><div class="b">' + who(a) + '</div><div style="flex:none">' + money(a.amount) + '</div></div>' +
           (a.repeat_auto ? '<div class="xs muted">Проходит повторно (сайт узнал по номеру), скидка 50%</div>' : a.repeat_claim ? '<div class="xs" style="color:var(--goldt)">Отметил «прохожу повторно» — проверьте, скидка 50%</div>' : '') + payLine(a) +
           (d.can_decide ? '<div class="row"><button class="sm" data-a="decide" data-id="' + a.id + '" data-x="1"' + dis() + '>Одобрить</button><button class="ghost sm" data-a="decide" data-id="' + a.id + '" data-x="0"' + dis() + '>Отклонить</button></div>' : '<div class="xs muted">После старта заявки одобряют куратор или организатор.</div>') + '</div>';
       });
-      h += '<h2>Кандидаты на капитаны</h2>';
+      h += '<h2 id="s_mem">Кандидаты на капитаны</h2>';
       if (!d.members.length) h += '<p class="muted small">Пока никого.</p>';
       d.members.forEach(function (m) {
         h += '<div class="card' + (m.await ? ' hot' : '') + '"><div class="b">' + who(m) + '</div><div class="small muted">Бади: ' + (m.buddies ? esc(m.buddies) : 'нет') + '</div>';
