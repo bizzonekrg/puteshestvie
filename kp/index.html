@@ -144,7 +144,8 @@ var L = {
   fails: async function () { S.f = await rpc('kap_fails_list', P()); },
   panel: async function () { S.panel = await rpc('kap_program_panel', P()); var st = S.panel.my_role !== 'assistant'; S.bl = st ? await rpc('kap_buddy_admin', P()) : []; S.dropped = st ? await rpc('kap_dropped', P()) : []; }
 };
-function go(view, pre) { return run(async function () { if (pre) pre(); await L[view](); S.view = view; window.scrollTo(0, 0); }); }
+function go(view, pre) { return run(async function () { if (pre) pre(); await L[view](); S.st = []; if (S.pid && ['home', 'login', 'name', 'admin', 'create', 'apply'].indexOf(view) < 0) { try { S.st = await rpc('kap_single_timers', P()); } catch (e) { S.st = []; } } S.view = view; window.scrollTo(0, 0); }); }
+function warn() { var a = Array.isArray(S.st) ? S.st : []; if (!a.length) return ''; return '<div class="card hot"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt)">Без бади · до выбытия из проекта</div>' + a.map(function (x) { return '<div class="between"><div>' + esc(x.name) + '</div><div class="cd b" style="flex:none;font-family:Oswald,sans-serif;font-size:20px;color:var(--goldt)" data-t="' + esc(x.until) + '"></div></div>'; }).join('') + '</div>'; }
 
 var A = {
   login: function () { return run(async function () {
@@ -246,7 +247,7 @@ function nav() {
   var h = head(esc(p ? p.title : '')) + '<div class="tabs">';
   if (isStaff()) h += '<button data-a="openPanel" data-id="' + S.pid + '">← Панель</button>' + tabBtn('fails', 'Залёты'); else h += tabBtn('buddy', 'Бади');
   h += tabBtn('dz', 'ДЗ') + tabBtn('rit', 'Утренние ритуалы', 'morning') + tabBtn('rit', 'Вечерние ритуалы', 'evening') + (ge ? tabBtn('groups', 'Малые группы') : '') + tabBtn('people', 'Участники КП');
-  return h + '</div>' + msgs();
+  return h + '</div>' + msgs() + warn();
 }
 function fileView(path) {
   if (!path) return '';
@@ -299,7 +300,7 @@ var V = {
       '<div class="card"><div class="kv"><span>Сумма</span><span id="amt" class="b"></span></div><div class="kv"><span>Куда платить</span><span>' + esc(p.pay_to) + '</span></div>' +
       (p.pay_recipient ? '<div class="kv"><span>Получатель</span><span>' + esc(p.pay_recipient) + '</span></div>' : '') + '</div>' +
       (p.repeat_auto ? '<div class="small muted">Вы проходите КП повторно — скидка 50%.</div><input id="repeat" type="checkbox" checked hidden>' : '<label class="chk"><input id="repeat" type="checkbox"> Прохожу КП повторно (скидка 50%)</label>') +
-      '<label class="file"><input id="receipt" data-f="Прикрепить чек об оплате" type="file" accept="image/*,application/pdf"><span>Прикрепить чек об оплате</span></label>' +
+      '<label class="file"><input id="receipt" data-f="Прикрепить чек об оплате" type="file" accept="image/*,application/pdf"><span>Прикрепить чек об оплате</span></label><div class="xs muted">Файл не больше 50 МБ</div>' +
       '<div class="xs muted" style="text-align:center">или</div><label class="chk"><input id="cash" type="checkbox"> Оплатил наличными</label>' + inp('cashto', 'Кому отдал', '') +
       '<button data-a="apply" data-busy' + dis() + '>Подать заявку</button>' + back();
   },
@@ -314,7 +315,7 @@ var V = {
     return h + back();
   },
   panel: function () {
-    var d = S.panel, p = d.program, r = d.my_role, h = head(ROLE[r] + ' · ' + esc(p.title)) + msgs();
+    var d = S.panel, p = d.program, r = d.my_role, h = head(ROLE[r] + ' · ' + esc(p.title)) + msgs() + warn();
     var bl = Array.isArray(S.bl) ? S.bl : [], todo = d.todo.slice();
     if (p.started && r !== 'assistant' && bl.some(function (x) { return !x.buddy_id; })) todo.push('single_member');
     if (todo.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + todo.map(function (t) { return '<div class="todo" data-a="jump" data-id="' + t + '"><span>' + TODO[t] + '</span><span class="arr">›</span></div>'; }).join('') + '</div>';
@@ -412,7 +413,7 @@ var V = {
           : (t.my ? '<div class="small muted">Отправлено: ' + dt(t.my.submitted_at) + '</div>' : '') + '<button class="line sm" data-a="openTask" data-id="' + t.id + '">Открыть</button>') + '</div>';
     });
     if (d.is_staff) h += '<h2>Новое задание</h2><div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) +
-      '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>';
+      '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label><div class="xs muted">Файл не больше 50 МБ</div>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>';
     return h + back();
   },
   tedit: function () {
@@ -427,14 +428,14 @@ var V = {
     h += (t.attach || []).map(fileView).join('');
     if (t.deadline) h += '<p class="small muted">Сдать до: ' + dt(t.deadline) + '</p>';
     if (my.submitted_at) h += '<p class="small muted">Отправлено: ' + dt(my.submitted_at) + '</p>';
-    function fin(i, label, accept) { return '<div class="col">' + fileView((my.files || [])[i]) + '<label class="file"><input id="f' + i + '" data-f="' + label + '" type="file" accept="' + accept + '"><span>' + label + '</span></label></div>'; }
+    function fin(i, label, accept) { return '<div class="col">' + fileView((my.files || [])[i]) + '<label class="file"><input id="f' + i + '" data-f="' + label + '" type="file" accept="' + accept + '"><span>' + label + '</span></label>' + (accept ? '' : '<div class="xs muted">Файл не больше 50 МБ</div>') + '</div>'; }
     if (t.kind === 'anketa') {
       ANK.forEach(function (a) { h += inp('a_' + a[0], a[1], d[a[0]], a[0] === 'birth' ? 'date' : a[0] === 'phones' ? 'tel' : 'text'); });
       h += '<div class="card hot"><div class="logo" style="font-size:18px">Экстренный контакт</div>' + inp('a_em_name', 'Имя', d.em_name) + inp('a_em_rel', 'Кем приходится', d.em_rel) + inp('a_em_phone', 'Телефон', d.em_phone, 'tel') + '</div>';
     } else if (t.kind === 'photos3') {
       h += fin(0, 'Фас — прямо', 'image/*') + fin(1, 'Левый профиль', 'image/*') + fin(2, 'Правый профиль', 'image/*');
     } else if (t.kind === 'video') {
-      h += '<div class="card small muted"><div class="b" style="color:var(--text)">Перед съёмкой поставьте в камере качество HD 720p, 30 кадров/с — так видео загрузится быстро.</div><div>iPhone: Настройки → Камера → Запись видео.</div><div>Android: Камера → значок настроек → Разрешение видео.</div></div>' + fin(0, 'Загрузить видео', 'video/*');
+      h += '<div class="card small muted"><div class="b" style="color:var(--text)">Перед съёмкой поставьте в камере качество HD 720p, 30 кадров/с — так видео загрузится быстро.</div><div>iPhone: Настройки → Камера → Запись видео.</div><div>Android: Камера → значок настроек → Разрешение видео.</div><div class="b" style="color:var(--text)">Видео не больше 50 МБ, это примерно 40 секунд.</div></div>' + fin(0, 'Загрузить видео', 'video/*');
     } else if (t.kind === 'photo') { h += fin(0, 'Прикрепить фото', 'image/*'); }
     else h += area('t_text', 'Ответ', d.text, 6) + fin(0, 'Прикрепить файл, фото или видео', '');
     return h + '<button data-a="sendTask" data-busy' + dis() + '>Отправить</button><button class="ghost sm" data-a="tab" data-id="dz">← К заданиям</button>';
@@ -511,11 +512,13 @@ var V = {
 
 function updAmount() { var p = prog(), e = document.getElementById('amt'); if (!p || !e) return; e.textContent = money(p.repeat_auto || checked('repeat') ? Math.round(p.price * 50) / 100 : p.price); }
 function tick() {
+  function z(n) { return (n < 10 ? '0' : '') + n; }
+  var cds = document.querySelectorAll('.cd'), i, c, left;
+  for (i = 0; i < cds.length; i++) { c = cds[i]; left = Math.floor((Date.parse(c.getAttribute('data-t')) - Date.now()) / 1000); c.textContent = left <= 0 ? 'время вышло' : z(Math.floor(left / 3600)) + ':' + z(Math.floor(left % 3600 / 60)) + ':' + z(left % 60); }
   var e = document.getElementById('timer'); if (!e) return;
   var ms = Date.parse(e.getAttribute('data-t')) - Date.now();
   if (ms <= 0) { if (!S.busy) go('buddy'); return; }
   var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
-  function z(n) { return (n < 10 ? '0' : '') + n; }
   e.innerHTML = '<div><b>' + z(d) + '</b><i>дней</i></div><div><b>' + z(h) + '</b><i>часов</i></div><div><b>' + z(m) + '</b><i>минут</i></div><div><b>' + z(ss) + '</b><i>секунд</i></div>';
 }
 function render() {
