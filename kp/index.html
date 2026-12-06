@@ -70,14 +70,14 @@ var ERR = {
   no_receipt: 'Прикрепите чек об оплате', no_cash_to: 'Напишите, кому отдали наличные', is_candidate: 'Этот человек — участник этой КП',
   after_start: 'После старта заявки одобряют куратор или организатор', self: 'С самим собой так нельзя', no_title: 'Напишите название',
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
-  has_buddy: 'У одного из вас уже есть бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
+  has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
   bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 720p', has_group: 'Вы уже в малой группе',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
 var TODO = { no_requisites: 'Реквизиты не указаны — участники не смогут оплатить', no_start: 'Не задан старт КП', no_dz_deadline: 'Не задан срок сдачи ДЗ', pending_apps: 'Есть неодобренные заявки',
-  buddy_decision: 'Участник покинул проект — решите, остаётся ли его бади', new_fails: 'Есть новые залёты', no_groups: 'Малые группы ещё не введены' };
+  buddy_decision: 'Участник покинул проект — решите, остаётся ли его бади', single_member: 'Есть участник без бади — свяжите его', new_fails: 'Есть новые залёты', no_groups: 'Малые группы ещё не введены' };
 var ANK = [['fio', 'ФИО'], ['birth', 'Дата рождения'], ['address', 'Адрес проживания'], ['phones', 'Телефоны для связи'], ['work', 'Место работы'], ['activity', 'Род деятельности'], ['instagram', 'Instagram'], ['gmail', 'Почта Gmail']];
 var EVE = [['did', 'Что сделал?', 4], ['felt', 'Что понял / почувствовал?', 2], ['plan', 'План на завтра', 4], ['top3', 'Три приоритетные задачи', 2], ['state', 'Состояние, с которым хочешь прожить день', 2]];
 
@@ -138,7 +138,7 @@ var L = {
   groups: async function () { S.g = await rpc('kap_groups_state', P()); },
   people: async function () { S.people = await rpc('kap_people', P()); },
   fails: async function () { S.f = await rpc('kap_fails_list', P()); },
-  panel: async function () { S.panel = await rpc('kap_program_panel', P()); }
+  panel: async function () { S.panel = await rpc('kap_program_panel', P()); S.bl = S.panel.my_role === 'assistant' ? [] : await rpc('kap_buddy_admin', P()); }
 };
 function go(view, pre) { return run(async function () { if (pre) pre(); await L[view](); S.view = view; window.scrollTo(0, 0); }); }
 
@@ -184,6 +184,10 @@ var A = {
   resetPin: function (id) { if (!confirm('Сбросить код? При следующем входе человек придумает новый.')) return; return run(async function () { await rpc('kap_pin_reset', P({ p_user: id })); S.info = 'Код сброшен'; }); },
   leave: function (id) { if (!confirm('Отметить, что участник покинул проект?')) return; return run(async function () { await rpc('kap_member_leave', P({ p_user: id })); await L.panel(); }); },
   stay: function (id, yes) { if (yes !== '1' && !confirm('Этот участник тоже уходит из проекта?')) return; return run(async function () { await rpc('kap_member_decide', P({ p_user: id, p_stay: yes === '1' })); await L.panel(); }); },
+  breakB: function (id) { if (!confirm('Разорвать связку бади этого участника?')) return; return run(async function () { await rpc('kap_buddy_break', P({ p_user: id })); await L.panel(); S.info = 'Связка разорвана'; }); },
+  linkB: function (id) { return run(async function () { await rpc('kap_buddy_link', P({ p_user: id, p_target: val('bl_' + id) })); await L.panel(); S.info = 'Бади связаны'; }); },
+  editTask: function (id) { A.pickTask(id); S.view = 'tedit'; S.err = ''; S.info = ''; render(); window.scrollTo(0, 0); },
+  saveTask: function () { return run(async function () { var t = S.task; await rpc('kap_task_save', P({ p_task: t.id, p_title: val('et_title'), p_body: val('et_body'), p_kind: t.kind, p_deadline: fromInput(val('et_dl')), p_active: true })); await L.dz(); S.view = 'dz'; S.info = 'Задание изменено'; }); },
   grant: function () { return run(async function () { await rpc('kap_admin_grant', T({ p_phone: val('gtel'), p_role: val('grole') })); S.admin = await rpc('kap_admin_list', T()); S.info = 'Роль выдана'; }); },
   revoke: function (ph) { if (!confirm('Снять право создавать КП?')) return; return run(async function () { await rpc('kap_admin_revoke', T({ p_phone: ph })); S.admin = await rpc('kap_admin_list', T()); }); },
   propose: function (id) { return run(async function () { await rpc('kap_buddy_propose', P({ p_to: id, p_message: val('bmsg') })); await L.buddy(); S.info = 'Предложение отправлено'; }); },
@@ -224,7 +228,7 @@ function back() { return '<button class="ghost sm" data-a="home">← К спис
 function dis() { return S.busy ? ' disabled' : ''; }
 function inp(id, label, v, type, ph) { return '<div class="col"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(v) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '></div>'; }
 function area(id, label, v, rows) { return '<div class="col"><label for="' + id + '">' + label + '</label><textarea id="' + id + '" rows="' + (rows || 3) + '">' + esc(v) + '</textarea></div>'; }
-function tabBtn(v, label, k) { var on = (S.view === v && (v !== 'rit' || S.rk === k)) || (v === 'dz' && S.view === 'task') || (v === 'people' && S.view === 'member'); return '<button class="' + (on ? 'on' : '') + '" data-a="tab" data-id="' + v + '" data-x="' + (k || '') + '">' + label + '</button>'; }
+function tabBtn(v, label, k) { var on = (S.view === v && (v !== 'rit' || S.rk === k)) || (v === 'dz' && (S.view === 'task' || S.view === 'tedit')) || (v === 'people' && S.view === 'member'); return '<button class="' + (on ? 'on' : '') + '" data-a="tab" data-id="' + v + '" data-x="' + (k || '') + '">' + label + '</button>'; }
 function nav() {
   var p = prog(), ge = isStaff() || (S.b && S.b.groups_enabled) || (S.g && S.g.enabled);
   var h = head(esc(p ? p.title : '')) + '<div class="tabs">';
@@ -299,7 +303,9 @@ var V = {
   },
   panel: function () {
     var d = S.panel, p = d.program, r = d.my_role, h = head(ROLE[r] + ' · ' + esc(p.title)) + msgs();
-    if (d.todo.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + d.todo.map(function (t) { return '<div>' + TODO[t] + '</div>'; }).join('') + '</div>';
+    var bl = Array.isArray(S.bl) ? S.bl : [], todo = d.todo.slice();
+    if (p.started && r !== 'assistant' && bl.some(function (x) { return !x.buddy_id; })) todo.push('single_member');
+    if (todo.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + todo.map(function (t) { return '<div>' + TODO[t] + '</div>'; }).join('') + '</div>';
     if (r !== 'assistant') {
       h += '<div class="col" style="gap:8px"><button class="line" data-a="tab" data-id="fails">Залёты' + (d.fails_new ? ' · новых: ' + d.fails_new : '') + '</button><div class="row"><button class="ghost sm" data-a="tab" data-id="dz">ДЗ и задания</button><button class="ghost sm" data-a="tab" data-id="groups">Малые группы</button></div>' +
         '<div class="row"><button class="ghost sm" data-a="tab" data-id="rit" data-x="morning">Утренние ритуалы</button><button class="ghost sm" data-a="tab" data-id="rit" data-x="evening">Вечерние ритуалы</button></div></div>';
@@ -325,6 +331,15 @@ var V = {
       d.members.forEach(function (m) {
         h += '<div class="card' + (m.await ? ' hot' : '') + '"><div class="b">' + who(m) + '</div><div class="small muted">Бади: ' + (m.buddies ? esc(m.buddies) : 'нет') + '</div>';
         if (m.await && d.can_leave) h += '<div class="small">Его бади покинул проект. Что с этим участником?</div><div class="row"><button class="sm" data-a="stay" data-id="' + m.user_id + '" data-x="1">Оставить в проекте</button><button class="ghost sm" data-a="stay" data-id="' + m.user_id + '" data-x="0">Уходит тоже</button></div>';
+        if (r === 'curator' && !m.await) {
+          var rec = null, opts = '', seen = {}; bl.forEach(function (x) { if (x.user_id === m.user_id) rec = x; });
+          if (rec && rec.buddy_id) h += '<button class="ghost sm" data-a="breakB" data-id="' + m.user_id + '">Разорвать связку</button>';
+          else if (rec) {
+            bl.forEach(function (x) { if (x.user_id !== m.user_id && !x.buddy_id) opts += '<option value="' + x.user_id + '">' + esc(x.name) + '</option>'; });
+            bl.forEach(function (x) { if (!x.buddy_id || seen[x.buddy_id]) return; var g = bl.filter(function (y) { return y.buddy_id === x.buddy_id; }); seen[x.buddy_id] = 1; if (g.length === 2) opts += '<option value="' + x.user_id + '">третьим к: ' + esc(g[0].name) + ' и ' + esc(g[1].name) + '</option>'; });
+            if (opts) h += '<div class="row"><select id="bl_' + m.user_id + '">' + opts + '</select><button class="sm" style="flex:none" data-a="linkB" data-id="' + m.user_id + '">Связать</button></div>';
+          }
+        }
         h += '<div class="row"><button class="ghost sm" data-a="openMember" data-id="' + m.user_id + '">Задания</button><button class="ghost sm" data-a="resetPin" data-id="' + m.user_id + '">Сбросить код</button></div>' +
           (d.can_leave && !m.await ? '<button class="ghost sm" style="color:#FFB4A8;border-color:#5A2A24" data-a="leave" data-id="' + m.user_id + '">Покинул проект</button>' : '') + '</div>';
       });
@@ -377,12 +392,17 @@ var V = {
     if (!d.is_staff) h += '<div class="card small muted">Анкету, фото и видео увидят все участники вашей КП.</div>';
     d.tasks.forEach(function (t, i) {
       h += '<div class="card"><div class="b">' + (i + 1) + '. ' + esc(t.title) + '</div>' + (t.deadline ? '<div class="small muted">Сдать до: ' + dt(t.deadline) + '</div>' : '') +
-        (d.is_staff ? (t.body ? '<div class="small pre muted">' + esc(t.body) + '</div>' : '') + (t.attach || []).map(fileView).join('') + (t.is_base ? '<div class="xs muted">базовое задание</div>' : '<button class="ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать задание</button>')
+        (d.is_staff ? (t.body ? '<div class="small pre muted">' + esc(t.body) + '</div>' : '') + (t.attach || []).map(fileView).join('') + (t.is_base ? '<div class="xs muted">базовое задание</div>' : '<div class="row"><button class="ghost sm" data-a="editTask" data-id="' + t.id + '">Изменить</button><button class="ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать</button></div>')
           : (t.my ? '<div class="small muted">Отправлено: ' + dt(t.my.submitted_at) + '</div>' : '') + '<button class="line sm" data-a="openTask" data-id="' + t.id + '">Открыть</button>') + '</div>';
     });
     if (d.is_staff) h += '<h2>Новое задание</h2><div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) +
       '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>';
     return h + back();
+  },
+  tedit: function () {
+    var t = S.task; if (!t) return V.dz();
+    return nav() + '<h1>Изменить задание</h1>' + inp('et_title', 'Название', t.title) + area('et_body', 'Текст задания', t.body, 4) + inp('et_dl', 'Срок (время Астаны)', toInput(t.deadline), 'datetime-local') +
+      '<button data-a="saveTask"' + dis() + '>Сохранить</button><button class="ghost sm" data-a="tab" data-id="dz">← К заданиям</button>';
   },
   task: function () {
     var t = S.task; if (!t) return V.dz();
