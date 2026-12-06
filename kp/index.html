@@ -443,7 +443,7 @@ var V = {
     } else if (t.kind === 'photos3') {
       h += fin(0, 'Фас — прямо', 'image/*') + fin(1, 'Левый профиль', 'image/*') + fin(2, 'Правый профиль', 'image/*');
     } else if (t.kind === 'video') {
-      h += '<div class="card small muted"><div class="b" style="color:var(--text)">Снимайте в качестве 480p — так видео загрузится быстро. Если в камере нет 480p, поставьте самое низкое: HD 720p, 30 кадров/с.</div><div>iPhone: Настройки → Камера → Запись видео.</div><div>Android: Камера → значок настроек → Разрешение видео.</div><div class="b" style="color:var(--text)">Видео не больше 50 МБ.</div></div>' + fin(0, 'Загрузить видео', 'video/*');
+      h += '<div class="card small muted"><div class="b" style="color:var(--text)">Снимайте в качестве 480p — так видео загрузится быстро. Если в камере нет 480p, пересохраните видео в 480p через приложение для монтажа.</div><div>iPhone: Настройки → Камера → Запись видео.</div><div>Android: Камера → значок настроек → Разрешение видео.</div><div class="b" style="color:var(--text)">Видео не больше 50 МБ.</div></div>' + fin(0, 'Загрузить видео', 'video/*');
     } else if (t.kind === 'photo') { h += fin(0, 'Прикрепить фото', 'image/*'); }
     else h += area('t_text', 'Ответ', d.text, 6) + fin(0, 'Прикрепить файл, фото или видео', '');
     return h + '<button data-a="sendTask" data-busy' + dis() + '>Отправить</button><button class="ghost sm" data-a="tab" data-id="dz">← К заданиям</button>';
