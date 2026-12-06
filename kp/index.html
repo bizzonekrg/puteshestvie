@@ -508,7 +508,7 @@ var V = {
   },
   rep: function () {
     var d = S.rep, h = nav() + '<h1>Цена слова</h1><p class="small muted">Цена слова — два видео: 2 минуты с кирпичом и отдельно 100 берпи на камеру.</p>';
-    var ST = { submitted: 'Отправлено', accepted: 'Принято', redo: 'Есть нарушения', closed: 'Есть нарушения' };
+    var ST = { submitted: 'Отправлено', accepted: 'Принято', redo: 'Есть нарушения. Переделайте и загрузите заново', closed: 'Есть нарушения' };
     if (!d.mine.length) h += '<p class="muted small">Пусто.</p>';
     d.mine.forEach(function (q) {
       h += '<div class="card' + (q.status === 'due' || q.status === 'redo' ? ' hot' : '') + '"><div class="logo" style="font-size:20px">Цена слова · залёт №' + q.num + '</div>';
@@ -531,7 +531,7 @@ var V = {
       var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : x.kind === 'report' ? '«Цена слова» не сдана' : x.kind === 'violation' ? 'Нарушения в «Цене слова»' : 'ДЗ · ' + esc(x.task);
       var RS = { due: 'не сдал', submitted: 'ждёт проверки', accepted: 'принят', redo: 'есть нарушения, пересдаёт', closed: 'есть нарушения' }, reps = '';
       (x.reports || []).forEach(function (q) {
-        reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · срок пропущен' : '') + '</div></div>';
+        reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · по ней новый залёт' : '') + '</div></div>';
         if (q.submitted_at) reps += '<div class="xs muted">Отправлено: ' + dt(q.submitted_at) + '</div><div class="xs muted">С кирпичом</div>' + fileView(q.brick) + '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
         if (q.status === 'submitted') reps += '<div class="row"><button class="sm" data-a="chk" data-id="' + q.id + '" data-x="1">Принял</button><button class="ghost sm" data-a="chk" data-id="' + q.id + '" data-x="0">Есть нарушения</button></div>';
         reps += '</div>';
