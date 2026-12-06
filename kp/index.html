@@ -112,6 +112,7 @@ async function rpc(fn, args) {
 }
 function T(extra) { var a = { p_token: S.token }; for (var k in (extra || {})) a[k] = extra[k]; return a; }
 function P(extra) { var a = T(extra); a.p_program = S.pid; return a; }
+function kindOf(f) { var t = f.type || ''; return t.indexOf('video/') === 0 ? 'video' : t.indexOf('image/') === 0 ? 'photo' : 'file'; }
 async function upload(file, kind) {
   if (file.size > 50 * 1024 * 1024) throw new Error('too_big');
   var ext = (/\.([A-Za-z0-9]{1,5})$/.exec(file.name) || [])[1] || (kind === 'video' ? 'mp4' : 'jpg');
@@ -194,12 +195,12 @@ var A = {
     var t = S.task, data = {}, files = (t.my && t.my.files) ? t.my.files.slice() : [], i, f;
     if (t.kind === 'anketa') { ANK.concat([['em_name'], ['em_rel'], ['em_phone']]).forEach(function (a) { data[a[0]] = val('a_' + a[0]).trim(); }); }
     if (t.kind === 'text') data.text = val('t_text');
-    var n = t.kind === 'photos3' ? 3 : (t.kind === 'video' || t.kind === 'photo') ? 1 : 0;
-    for (i = 0; i < n; i++) { f = document.getElementById('f' + i).files[0]; if (f) files[i] = await upload(f, t.kind === 'video' ? 'video' : 'photo'); else if (files[i] === undefined) files[i] = ''; }
+    var n = t.kind === 'photos3' ? 3 : t.kind === 'anketa' ? 0 : 1;
+    for (i = 0; i < n; i++) { f = document.getElementById('f' + i).files[0]; if (f) files[i] = await upload(f, t.kind === 'video' ? 'video' : t.kind === 'text' ? kindOf(f) : 'photo'); else if (files[i] === undefined) files[i] = ''; }
     await rpc('kap_task_submit', T({ p_task: t.id, p_data: data, p_files: files }));
     await L.dz(); A.pickTask(t.id); S.info = 'Отправлено';
   }); },
-  addTask: function () { return run(async function () { await rpc('kap_task_save', P({ p_task: null, p_title: val('nt_title'), p_body: val('nt_body'), p_kind: val('nt_kind'), p_deadline: fromInput(val('nt_dl')), p_active: true })); await L.dz(); S.info = 'Задание добавлено'; }); },
+  addTask: function () { return run(async function () { var fs = document.getElementById('nt_file').files, files = [], i; for (i = 0; i < fs.length; i++) files.push(await upload(fs[i], kindOf(fs[i]))); await rpc('kap_task_put', P({ p_title: val('nt_title'), p_body: val('nt_body'), p_deadline: fromInput(val('nt_dl')), p_files: files })); await L.dz(); S.info = 'Задание добавлено'; }); },
   offTask: function (id) { if (!confirm('Убрать это задание из ДЗ?')) return; return run(async function () { var t; S.dz.tasks.forEach(function (x) { if (x.id === id) t = x; }); await rpc('kap_task_save', P({ p_task: id, p_title: t.title, p_body: t.body, p_kind: t.kind, p_deadline: t.deadline, p_active: false })); await L.dz(); }); },
   sendRit: function () { return run(async function () {
     var d = {};
@@ -376,17 +377,18 @@ var V = {
     if (!d.is_staff) h += '<div class="card small muted">Анкету, фото и видео увидят все участники вашей КП.</div>';
     d.tasks.forEach(function (t, i) {
       h += '<div class="card"><div class="b">' + (i + 1) + '. ' + esc(t.title) + '</div>' + (t.deadline ? '<div class="small muted">Сдать до: ' + dt(t.deadline) + '</div>' : '') +
-        (d.is_staff ? (t.body ? '<div class="small pre muted">' + esc(t.body) + '</div>' : '') + (t.is_base ? '<div class="xs muted">базовое задание</div>' : '<button class="ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать задание</button>')
+        (d.is_staff ? (t.body ? '<div class="small pre muted">' + esc(t.body) + '</div>' : '') + (t.attach || []).map(fileView).join('') + (t.is_base ? '<div class="xs muted">базовое задание</div>' : '<button class="ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать задание</button>')
           : (t.my ? '<div class="small muted">Отправлено: ' + dt(t.my.submitted_at) + '</div>' : '') + '<button class="line sm" data-a="openTask" data-id="' + t.id + '">Открыть</button>') + '</div>';
     });
     if (d.is_staff) h += '<h2>Новое задание</h2><div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) +
-      '<div class="col"><label for="nt_kind">Что сдаёт кандидат</label><select id="nt_kind"><option value="text">Текст</option><option value="photo">Фото</option><option value="video">Видео</option></select></div>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + '<button data-a="addTask"' + dis() + '>Добавить задание</button></div>';
+      '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>';
     return h + back();
   },
   task: function () {
     var t = S.task; if (!t) return V.dz();
     var my = t.my || { data: {}, files: [] }, d = my.data || {}, h = nav() + '<h1>' + esc(t.title) + '</h1>';
     if (t.body) h += '<p class="pre">' + esc(t.body) + '</p>';
+    h += (t.attach || []).map(fileView).join('');
     if (t.deadline) h += '<p class="small muted">Сдать до: ' + dt(t.deadline) + '</p>';
     if (my.submitted_at) h += '<p class="small muted">Отправлено: ' + dt(my.submitted_at) + '</p>';
     function fin(i, label, accept) { return '<div class="col">' + fileView((my.files || [])[i]) + '<label class="file"><input id="f' + i + '" data-f="' + label + '" type="file" accept="' + accept + '"><span>' + label + '</span></label></div>'; }
@@ -398,7 +400,7 @@ var V = {
     } else if (t.kind === 'video') {
       h += '<div class="card small muted"><div class="b" style="color:var(--text)">Перед съёмкой поставьте в камере качество HD 720p, 30 кадров/с — так видео загрузится быстро.</div><div>iPhone: Настройки → Камера → Запись видео.</div><div>Android: Камера → значок настроек → Разрешение видео.</div></div>' + fin(0, 'Загрузить видео', 'video/*');
     } else if (t.kind === 'photo') { h += fin(0, 'Прикрепить фото', 'image/*'); }
-    else h += area('t_text', 'Ответ', d.text, 6);
+    else h += area('t_text', 'Ответ', d.text, 6) + fin(0, 'Прикрепить файл, фото или видео', '');
     return h + '<button data-a="sendTask" data-busy' + dis() + '>Отправить</button><button class="ghost sm" data-a="tab" data-id="dz">← К заданиям</button>';
   },
   rit: function () {
@@ -501,7 +503,7 @@ document.addEventListener('click', function (ev) {
 document.addEventListener('change', function (ev) {
   var t = ev.target;
   if (t.id === 'repeat') updAmount();
-  if (t.type === 'file') { var f = t.files[0], n = t.parentNode.querySelector('span'); if (n) n.textContent = f ? 'Выбрано: ' + f.name : t.getAttribute('data-f'); }
+  if (t.type === 'file') { var f = t.files[0], n = t.parentNode.querySelector('span'); if (n) n.textContent = t.files.length > 1 ? 'Выбрано файлов: ' + t.files.length : f ? 'Выбрано: ' + f.name : t.getAttribute('data-f'); }
 });
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
