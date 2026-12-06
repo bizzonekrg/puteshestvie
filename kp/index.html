@@ -81,7 +81,7 @@ var ERR = {
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
 var TODO = { no_requisites: 'Реквизиты не указаны — участники не смогут оплатить', no_start: 'Не задан старт КП', no_dz_deadline: 'Не задан срок сдачи ДЗ', pending_apps: 'Есть неодобренные заявки',
-  buddy_decision: 'Участник покинул проект — решите, остаётся ли его бади', single_member: 'Есть участник без бади — свяжите его', new_fails: 'Есть новые залёты', no_groups: 'Малые группы ещё не введены' };
+  buddy_decision: 'Участник покинул проект — решите, остаётся ли его бади', single_member: 'Есть участник без бади — через сутки после ухода бади он покинет проект', new_fails: 'Есть новые залёты', no_groups: 'Малые группы ещё не введены' };
 var ANK = [['fio', 'ФИО'], ['birth', 'Дата рождения'], ['address', 'Адрес проживания'], ['phones', 'Телефоны для связи'], ['work', 'Место работы'], ['activity', 'Род деятельности'], ['instagram', 'Instagram'], ['gmail', 'Почта Gmail']];
 var EVE = [['did', 'Что сделал?', 4], ['felt', 'Что понял / почувствовал?', 2], ['plan', 'План на завтра', 4], ['top3', 'Три приоритетные задачи', 2], ['state', 'Состояние, с которым хочешь прожить день', 2]];
 
@@ -142,7 +142,7 @@ var L = {
   groups: async function () { S.g = await rpc('kap_groups_state', P()); },
   people: async function () { S.people = await rpc('kap_people', P()); },
   fails: async function () { S.f = await rpc('kap_fails_list', P()); },
-  panel: async function () { S.panel = await rpc('kap_program_panel', P()); S.bl = S.panel.my_role === 'assistant' ? [] : await rpc('kap_buddy_admin', P()); }
+  panel: async function () { S.panel = await rpc('kap_program_panel', P()); var st = S.panel.my_role !== 'assistant'; S.bl = st ? await rpc('kap_buddy_admin', P()) : []; S.dropped = st ? await rpc('kap_dropped', P()) : []; }
 };
 function go(view, pre) { return run(async function () { if (pre) pre(); await L[view](); S.view = view; window.scrollTo(0, 0); }); }
 
@@ -355,6 +355,10 @@ var V = {
         h += '<div class="row"><button class="ghost sm" data-a="openMember" data-id="' + m.user_id + '">Задания</button><button class="ghost sm" data-a="resetPin" data-id="' + m.user_id + '">Сбросить код</button></div>' +
           (d.can_leave && !m.await ? '<button class="ghost sm" style="color:#FFB4A8;border-color:#5A2A24" data-a="leave" data-id="' + m.user_id + '">Покинул проект</button>' : '') + '</div>';
       });
+    }
+    if (Array.isArray(S.dropped) && S.dropped.length) {
+      h += '<h2>Выбыли без бади</h2>';
+      S.dropped.forEach(function (x) { h += '<div class="card"><div class="b">' + esc(x.name) + '</div><div class="small muted">Не нашёл бади за сутки. Покинул проект ' + dt(x.left_at) + '</div></div>'; });
     }
     if (d.payments) {
       h += '<h2>Оплаты</h2>';
