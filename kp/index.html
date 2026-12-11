@@ -550,7 +550,7 @@ var V = {
         reps += '</div>';
       });
       h += '<div class="card' + (x.mine ? '' : ' hot') + '">' + (x.num ? '<div class="logo" style="font-size:20px">Цена слова №' + x.num + '</div>' : '') + '<div class="xs muted">' + what + (x.day ? ' · ' + day(x.day) : '') + ' · неделя ' + x.week + '</div><div class="kv"><span>У кого</span><span class="b">' + esc(x.whose) + '</span></div><div class="xs muted" style="margin-top:4px">Из-за кого</div>' + (x.culprits || []).map(function (c) { return '<div class="between"><div class="b">' + esc(c.name) + '</div><div class="small muted" style="text-align:right">' + esc(c.detail || '') + '</div></div>'; }).join('') +
-        (x.mine ? '' : '<button class="sm" data-a="ack" data-id="' + x.id + '">Принял</button>') + (x.acks ? '<div class="xs ok">Приняли: ' + esc(x.acks) + '</div>' : '') + (x.due ? '<div class="kv"><span>Видео сдать до</span><span class="b">' + dt(new Date(Date.parse(x.due) - 60000).toISOString()) + '</span></div>' : '') + (reps ? '<div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt);margin-top:6px">Видео участников</div>' + reps : '') + '</div>';
+        (x.mine ? '' : '<button class="sm" data-a="ack" data-id="' + x.id + '">Принял</button>') + (x.acks ? '<div class="xs ok">Приняли: ' + esc(x.acks) + '</div>' : '') + (x.due && (x.reports || []).length ? '<div class="kv"><span>Видео сдать до</span><span class="b">' + dt(new Date(Date.parse(x.due) - 60000).toISOString()) + '</span></div>' : '') + (reps ? '<div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt);margin-top:6px">Видео участников</div>' + reps : '') + '</div>';
     });
     return h + back();
   }
