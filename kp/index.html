@@ -76,7 +76,7 @@ var ERR = {
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
   has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
-  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', report_closed: 'Эта «Цена слова» уже закрыта',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', report_closed: 'Эта «Цена слова» уже закрыта',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
@@ -132,6 +132,7 @@ async function run(fn) {
   try { await fn(); } catch (e) { S.err = ERR[e.message] || ERR.unknown; }
   S.busy = false; render();
 }
+function start() { return !S.me.consent ? 'consent' : S.me.full_name ? 'home' : 'name'; }
 async function refresh() { S.me = await rpc('kap_me', T()); S.programs = await rpc('kap_programs_list', T()); }
 function prog() { for (var i = 0; i < S.programs.length; i++) if (S.programs[i].id === S.pid) return S.programs[i]; return null; }
 function isStaff() { var p = prog(); return !!(p && p.my_role); }
@@ -153,9 +154,10 @@ var A = {
     var j = await rpc('kap_login', { p_phone: val('tel'), p_pin: val('pin') });
     if (!j.ok) throw new Error(j.error);
     S.token = j.token; save('kap_token', j.token);
-    await refresh(); S.view = S.me.full_name ? 'home' : 'name';
+    await refresh(); S.view = start();
   }); },
   saveName: function () { return run(async function () { await rpc('kap_set_name', T({ p_name: val('fio').replace(/,/g, ' ').replace(/\s+/g, ' ').trim() })); await refresh(); S.view = 'home'; }); },
+  consent: function () { return run(async function () { if (!document.getElementById('agree').checked) throw new Error('need_consent'); await rpc('kap_consent', T()); await refresh(); S.view = start(); }); },
   editName: function () { S.view = 'name'; S.err = ''; render(); },
   logout: function () { return run(async function () { try { await rpc('kap_logout', T()); } catch (e) {} S.token = null; save('kap_token', null); S.view = 'login'; }); },
   home: function () { return run(async function () { await refresh(); S.view = 'home'; S.pid = null; }); },
@@ -279,6 +281,17 @@ var V = {
       '<div class="col"><label for="pin">Код из 4 цифр</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="• • • •" style="font-size:24px;letter-spacing:10px"></div>' +
       '<button data-a="login"' + dis() + '>Войти</button>' +
       '<div class="card small muted">Забыли код? Обратитесь к куратору, организатору или капитану капитанов — любой из них сбросит код, и вы придумаете новый.</div>';
+  },
+  consent: function () {
+    return head(phone(S.me.phone)) + '<h1>Согласие на обработку данных</h1>' + msgs() +
+      '<div class="card small" style="line-height:1.5"><p>Я даю согласие организатору программы «Капитанская подготовка» на сбор и обработку моих персональных данных.</p>' +
+      '<p><b>Какие данные:</b> фамилия, имя, отчество, дата рождения, адрес, телефоны, место работы и род деятельности, Instagram, почта, экстренный контакт, фото, видео, чек об оплате и мои отчёты.</p>' +
+      '<p><b>Зачем:</b> для участия в программе, проверки заданий и связи со мной.</p>' +
+      '<p><b>Кто видит:</b> участники моей КП и её старшие (куратор, организатор, капитан капитанов); сведения об оплате также видит ассистент.</p>' +
+      '<p><b>Где и сколько хранятся:</b> на облачном сервере за пределами Казахстана, до окончания КП. После окончания фото, видео и файлы удаляются.</p>' +
+      '<p><b>Отзыв согласия:</b> я могу отозвать согласие, написав куратору своей КП; после этого мои данные удаляются, а участие в программе прекращается.</p></div>' +
+      '<label class="chk"><input id="agree" type="checkbox"> Согласен на обработку персональных данных</label>' +
+      '<button data-a="consent"' + dis() + '>Продолжить</button><button class="ghost" data-a="logout">Выйти</button>';
   },
   name: function () {
     return head(phone(S.me.phone)) + '<h1>Как вас зовут</h1>' + msgs() + '<p class="muted small">Напишите через пробел, без запятых. Например: Иванов Иван Иванович</p>' +
@@ -582,7 +595,7 @@ setInterval(tick, 1000);
 
 (async function () {
   S.token = load('kap_token');
-  if (S.token) { try { await refresh(); S.view = S.me.full_name ? 'home' : 'name'; } catch (e) { S.token = null; S.view = 'login'; } }
+  if (S.token) { try { await refresh(); S.view = start(); } catch (e) { S.token = null; S.view = 'login'; } }
   render();
 })();
 </script>
