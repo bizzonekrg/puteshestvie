@@ -85,7 +85,7 @@ var ERR = {
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
   has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
-  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', report_closed: 'Эта «Цена слова» уже закрыта',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
@@ -521,18 +521,18 @@ var V = {
     m.tasks.forEach(function (t) {
       h += '<div class="card"><div class="b">' + esc(t.title) + '</div>';
       if (!t.submitted_at) { h += '<div class="small muted">—</div></div>'; return; }
-      h += '<div class="small muted">' + dt(t.submitted_at) + (t.late ? ' · <span style="color:#FFB4A8">после срока</span>' : '') + '</div>';
+      h += '<div class="small muted">' + dt(t.submitted_at) + (t.late ? ' · <span style="color:#FFB4A8">после срока</span>' : '') + (t.edits ? ' · <span style="color:#FFB4A8">заменено после срока: ' + t.edits + '</span>' : '') + '</div>';
       var d = t.data || {};
       if (t.kind === 'anketa') { ANK.forEach(function (a) { h += '<div class="kv"><span>' + a[1] + '</span><span>' + esc(d[a[0]]) + '</span></div>'; }); h += '<div class="kv"><span>Экстренный контакт</span><span>' + esc(d.em_name) + ', ' + esc(d.em_rel) + ', ' + esc(d.em_phone) + '</span></div>'; }
       if (d.text) h += '<div class="pre small">' + esc(d.text) + '</div>';
       (t.files || []).forEach(function (f) { h += fileView(f); });
       h += '</div>';
     });
-    if (m.rituals.length) { h += '<h2>Ритуалы</h2>'; m.rituals.forEach(function (r) { h += '<div class="card"><div class="between"><div class="b">' + (r.kind === 'morning' ? 'Утренний' : 'Вечерний') + ' · ' + day(r.day) + '</div><div style="flex:none">' + tm(r.submitted_at) + '</div></div>' + ritData(r.kind, r.data) + '</div>'; }); }
+    if (m.rituals.length) { h += '<h2>Ритуалы</h2>'; m.rituals.forEach(function (r) { h += '<div class="card"><div class="between"><div class="b">' + (r.kind === 'morning' ? 'Утренний' : 'Вечерний') + ' · ' + day(r.day) + '</div><div style="flex:none">' + tm(r.submitted_at) + '</div></div>' + (r.edits ? '<div class="xs" style="color:#FFB4A8">заменено после окна: ' + r.edits + '</div>' : '') + ritData(r.kind, r.data) + '</div>'; }); }
     return h + '<button class="ghost sm" data-a="backTo">← Назад</button>';
   },
   rep: function () {
-    var d = S.rep, h = nav() + '<h1>Цена слова</h1><p class="small muted">Цена слова — два видео: 2 минуты с кирпичом и отдельно 100 берпи на камеру.</p>';
+    var d = S.rep, h = nav() + '<h1>Цена слова</h1><p class="small muted">Цена слова: 100 берпи и 2 минуты с кирпичом, каждый выполняет лично.</p>';
     var ST = { submitted: 'Отправлено', accepted: 'Принято', redo: 'Есть нарушения. Переделайте и загрузите заново', closed: 'Есть нарушения' };
     if (!d.mine.length) h += '<p class="muted small">Пусто.</p>';
     d.mine.forEach(function (q) {
@@ -540,7 +540,7 @@ var V = {
       if (ST[q.status]) h += '<div class="small">' + ST[q.status] + (q.submitted_at ? ' · ' + dt(q.submitted_at) : '') + '</div>';
       if (q.brick) h += '<div class="xs muted">С кирпичом</div>' + fileView(q.brick);
       if (q.burpee) h += '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
-      if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><div class="xs muted">Снимайте в качестве 480p.</div><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Снимайте в качестве 480p. Ускорьте видео так, чтобы можно было посчитать количество берпи. Не длиннее 4 минут.</div><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить</button>';
+      if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><div class="xs muted">Одно непрерывное видео: без монтажа, склеек и обрезок.</div><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Одно непрерывное видео от первого берпи до последнего: без монтажа, склеек, обрезок и выхода из кадра.</div><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить</button>';
       h += '</div>';
     });
     if (d.all.length) {
@@ -553,7 +553,7 @@ var V = {
     var f = S.f, h = nav() + '<div class="between"><h1>Цена слова</h1>' + (f.new ? '<span class="tag" style="background:var(--gold);color:#111;font-weight:600;align-self:center">' + f.new + ' новых</span>' : '') + '</div>';
     if (!f.fails.length) h += '<p class="muted small">Пока пусто.</p>';
     f.fails.forEach(function (x) {
-      var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : x.kind === 'report' ? '«Цена слова» не сдана' : x.kind === 'violation' ? 'Нарушения в «Цене слова»' : 'ДЗ · ' + esc(x.task);
+      var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : x.kind === 'leave' ? 'Участник выбыл' : x.kind === 'report' ? '«Цена слова» не сдана' : x.kind === 'violation' ? 'Нарушения в «Цене слова»' : 'ДЗ · ' + esc(x.task);
       var RS = { due: 'не сдал', submitted: 'ждёт проверки', accepted: 'принят', redo: 'есть нарушения, пересдаёт', closed: 'есть нарушения' }, reps = '';
       (x.reports || []).forEach(function (q) {
         reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · по ней новая «Цена слова»' : '') + '</div></div>';
