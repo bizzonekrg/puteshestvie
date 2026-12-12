@@ -85,7 +85,7 @@ var ERR = {
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
   has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
-  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', one_per_day: 'За этот день тренировка уже внесена', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
@@ -153,6 +153,7 @@ var L = {
   people: async function () { S.people = await rpc('kap_people', P()); },
   fails: async function () { S.f = await rpc('kap_fails_list', P()); },
   rep: async function () { S.rep = await rpc('kap_reports_state', P()); },
+  rating: async function () { S.rt = await rpc('kap_rating', P()); },
   panel: async function () { S.panel = await rpc('kap_program_panel', P()); var st = S.panel.my_role !== 'assistant'; S.bl = st ? await rpc('kap_buddy_admin', P()) : []; S.dropped = st ? await rpc('kap_dropped', P()) : []; }
 };
 function go(view, pre) { return run(async function () { if (pre) pre(); await L[view](); S.st = []; if (S.pid && ['home', 'login', 'name', 'admin', 'create', 'apply'].indexOf(view) < 0) { try { S.st = await rpc('kap_single_timers', P()); } catch (e) { S.st = []; } } S.view = view; window.scrollTo(0, 0); }); }
@@ -237,6 +238,24 @@ var A = {
     if (S.rk === 'morning') { d.called = checked('r_called'); d.text = val('r_text'); } else { EVE.forEach(function (e) { d[e[0]] = val('r_' + e[0]); }); d.match = checked('r_match'); }
     await rpc('kap_ritual_submit', P({ p_kind: S.rk, p_data: d })); await L.rit(); S.info = 'Отчёт отправлен';
   }); },
+  addPoint: function () { return run(async function () {
+    var d = val('pd');
+    await rpc('kap_points_add', P({ p_kind: val('pk'), p_user: val('pu') || null, p_day: d || null, p_note: val('pn') }));
+    await L.rating(); S.info = 'Внесено';
+  }); },
+  openPoints: function (id) { return run(async function () { S.ph = await rpc('kap_points_history', P({ p_user: id })); S.view = 'points'; window.scrollTo(0, 0); }); },
+  cancelPoint: function (id) { return run(async function () { await rpc('kap_points_cancel', T({ p_point: id })); S.ph = await rpc('kap_points_history', P({ p_user: S.ph.user_id })); }); },
+  openKinds: function () { return run(async function () { S.pkinds = await rpc('kap_point_kinds_all', P()); S.view = 'pkinds'; window.scrollTo(0, 0); }); },
+  saveKind: function (id, act) { return run(async function () {
+    var n = parseInt(val('kp_' + id), 10); if (isNaN(n)) throw new Error('need_points');
+    await rpc('kap_point_kind_save', P({ p_id: id, p_title: null, p_points: n, p_who: null, p_active: act === '' || act == null ? null : act === '1' }));
+    S.pkinds = await rpc('kap_point_kinds_all', P()); S.info = 'Сохранено';
+  }); },
+  addKind: function () { return run(async function () {
+    var n = parseInt(val('nk_points'), 10); if (isNaN(n)) throw new Error('need_points');
+    await rpc('kap_point_kind_save', P({ p_id: null, p_title: val('nk_title'), p_points: n, p_who: val('nk_who'), p_active: null }));
+    S.pkinds = await rpc('kap_point_kinds_all', P()); S.info = 'Добавлено';
+  }); },
   openMember: function (id) { return run(async function () { S.m = await rpc('kap_member_view', P({ p_user: id })); S.back = S.view; S.view = 'member'; window.scrollTo(0, 0); }); },
   backTo: function () { S.view = S.back || 'people'; S.err = ''; render(); },
   sendRep: function (id) { return run(async function () {
@@ -261,12 +280,12 @@ function back() { return '<button class="ghost sm" data-a="home">← К спис
 function dis() { return S.busy ? ' disabled' : ''; }
 function inp(id, label, v, type, ph) { return '<div class="col"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(v) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '></div>'; }
 function area(id, label, v, rows) { return '<div class="col"><label for="' + id + '">' + label + '</label><textarea id="' + id + '" rows="' + (rows || 3) + '">' + esc(v) + '</textarea></div>'; }
-function tabBtn(v, label, k) { var on = (S.view === v && (v !== 'rit' || S.rk === k)) || (v === 'dz' && (S.view === 'task' || S.view === 'tedit')) || (v === 'people' && S.view === 'member'); return '<button class="' + (on ? 'on' : '') + '" data-a="tab" data-id="' + v + '" data-x="' + (k || '') + '">' + label + '</button>'; }
+function tabBtn(v, label, k) { var on = (S.view === v && (v !== 'rit' || S.rk === k)) || (v === 'dz' && (S.view === 'task' || S.view === 'tedit')) || (v === 'people' && S.view === 'member') || (v === 'rating' && (S.view === 'points' || S.view === 'pkinds')); return '<button class="' + (on ? 'on' : '') + '" data-a="tab" data-id="' + v + '" data-x="' + (k || '') + '">' + label + '</button>'; }
 function nav() {
   var p = prog(), ge = isStaff() || (S.b && S.b.groups_enabled) || (S.g && S.g.enabled), items = '', cur = '';
   function it(v, label, k) { var b = tabBtn(v, label, k); if (b.indexOf('class="on"') >= 0) cur = label; return b; }
   if (isStaff()) items += '<button data-a="openPanel" data-id="' + S.pid + '">Панель</button>' + it('fails', 'ЦС'); else items += it('buddy', 'Бади') + it('rep', 'ЦС');
-  items += it('dz', 'ДЗ') + it('rit', 'Утро', 'morning') + it('rit', 'Вечер', 'evening') + (ge ? it('groups', 'Группы') : '') + it('people', 'Люди');
+  items += it('dz', 'ДЗ') + it('rit', 'Утро', 'morning') + it('rit', 'Вечер', 'evening') + (ge ? it('groups', 'Группы') : '') + it('rating', 'Рейтинг') + it('people', 'Люди');
   var h = '<div class="top"><div class="row" style="gap:12px;align-items:center;flex:none"><button class="mbtn" data-a="menu" aria-label="Меню"><img src="emblem.png" alt=""><span>Меню</span><span class="chev">›</span></button><div class="logo">' + (cur || 'КП') + '</div></div><div class="small muted" style="text-align:right">' + esc(p ? p.title : '') + '</div></div>';
   if (S.menu) h += '<div class="shade" data-a="menu"></div><div class="drawer"><img src="logo.png" alt="Спарта" style="display:block;width:88px;height:auto;margin:0 auto 8px">' + items + '<button data-a="home" style="margin-top:auto">К списку КП</button></div>';
   return h + msgs() + warn();
@@ -530,6 +549,43 @@ var V = {
     });
     if (m.rituals.length) { h += '<h2>Ритуалы</h2>'; m.rituals.forEach(function (r) { h += '<div class="card"><div class="between"><div class="b">' + (r.kind === 'morning' ? 'Утренний' : 'Вечерний') + ' · ' + day(r.day) + '</div><div style="flex:none">' + tm(r.submitted_at) + '</div></div>' + (r.edits ? '<div class="xs" style="color:#FFB4A8">заменено после окна: ' + r.edits + '</div>' : '') + ritData(r.kind, r.data) + '</div>'; }); }
     return h + '<button class="ghost sm" data-a="backTo">← Назад</button>';
+  },
+  rating: function () {
+    var d = S.rt, h = nav() + '<h1>Рейтинг</h1>', sg = function (n) { return (n > 0 ? '+' : '') + n; };
+    if (!d.rows.length) h += '<p class="muted small">Пока пусто.</p>';
+    d.rows.forEach(function (x, i) {
+      h += '<div class="card' + (i < 3 && x.total > 0 ? ' hot' : '') + '" data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><div class="between"><div class="b">' + (i + 1) + '. ' + esc(x.name) + '</div><div class="logo" style="flex:none;font-size:22px">' + x.total + '</div></div>' +
+        '<div class="xs muted">Тренировок: ' + x.trainings + ' · Вовлечение: ' + x.involved + '</div></div>';
+    });
+    if (d.kinds.length) {
+      h += '<h2>Внести баллы</h2><div class="card">';
+      if (d.is_staff) h += '<div class="col"><label for="pu">Участник</label><select id="pu">' + d.rows.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).map(function (x) { return '<option value="' + x.user_id + '">' + esc(x.name) + '</option>'; }).join('') + '</select></div>';
+      h += '<div class="col"><label for="pk">Событие</label><select id="pk">' + d.kinds.map(function (k) { return '<option value="' + k.id + '">' + esc(k.title) + ' (' + sg(k.points) + ')</option>'; }).join('') + '</select></div>' +
+        inp('pd', 'Дата', d.today, 'date') + inp('pn', 'Комментарий', '') + '<div class="xs muted">Тренировка вносится в день, когда она была, и не больше одной в сутки.</div><button data-a="addPoint"' + dis() + '>Внести</button></div>';
+    }
+    if (d.can_setup) h += '<button class="ghost sm" data-a="openKinds">Настроить баллы</button>';
+    return h + back();
+  },
+  points: function () {
+    var d = S.ph, st = S.rt && S.rt.is_staff, h = nav() + '<h1>' + esc(d.name) + '</h1><div class="logo" style="font-size:30px">' + d.total + ' <span class="small muted" style="font-family:Inter,sans-serif;letter-spacing:0">баллов</span></div>';
+    if (!d.items.length) h += '<p class="muted small">Начислений пока нет.</p>';
+    d.items.forEach(function (x) {
+      h += '<div class="card"' + (x.cancelled ? ' style="opacity:.5"' : '') + '><div class="between"><div class="b">' + esc(x.title) + '</div><div class="b" style="flex:none;color:' + (x.points < 0 ? '#FFB4A8' : 'var(--goldt)') + '">' + (x.points > 0 ? '+' : '') + x.points + '</div></div>' +
+        '<div class="xs muted">' + day(x.day) + (x.source === 'auto' ? ' · сайт' : x.source === 'self' ? ' · внёс сам' : ' · внёс ' + esc(x.by || 'старший')) + (x.cancelled ? ' · снято' : '') + '</div>' +
+        (x.note ? '<div class="small">' + esc(x.note) + '</div>' : '') + (st && !x.cancelled ? '<button class="ghost sm" data-a="cancelPoint" data-id="' + x.id + '">Снять</button>' : '') + '</div>';
+    });
+    return h + '<button class="ghost sm" data-a="tab" data-id="rating">← Рейтинг</button>';
+  },
+  pkinds: function () {
+    var W = { auto: 'начисляет сайт', self: 'вносит участник', staff: 'вносят старшие' }, h = nav() + '<h1>Баллы</h1><p class="small muted">Новая цена действует на будущие начисления, прежние не пересчитываются.</p>';
+    S.pkinds.forEach(function (k) {
+      h += '<div class="card"' + (k.active ? '' : ' style="opacity:.55"') + '><div class="b">' + esc(k.title) + '</div><div class="xs muted">' + W[k.who] + (k.active ? '' : ' · отключено') + '</div>' +
+        '<div class="row"><input id="kp_' + k.id + '" type="number" value="' + k.points + '" style="flex:1"><button class="sm" style="flex:none" data-a="saveKind" data-id="' + k.id + '">Сохранить</button></div>' +
+        '<button class="ghost sm" data-a="saveKind" data-id="' + k.id + '" data-x="' + (k.active ? '0' : '1') + '">' + (k.active ? 'Отключить' : 'Включить') + '</button></div>';
+    });
+    h += '<h2>Новое событие</h2><div class="card">' + inp('nk_title', 'Название', '') + inp('nk_points', 'Баллы (штраф со знаком минус)', '', 'number') +
+      '<div class="col"><label for="nk_who">Кто вносит</label><select id="nk_who"><option value="self">Участник сам</option><option value="staff">Только старшие</option></select></div><button data-a="addKind"' + dis() + '>Добавить</button></div>';
+    return h + '<button class="ghost sm" data-a="tab" data-id="rating">← Рейтинг</button>';
   },
   rep: function () {
     var d = S.rep, h = nav() + '<h1>Цена слова</h1><p class="small muted">Цена слова: 100 берпи и 2 минуты с кирпичом, каждый выполняет лично.</p>';
