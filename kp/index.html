@@ -594,6 +594,18 @@ document.addEventListener('click', function (ev) {
   if (b.tagName === 'A') ev.preventDefault();
   var f = A[b.getAttribute('data-a')]; if (f) f(b.getAttribute('data-id'), b.getAttribute('data-x'));
 });
+var SW = null;
+document.addEventListener('touchstart', function (ev) {
+  var t = ev.touches[0], el = ev.target;
+  SW = (ev.touches.length === 1 && !(el.closest && el.closest('input,textarea,select,video'))) ? { x: t.clientX, y: t.clientY } : null;
+}, { passive: true });
+document.addEventListener('touchend', function (ev) {
+  if (!SW || !document.querySelector('.mbtn')) { SW = null; return; }
+  var t = ev.changedTouches[0], dx = t.clientX - SW.x, dy = t.clientY - SW.y; SW = null;
+  if (Math.abs(dx) < 70 || Math.abs(dy) > 50) return;
+  if (dx > 0 && !S.menu) { S.menu = true; render(); }
+  else if (dx < 0 && S.menu) { S.menu = false; render(); }
+}, { passive: true });
 document.addEventListener('change', function (ev) {
   var t = ev.target;
   if (t.id === 'repeat') updAmount();
