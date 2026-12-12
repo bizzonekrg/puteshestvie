@@ -55,7 +55,7 @@ button:disabled{opacity:.5}
 .timer{display:flex;justify-content:center;gap:12px;font-family:Oswald,sans-serif}
 .timer div{display:flex;flex-direction:column;align-items:center}.timer b{font-size:44px;font-weight:600;line-height:1;color:var(--goldt)}.timer i{font-style:normal;font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
 .tag{align-self:flex-start;padding:5px 10px;border-radius:14px;background:#24221C;font-size:13px}
-.mbtn{flex:none;width:46px;min-height:46px;height:46px;padding:0;background:transparent;border:0;border-radius:50%}.mbtn:active{opacity:.6}
+.mbtn{flex:none;display:flex;align-items:center;gap:8px;width:auto;min-height:48px;height:48px;padding:0 12px 0 5px;background:var(--hot);border:1.5px solid var(--gold);border-radius:24px;color:var(--goldt);font-size:15px;font-weight:600}.mbtn img{display:block;width:36px;height:36px}.mbtn .chev{font-size:20px;line-height:1;margin-top:-2px}.mbtn:active{opacity:.6}
 .shade{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.62);z-index:40}
 .drawer{position:fixed;left:0;top:0;bottom:0;width:132px;z-index:41;background:#111112;border-right:1px solid var(--line2);padding:22px 10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
 .drawer button{width:100%;min-height:48px;border-radius:12px;font-size:16px;padding:0 12px;text-align:left;background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:500}
@@ -267,7 +267,7 @@ function nav() {
   function it(v, label, k) { var b = tabBtn(v, label, k); if (b.indexOf('class="on"') >= 0) cur = label; return b; }
   if (isStaff()) items += '<button data-a="openPanel" data-id="' + S.pid + '">Панель</button>' + it('fails', 'ЦС'); else items += it('buddy', 'Бади') + it('rep', 'ЦС');
   items += it('dz', 'ДЗ') + it('rit', 'Утро', 'morning') + it('rit', 'Вечер', 'evening') + (ge ? it('groups', 'Группы') : '') + it('people', 'Люди');
-  var h = '<div class="top"><div class="row" style="gap:12px;align-items:center;flex:none"><button class="mbtn" data-a="menu" aria-label="Меню"><img src="emblem.png" alt="" style="display:block;width:46px;height:46px"></button><div class="logo">' + (cur || 'КП') + '</div></div><div class="small muted" style="text-align:right">' + esc(p ? p.title : '') + '</div></div>';
+  var h = '<div class="top"><div class="row" style="gap:12px;align-items:center;flex:none"><button class="mbtn" data-a="menu" aria-label="Меню"><img src="emblem.png" alt=""><span>Меню</span><span class="chev">›</span></button><div class="logo">' + (cur || 'КП') + '</div></div><div class="small muted" style="text-align:right">' + esc(p ? p.title : '') + '</div></div>';
   if (S.menu) h += '<div class="shade" data-a="menu"></div><div class="drawer"><img src="logo.png" alt="Спарта" style="display:block;width:88px;height:auto;margin:0 auto 8px">' + items + '<button data-a="home" style="margin-top:auto">К списку КП</button></div>';
   return h + msgs() + warn();
 }
