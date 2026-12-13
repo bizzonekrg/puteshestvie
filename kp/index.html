@@ -577,10 +577,10 @@ var V = {
       h += '<div class="card"><div class="kv"><span>Всего</span><span class="b">' + d.me.total + ' из ' + d.norm.total + '</span></div><div class="kv"><span>Совместных</span><span class="b">' + d.me.joint + ' из ' + d.norm.joint + '</span></div><div class="kv"><span>Общекомандных</span><span class="b">' + d.me.team + ' из ' + d.norm.team + '</span></div></div>';
       if (!d.started) h += '<p class="muted small">Откроется после старта КП.</p>';
       else if (d.done_today) h += '<p class="muted small">Сегодня тренировка уже отмечена. Следующую можно отметить завтра.</p>';
+      else if (!d.tg) h += '<p class="muted small">Канал тренировок в Telegram ещё не подключён. Напишите куратору.</p>';
       else h += '<h2>Отметить тренировку</h2><div class="card"><div class="col"><label for="tr_cat">Категория</label><select id="tr_cat"><option value="solo">Личная</option><option value="joint">Совместная (с участником КП)</option><option value="team">Общекомандная</option></select></div>' +
-        '<label class="file"><input id="tr_file" data-f="Фото или видео тренировки" type="file" accept="image/*,video/*"><span>Фото или видео тренировки</span></label><div class="xs muted">Без фото или видео тренировка не засчитается. Файл не больше 50 МБ.</div>' +
-        inp('tr_note', 'Комментарий', '') + '<div class="xs muted">Одна тренировка в сутки, только за сегодня.</div><button data-a="sendTr" data-busy' + dis() + '>Отправить</button>' +
-        (d.tg ? '<div class="xs muted" style="text-align:center">или</div><button class="ghost" data-a="trLink"' + dis() + '>Отправить видео через Telegram</button><div class="xs muted">Для длинных видео, размер не ограничен. Сначала выберите категорию, потом нажмите кнопку: откроется бот, нажмите там «Старт» и отправьте видео одним сообщением. Снимайте в качестве 480p: видео весит меньше и отправляется быстрее. После отправки вернитесь сюда и обновите страницу.</div>' : '') + '</div>';
+        inp('tr_note', 'Комментарий', '') + '<button data-a="trLink"' + dis() + '>Отправить фото или видео через Telegram</button>' +
+        '<div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте фото или видео одним сообщением. Без фото или видео тренировка не засчитается. Размер не ограничен. Видео снимайте в качестве 480p: весит меньше и отправляется быстрее. Одна тренировка в сутки, только за сегодня. После отправки вернитесь сюда и обновите страницу.</div></div>';
     }
     h += '<h2>Лента</h2>';
     if (!d.feed.length) h += '<p class="muted small">Пока пусто.</p>';
