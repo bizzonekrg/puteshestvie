@@ -85,7 +85,7 @@ var ERR = {
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
   has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
-  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', one_per_day: 'За этот день тренировка уже внесена', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', one_per_day: 'Сегодня тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
@@ -154,6 +154,7 @@ var L = {
   fails: async function () { S.f = await rpc('kap_fails_list', P()); },
   rep: async function () { S.rep = await rpc('kap_reports_state', P()); },
   rating: async function () { S.rt = await rpc('kap_rating', P()); },
+  tr: async function () { S.tr = await rpc('kap_trainings_state', P()); },
   panel: async function () { S.panel = await rpc('kap_program_panel', P()); var st = S.panel.my_role !== 'assistant'; S.bl = st ? await rpc('kap_buddy_admin', P()) : []; S.dropped = st ? await rpc('kap_dropped', P()) : []; }
 };
 function go(view, pre) { return run(async function () { if (pre) pre(); await L[view](); S.st = []; if (S.pid && ['home', 'login', 'name', 'admin', 'create', 'apply'].indexOf(view) < 0) { try { S.st = await rpc('kap_single_timers', P()); } catch (e) { S.st = []; } } S.view = view; window.scrollTo(0, 0); }); }
@@ -238,6 +239,13 @@ var A = {
     if (S.rk === 'morning') { d.called = checked('r_called'); d.text = val('r_text'); } else { EVE.forEach(function (e) { d[e[0]] = val('r_' + e[0]); }); d.match = checked('r_match'); }
     await rpc('kap_ritual_submit', P({ p_kind: S.rk, p_data: d })); await L.rit(); S.info = 'Отчёт отправлен';
   }); },
+  sendTr: function () { return run(async function () {
+    var f = document.getElementById('tr_file').files[0]; if (!f) throw new Error('need_file');
+    var k = kindOf(f); if (k === 'file') throw new Error('need_file');
+    var path = await upload(f, k);
+    await rpc('kap_training_add', P({ p_cat: val('tr_cat'), p_path: path, p_note: val('tr_note') })); await L.tr(); S.info = 'Тренировка отмечена';
+  }); },
+  cancelTr: function (id) { return run(async function () { await rpc('kap_training_cancel', T({ p_training: id })); await L.tr(); S.info = 'Снято'; }); },
   addPoint: function () { return run(async function () {
     var d = val('pd');
     await rpc('kap_points_add', P({ p_kind: val('pk'), p_user: val('pu') || null, p_day: d || null, p_note: val('pn') }));
@@ -285,7 +293,7 @@ function nav() {
   var p = prog(), ge = isStaff() || (S.b && S.b.groups_enabled) || (S.g && S.g.enabled), items = '', cur = '';
   function it(v, label, k) { var b = tabBtn(v, label, k); if (b.indexOf('class="on"') >= 0) cur = label; return b; }
   if (isStaff()) items += '<button data-a="openPanel" data-id="' + S.pid + '">Панель</button>' + it('fails', 'ЦС'); else items += it('buddy', 'Бади') + it('rep', 'ЦС');
-  items += it('dz', 'ДЗ') + it('rit', 'Утро', 'morning') + it('rit', 'Вечер', 'evening') + (ge ? it('groups', 'Группы') : '') + it('rating', 'Рейтинг') + it('people', 'Люди');
+  items += it('dz', 'ДЗ') + it('rit', 'Утро', 'morning') + it('rit', 'Вечер', 'evening') + (ge ? it('groups', 'Группы') : '') + it('tr', 'Трен.') + it('rating', 'Рейтинг') + it('people', 'Люди');
   var h = '<div class="top"><div class="row" style="gap:12px;align-items:center;flex:none"><button class="mbtn" data-a="menu" aria-label="Меню"><img src="emblem.png" alt=""><span>Меню</span><span class="chev">›</span></button><div class="logo">' + (cur || 'КП') + '</div></div><div class="small muted" style="text-align:right">' + esc(p ? p.title : '') + '</div></div>';
   if (S.menu) h += '<div class="shade" data-a="menu"></div><div class="drawer"><img src="logo.png" alt="Спарта" style="display:block;width:88px;height:auto;margin:0 auto 8px">' + items + '<button data-a="home" style="margin-top:auto">К списку КП</button></div>';
   return h + msgs() + warn();
@@ -550,18 +558,36 @@ var V = {
     if (m.rituals.length) { h += '<h2>Ритуалы</h2>'; m.rituals.forEach(function (r) { h += '<div class="card"><div class="between"><div class="b">' + (r.kind === 'morning' ? 'Утренний' : 'Вечерний') + ' · ' + day(r.day) + '</div><div style="flex:none">' + tm(r.submitted_at) + '</div></div>' + (r.edits ? '<div class="xs" style="color:#FFB4A8">заменено после окна: ' + r.edits + '</div>' : '') + ritData(r.kind, r.data) + '</div>'; }); }
     return h + '<button class="ghost sm" data-a="backTo">← Назад</button>';
   },
+  tr: function () {
+    var d = S.tr, CAT = { solo: 'Личная', joint: 'Совместная', team: 'Общекомандная' }, h = nav() + '<h1>Тренировки</h1>';
+    if (d.is_member) {
+      h += '<div class="card"><div class="kv"><span>Всего</span><span class="b">' + d.me.total + ' из ' + d.norm.total + '</span></div><div class="kv"><span>Совместных</span><span class="b">' + d.me.joint + ' из ' + d.norm.joint + '</span></div><div class="kv"><span>Общекомандных</span><span class="b">' + d.me.team + ' из ' + d.norm.team + '</span></div></div>';
+      if (!d.started) h += '<p class="muted small">Откроется после старта КП.</p>';
+      else if (d.done_today) h += '<p class="muted small">Сегодня тренировка уже отмечена. Следующую можно отметить завтра.</p>';
+      else h += '<h2>Отметить тренировку</h2><div class="card"><div class="col"><label for="tr_cat">Категория</label><select id="tr_cat"><option value="solo">Личная</option><option value="joint">Совместная (с участником КП)</option><option value="team">Общекомандная</option></select></div>' +
+        '<label class="file"><input id="tr_file" data-f="Фото или видео тренировки" type="file" accept="image/*,video/*"><span>Фото или видео тренировки</span></label><div class="xs muted">Без фото или видео тренировка не засчитается. Файл не больше 50 МБ.</div>' +
+        inp('tr_note', 'Комментарий', '') + '<div class="xs muted">Одна тренировка в сутки, только за сегодня.</div><button data-a="sendTr" data-busy' + dis() + '>Отправить</button></div>';
+    }
+    h += '<h2>Лента</h2>';
+    if (!d.feed.length) h += '<p class="muted small">Пока пусто.</p>';
+    d.feed.forEach(function (x) {
+      h += '<div class="card"><div class="between"><div class="b">' + esc(x.name) + '</div><div class="xs muted" style="flex:none">' + dt(x.at) + '</div></div><div class="xs" style="color:var(--goldt)">' + CAT[x.cat] + '</div>' + (x.note ? '<div class="small">' + esc(x.note) + '</div>' : '') + fileView(x.path) +
+        (d.is_staff ? '<button class="ghost sm" data-a="cancelTr" data-id="' + x.id + '"' + dis() + '>Снять</button>' : '') + '</div>';
+    });
+    return h + back();
+  },
   rating: function () {
     var d = S.rt, h = nav() + '<h1>Рейтинг</h1>', sg = function (n) { return (n > 0 ? '+' : '') + n; };
     if (!d.rows.length) h += '<p class="muted small">Пока пусто.</p>';
     d.rows.forEach(function (x, i) {
       h += '<div class="card' + (i < 3 && x.total > 0 ? ' hot' : '') + '" data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><div class="between"><div class="b">' + (i + 1) + '. ' + esc(x.name) + '</div><div class="logo" style="flex:none;font-size:22px">' + x.total + '</div></div>' +
-        '<div class="xs muted">Тренировок: ' + x.trainings + ' · Вовлечение: ' + x.involved + '</div></div>';
+        '<div class="xs muted">Тренировок: ' + x.trainings + '/30 · совместных: ' + (x.joint || 0) + '/10 · общекомандных: ' + (x.team || 0) + '/4 · Вовлечение: ' + x.involved + '</div></div>';
     });
     if (d.kinds.length) {
       h += '<h2>Внести баллы</h2><div class="card">';
       if (d.is_staff) h += '<div class="col"><label for="pu">Участник</label><select id="pu">' + d.rows.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).map(function (x) { return '<option value="' + x.user_id + '">' + esc(x.name) + '</option>'; }).join('') + '</select></div>';
       h += '<div class="col"><label for="pk">Событие</label><select id="pk">' + d.kinds.map(function (k) { return '<option value="' + k.id + '">' + esc(k.title) + ' (' + sg(k.points) + ')</option>'; }).join('') + '</select></div>' +
-        inp('pd', 'Дата', d.today, 'date') + inp('pn', 'Комментарий', '') + '<div class="xs muted">Тренировка вносится в день, когда она была, и не больше одной в сутки.</div><button data-a="addPoint"' + dis() + '>Внести</button></div>';
+        inp('pd', 'Дата', d.today, 'date') + inp('pn', 'Комментарий', '') + '<div class="xs muted">Тренировки отмечаются в разделе «Трен.».</div><button data-a="addPoint"' + dis() + '>Внести</button></div>';
     }
     if (d.can_setup) h += '<button class="ghost sm" data-a="openKinds">Настроить баллы</button>';
     return h + back();
