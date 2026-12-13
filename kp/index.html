@@ -85,7 +85,7 @@ var ERR = {
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
   has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
-  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', bad_key: 'Это не похоже на ключ бота. Скопируйте его из @BotFather целиком', one_per_day: 'Сегодня тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', tg_not_ready: 'Группа Telegram ещё не подключена. Напишите куратору', bad_key: 'Это не похоже на ключ бота. Скопируйте его из @BotFather целиком', one_per_day: 'Сегодня тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
@@ -268,6 +268,7 @@ var A = {
   }); },
   openMember: function (id) { return run(async function () { S.m = await rpc('kap_member_view', P({ p_user: id })); S.back = S.view; S.view = 'member'; window.scrollTo(0, 0); }); },
   backTo: function () { S.view = S.back || 'people'; S.err = ''; render(); },
+  tgLink: function (id, kind) { return run(async function () { var r = await rpc('kap_tg_link', P({ p_kind: kind, p_ref: id })); if (r && r.url && window.location) window.location.href = r.url; }); },
   sendRep: function (id) { return run(async function () {
     var a = document.getElementById('rb_' + id).files[0], b = document.getElementById('rp_' + id).files[0];
     if (!a && !b) throw new Error('need_both');
@@ -302,6 +303,8 @@ function nav() {
 }
 function fileView(path) {
   if (!path) return '';
+  var tgm = /^tg:(-?\d+):(\d+)$/.exec(path);
+  if (tgm) return tgm[1].indexOf('-100') === 0 ? '<a class="btn ghost sm" target="_blank" rel="noopener" href="https://t.me/c/' + tgm[1].slice(4) + '/' + tgm[2] + '">Смотреть в Telegram</a>' : '<div class="small muted">Видео в группе Telegram</div>';
   var u = pub(esc(path));
   if (/\.(jpg|jpeg|png|webp|gif)$/i.test(path)) return '<a href="' + u + '" target="_blank" rel="noopener"><img class="ph" src="' + u + '" alt="Фото"></a>';
   if (/^video\//.test(path)) return '<video controls preload="metadata" src="' + u + '"></video>';
@@ -428,7 +431,7 @@ var V = {
     }
     if (S.tg && S.tg.bot) {
       h += '<h2>Telegram</h2><div class="card"><div class="kv"><span>Канал тренировок</span><span class="b">' + (S.tg.tr ? 'привязан' : 'не привязан') + '</span></div>' +
-        '<div class="small">' + (S.tg.tr ? 'Чтобы привязать другой канал' : 'Чтобы привязать канал') + ', добавьте в него бота @' + esc(S.tg.bot) + ' администратором и отправьте в канал сообщение:</div><div class="b" style="font-size:18px;letter-spacing:1px;user-select:all">ТРЕН ' + esc(S.tg.code) + '</div><div class="xs muted">Бот ответит «Готово». После этого фото и видео тренировок будут приходить в канал.</div></div>';
+        '<div class="small">' + (S.tg.tr ? 'Чтобы привязать другой канал' : 'Чтобы привязать канал') + ', добавьте в него бота @' + esc(S.tg.bot) + ' администратором и отправьте в канал сообщение:</div><div class="b" style="font-size:18px;letter-spacing:1px;user-select:all">ТРЕН ' + esc(S.tg.code) + '</div><div class="xs muted">Бот ответит «Готово». После этого фото и видео тренировок будут приходить в канал.</div></div><div class="card"><div class="kv"><span>Группа «ЦС»</span><span class="b">' + (S.tg.cs ? 'привязана' : 'не привязана') + '</span></div><div class="small">Добавьте в группу бота @' + esc(S.tg.bot) + ' администратором и отправьте в группу сообщение:</div><div class="b" style="font-size:18px;letter-spacing:1px;user-select:all">ЦС ' + esc(S.tg.code) + '</div><div class="xs muted">После привязки сайт начнёт требовать видео по каждой новой «Цене слова». Участники отправляют видео боту, бот выкладывает их в эту группу.</div></div>';
     }
     if (d.payments) {
       h += '<h2>Оплаты</h2>';
@@ -640,7 +643,8 @@ var V = {
       if (ST[q.status]) h += '<div class="small">' + ST[q.status] + (q.submitted_at ? ' · ' + dt(q.submitted_at) : '') + '</div>';
       if (q.brick) h += '<div class="xs muted">С кирпичом</div>' + fileView(q.brick);
       if (q.burpee) h += '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
-      if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><div class="xs muted">Одно непрерывное видео: без монтажа, склеек и обрезок.</div><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Одно непрерывное видео от первого берпи до последнего: без монтажа, склеек, обрезок и выхода из кадра.</div><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить</button>';
+      if (q.can && q.tg) h += '<button data-a="tgLink" data-id="' + q.id + '" data-x="brick"' + dis() + '>' + (q.brick ? 'Заменить видео с кирпичом' : 'Отправить видео с кирпичом, 2 минуты') + '</button><button data-a="tgLink" data-id="' + q.id + '" data-x="burpee"' + dis() + '>' + (q.burpee ? 'Заменить видео берпи' : 'Отправить видео: 100 берпи') + '</button><div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте видео одним сообщением. Одно непрерывное видео: без монтажа, склеек, обрезок и выхода из кадра. Отправлять нужно оба видео, каждое своей кнопкой. После отправки вернитесь сюда и обновите страницу.</div>';
+      else if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><div class="xs muted">Одно непрерывное видео: без монтажа, склеек и обрезок.</div><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Одно непрерывное видео от первого берпи до последнего: без монтажа, склеек, обрезок и выхода из кадра.</div><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить</button>';
       h += '</div>';
     });
     if (d.all.length) {
