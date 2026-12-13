@@ -85,7 +85,7 @@ var ERR = {
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
   has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
-  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', tg_not_ready: 'Группа Telegram ещё не подключена. Напишите куратору', bad_key: 'Это не похоже на ключ бота. Скопируйте его из @BotFather целиком', one_per_day: 'Сегодня тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', tg_not_ready: 'Группа Telegram ещё не подключена. Напишите куратору', bad_key: 'Это не похоже на ключ бота. Скопируйте его из @BotFather целиком', tr_late: 'С тренировки прошло больше 24 часов, отметить её уже нельзя', one_per_day: 'За этот день тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
@@ -241,7 +241,7 @@ var A = {
     if (S.rk === 'morning') { d.called = checked('r_called'); d.text = val('r_text'); } else { EVE.forEach(function (e) { d[e[0]] = val('r_' + e[0]); }); d.match = checked('r_match'); }
     await rpc('kap_ritual_submit', P({ p_kind: S.rk, p_data: d })); await L.rit(); S.info = 'Отчёт отправлен';
   }); },
-  trLink: function () { return run(async function () { var r = await rpc('kap_training_link', P({ p_cat: val('tr_cat'), p_note: val('tr_note') })); if (r && r.url && window.location) window.location.href = r.url; }); },
+  trLink: function () { return run(async function () { var r = await rpc('kap_training_link', P({ p_cat: val('tr_cat'), p_note: val('tr_note'), p_at: fromInput(val('tr_at')) })); if (r && r.url && window.location) window.location.href = r.url; }); },
   sendTr: function () { return run(async function () {
     var f = document.getElementById('tr_file').files[0]; if (!f) throw new Error('need_file');
     var k = kindOf(f); if (k === 'file') throw new Error('need_file');
@@ -576,11 +576,10 @@ var V = {
     if (d.is_member) {
       h += '<div class="card"><div class="kv"><span>Всего</span><span class="b">' + d.me.total + ' из ' + d.norm.total + '</span></div><div class="kv"><span>Совместных</span><span class="b">' + d.me.joint + ' из ' + d.norm.joint + '</span></div><div class="kv"><span>Общекомандных</span><span class="b">' + d.me.team + ' из ' + d.norm.team + '</span></div></div>';
       if (!d.started) h += '<p class="muted small">Откроется после старта КП.</p>';
-      else if (d.done_today) h += '<p class="muted small">Сегодня тренировка уже отмечена. Следующую можно отметить завтра.</p>';
       else if (!d.tg) h += '<p class="muted small">Канал тренировок в Telegram ещё не подключён. Напишите куратору.</p>';
       else h += '<h2>Отметить тренировку</h2><div class="card"><div class="col"><label for="tr_cat">Категория</label><select id="tr_cat"><option value="solo">Личная</option><option value="joint">Совместная (с участником КП)</option><option value="team">Общекомандная</option></select></div>' +
-        inp('tr_note', 'Комментарий', '') + '<button data-a="trLink"' + dis() + '>Отправить фото или видео через Telegram</button>' +
-        '<div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте фото или видео одним сообщением. Без фото или видео тренировка не засчитается. Размер не ограничен. Видео снимайте в качестве 480p: весит меньше и отправляется быстрее. Одна тренировка в сутки, только за сегодня. После отправки вернитесь сюда и обновите страницу.</div></div>';
+        inp('tr_at', 'Когда была тренировка', toInput(new Date().toISOString()), 'datetime-local') + inp('tr_note', 'Комментарий', '') + '<button data-a="trLink"' + dis() + '>Отправить фото или видео через Telegram</button>' +
+        '<div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте фото или видео одним сообщением. Без фото или видео тренировка не засчитается. Размер не ограничен. Видео снимайте в качестве 480p: весит меньше и отправляется быстрее. Отметить тренировку можно в течение 24 часов после неё, позже сайт не примет. За один день засчитывается одна тренировка. После отправки вернитесь сюда и обновите страницу.</div></div>';
     }
     h += '<h2>Лента</h2>';
     if (!d.feed.length) h += '<p class="muted small">Пока пусто.</p>';
