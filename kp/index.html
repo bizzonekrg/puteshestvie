@@ -85,7 +85,7 @@ var ERR = {
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
   has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
-  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', one_per_day: 'Сегодня тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', bad_key: 'Это не похоже на ключ бота. Скопируйте его из @BotFather целиком', one_per_day: 'Сегодня тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
@@ -176,7 +176,7 @@ var A = {
   openKp: function (id) { S.pid = id; return go('buddy'); },
   openPanel: function (id) { S.menu = false; S.pid = id; return go('panel'); },
   openCreate: function () { S.view = 'create'; S.err = ''; render(); },
-  openAdmin: function () { return run(async function () { S.admin = await rpc('kap_admin_list', T()); S.view = 'admin'; }); },
+  openAdmin: function () { return run(async function () { S.admin = await rpc('kap_admin_list', T()); S.tgk = await rpc('kap_tg_key_state', T()); S.view = 'admin'; }); },
   menu: function () { S.menu = !S.menu; render(); },
   tab: function (v, k) { S.menu = false; if (v === 'rit') S.rk = k; return go(v); },
   jump: function (t) {
@@ -216,6 +216,7 @@ var A = {
   linkB: function (id) { return run(async function () { await rpc('kap_buddy_link', P({ p_user: id, p_target: val('bl_' + id) })); await L.panel(); S.info = 'Бади связаны'; }); },
   editTask: function (id) { A.pickTask(id); S.view = 'tedit'; S.err = ''; S.info = ''; render(); window.scrollTo(0, 0); },
   saveTask: function () { return run(async function () { var t = S.task; await rpc('kap_task_save', P({ p_task: t.id, p_title: val('et_title'), p_body: val('et_body'), p_kind: t.kind, p_deadline: fromInput(val('et_dl')), p_active: true })); await L.dz(); S.view = 'dz'; S.info = 'Задание изменено'; }); },
+  saveKey: function () { return run(async function () { await rpc('kap_tg_key_set', T({ p_value: val('tg_key') })); S.tgk = await rpc('kap_tg_key_state', T()); S.info = 'Ключ сохранён'; }); },
   grant: function () { return run(async function () { await rpc('kap_admin_grant', T({ p_phone: val('gtel'), p_role: val('grole') })); S.admin = await rpc('kap_admin_list', T()); S.info = 'Роль выдана'; }); },
   revoke: function (ph) { if (!confirm('Снять право создавать КП?')) return; return run(async function () { await rpc('kap_admin_revoke', T({ p_phone: ph })); S.admin = await rpc('kap_admin_list', T()); }); },
   propose: function (id) { return run(async function () { await rpc('kap_buddy_propose', P({ p_to: id, p_message: val('bmsg') })); await L.buddy(); S.info = 'Предложение отправлено'; }); },
@@ -372,6 +373,9 @@ var V = {
       '<div class="card">' + inp('gtel', 'Номер телефона', '', 'tel', '+7 ___ ___ __ __') + '<div class="col"><label for="grole">Роль</label><select id="grole"><option value="curator">Куратор</option><option value="organizer">Организатор</option></select></div><button data-a="grant"' + dis() + '>Выдать роль</button></div><h2>Уже выданы</h2>';
     if (!S.admin.length) h += '<p class="muted small">Пока никому.</p>';
     S.admin.forEach(function (r) { h += '<div class="card"><div class="between"><div><div>' + who(r) + '</div><div class="small muted">' + ROLE[r.role] + '</div></div><button class="ghost sm" style="flex:none" data-a="revoke" data-id="' + esc(r.phone) + '">Снять</button></div></div>'; });
+    var k = S.tgk || {};
+    h += '<h2>Бот Telegram</h2><div class="card"><div class="kv"><span>Бот</span><span>@' + esc(k.bot || '') + '</span></div><div class="kv"><span>Ключ</span><span class="b">' + (k.set ? 'сохранён' : 'не задан') + '</span></div>' +
+      inp('tg_key', k.set ? 'Заменить ключ' : 'Ключ бота', '', 'password', 'вставьте ключ из @BotFather') + '<div class="xs muted">Ключ выдаёт @BotFather. Он выглядит так: цифры, двоеточие и длинный набор букв и цифр. Вставьте его целиком. После сохранения ключ здесь не показывается, его можно только заменить.</div><button data-a="saveKey"' + dis() + '>Сохранить</button></div>';
     return h + back();
   },
   panel: function () {
