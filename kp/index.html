@@ -241,6 +241,7 @@ var A = {
     if (S.rk === 'morning') { d.called = checked('r_called'); d.text = val('r_text'); } else { EVE.forEach(function (e) { d[e[0]] = val('r_' + e[0]); }); d.match = checked('r_match'); }
     await rpc('kap_ritual_submit', P({ p_kind: S.rk, p_data: d })); await L.rit(); S.info = 'Отчёт отправлен';
   }); },
+  trLink: function () { return run(async function () { var r = await rpc('kap_training_link', P({ p_cat: val('tr_cat'), p_note: val('tr_note') })); if (r && r.url && window.location) window.location.href = r.url; }); },
   sendTr: function () { return run(async function () {
     var f = document.getElementById('tr_file').files[0]; if (!f) throw new Error('need_file');
     var k = kindOf(f); if (k === 'file') throw new Error('need_file');
@@ -578,7 +579,8 @@ var V = {
       else if (d.done_today) h += '<p class="muted small">Сегодня тренировка уже отмечена. Следующую можно отметить завтра.</p>';
       else h += '<h2>Отметить тренировку</h2><div class="card"><div class="col"><label for="tr_cat">Категория</label><select id="tr_cat"><option value="solo">Личная</option><option value="joint">Совместная (с участником КП)</option><option value="team">Общекомандная</option></select></div>' +
         '<label class="file"><input id="tr_file" data-f="Фото или видео тренировки" type="file" accept="image/*,video/*"><span>Фото или видео тренировки</span></label><div class="xs muted">Без фото или видео тренировка не засчитается. Файл не больше 50 МБ.</div>' +
-        inp('tr_note', 'Комментарий', '') + '<div class="xs muted">Одна тренировка в сутки, только за сегодня.</div><button data-a="sendTr" data-busy' + dis() + '>Отправить</button></div>';
+        inp('tr_note', 'Комментарий', '') + '<div class="xs muted">Одна тренировка в сутки, только за сегодня.</div><button data-a="sendTr" data-busy' + dis() + '>Отправить</button>' +
+        (d.tg ? '<div class="xs muted" style="text-align:center">или</div><button class="ghost" data-a="trLink"' + dis() + '>Отправить видео через Telegram</button><div class="xs muted">Для длинных видео, размер не ограничен. Сначала выберите категорию, потом нажмите кнопку: откроется бот, нажмите там «Старт» и отправьте видео одним сообщением. Снимайте в качестве 480p: видео весит меньше и отправляется быстрее. После отправки вернитесь сюда и обновите страницу.</div>' : '') + '</div>';
     }
     h += '<h2>Лента</h2>';
     if (!d.feed.length) h += '<p class="muted small">Пока пусто.</p>';
@@ -643,7 +645,7 @@ var V = {
       if (ST[q.status]) h += '<div class="small">' + ST[q.status] + (q.submitted_at ? ' · ' + dt(q.submitted_at) : '') + '</div>';
       if (q.brick) h += '<div class="xs muted">С кирпичом</div>' + fileView(q.brick);
       if (q.burpee) h += '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
-      if (q.can && q.tg) h += '<button data-a="tgLink" data-id="' + q.id + '" data-x="brick"' + dis() + '>' + (q.brick ? 'Заменить видео с кирпичом' : 'Отправить видео с кирпичом, 2 минуты') + '</button><button data-a="tgLink" data-id="' + q.id + '" data-x="burpee"' + dis() + '>' + (q.burpee ? 'Заменить видео берпи' : 'Отправить видео: 100 берпи') + '</button><div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте видео одним сообщением. Одно непрерывное видео: без монтажа, склеек, обрезок и выхода из кадра. Отправлять нужно оба видео, каждое своей кнопкой. После отправки вернитесь сюда и обновите страницу.</div>';
+      if (q.can && q.tg) h += '<button data-a="tgLink" data-id="' + q.id + '" data-x="brick"' + dis() + '>' + (q.brick ? 'Заменить видео с кирпичом' : 'Отправить видео с кирпичом, 2 минуты') + '</button><button data-a="tgLink" data-id="' + q.id + '" data-x="burpee"' + dis() + '>' + (q.burpee ? 'Заменить видео берпи' : 'Отправить видео: 100 берпи') + '</button><div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте видео одним сообщением. Одно непрерывное видео: без монтажа, склеек, обрезок и выхода из кадра. Размер не ограничен. Снимайте в качестве 480p: видео весит меньше и отправляется быстрее. Отправлять нужно оба видео, каждое своей кнопкой. После отправки вернитесь сюда и обновите страницу.</div>';
       else if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><div class="xs muted">Одно непрерывное видео: без монтажа, склеек и обрезок.</div><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Одно непрерывное видео от первого берпи до последнего: без монтажа, склеек, обрезок и выхода из кадра.</div><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить</button>';
       h += '</div>';
     });
