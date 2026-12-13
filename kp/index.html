@@ -581,6 +581,7 @@ var V = {
         inp('tr_at', 'Когда была тренировка', toInput(new Date().toISOString()), 'datetime-local') + inp('tr_note', 'Комментарий', '') + '<button data-a="trLink"' + dis() + '>Отправить фото или видео через Telegram</button>' +
         '<div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте фото или видео одним сообщением. Без фото или видео тренировка не засчитается. Размер не ограничен. Видео снимайте в качестве 480p: весит меньше и отправляется быстрее. После отправки вернитесь сюда и обновите страницу.</div></div>';
     }
+    if (d.warn && d.warn.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Проверьте тренировки</div>' + d.warn.map(function (w) { return '<div class="small">' + esc(w.name) + ': ' + w.cnt + ' за ' + (w.days === 1 ? '1 день (' + day(w.from) + ')' : w.days + ' дн. (' + day(w.from) + ' – ' + day(w.to) + ')') + '</div>'; }).join('') + '<div class="xs muted">Отмечено больше тренировок, чем дней в этом отрезке. Лишнее можно снять в ленте ниже.</div></div>';
     h += '<h2>Лента</h2>';
     if (!d.feed.length) h += '<p class="muted small">Пока пусто.</p>';
     d.feed.forEach(function (x) {
