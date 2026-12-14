@@ -188,7 +188,7 @@ var A = {
   openKp: function (id) { S.pid = id; return go('buddy'); },
   openPanel: function (id) { S.menu = false; S.pid = id; return go('panel'); },
   openCreate: function () { S.view = 'create'; S.err = ''; render(); },
-  openAdmin: function () { return run(async function () { S.admin = await rpc('kap_admin_list', T()); S.tgk = await rpc('kap_tg_key_state', T()); S.view = 'admin'; }); },
+  openAdmin: function () { return run(async function () { S.admin = await rpc('kap_admin_list', T()); S.tgk = null; if (S.me && S.me.is_owner) { try { S.tgk = await rpc('kap_tg_key_state', T()); } catch (e) {} } S.view = 'admin'; }); },
   menu: function () { S.menu = !S.menu; render(); },
   tab: function (v, k) { S.menu = false; if (v === 'rit') S.rk = k; return go(v); },
   jump: function (t) {
@@ -400,7 +400,7 @@ var V = {
       '<div class="card">' + inp('gtel', 'Номер телефона', '', 'tel', '+7 ___ ___ __ __') + '<div class="col"><label for="grole">Роль</label><select id="grole"><option value="curator">Куратор</option><option value="organizer">Организатор</option></select></div><button data-a="grant"' + dis() + '>Выдать роль</button></div><h2>Уже выданы</h2>';
     if (!S.admin.length) h += '<p class="muted small">Пока никому.</p>';
     S.admin.forEach(function (r) { h += '<div class="card"><div class="between"><div><div>' + who(r) + '</div><div class="small muted">' + ROLE[r.role] + '</div></div><button class="ghost sm" style="flex:none" data-a="revoke" data-id="' + esc(r.phone) + '">Снять</button></div></div>'; });
-    var k = S.tgk || {};
+    var k = S.tgk; if (!k) return h + back();
     h += '<h2>Бот Telegram</h2><div class="card"><div class="kv"><span>Бот</span><span>@' + esc(k.bot || '') + '</span></div><div class="kv"><span>Ключ</span><span class="b">' + (k.set ? 'сохранён' : 'не задан') + '</span></div>' +
       inp('tg_key', k.set ? 'Заменить ключ' : 'Ключ бота', '', 'password', 'вставьте ключ из @BotFather') + '<div class="xs muted">Ключ выдаёт @BotFather. Он выглядит так: цифры, двоеточие и длинный набор букв и цифр. Вставьте его целиком. После сохранения ключ здесь не показывается, его можно только заменить.</div><button data-a="saveKey"' + dis() + '>Сохранить</button></div>';
     return h + back();
