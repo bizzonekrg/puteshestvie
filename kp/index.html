@@ -892,7 +892,7 @@ ERR.goal_closed = 'Эту цель сейчас изменить нельзя'; 
 var DEST = { sparta: 'Спарта', step: 'Первый шаг' }, PAYK = { pre: 'предоплата', full: 'полная оплата' };
 L.inv = async function () { S.inv = await rpc('kap_involves_state', P()); };
 var L_panel0 = L.panel;
-L.panel = async function () { await L_panel0(); S.inv = null; if (['assistant', 'curator'].indexOf(S.panel.my_role) >= 0) { try { S.inv = await rpc('kap_involves_state', P()); } catch (e) {} } };
+L.panel = async function () { await L_panel0(); S.inv = null; S.fac = null; if (S.panel.my_role !== 'assistant') { try { S.fac = await rpc('kap_fac_state', P()); } catch (e) {} } if (['assistant', 'curator'].indexOf(S.panel.my_role) >= 0) { try { S.inv = await rpc('kap_involves_state', P()); } catch (e) {} } };
 A.invNew = function () {
   var pr = (S.inv && S.inv.price) || {};
   S.modal = { title: 'Есть вовлечённый', body: '<p class="small">Напиши, кого ты вовлёк. Куратор или ассистент проверит, что условия регистрации выполнены, и после этого начислятся баллы.</p>' +
@@ -923,7 +923,34 @@ V.inv = function () {
   return h;
 };
 var V_panel0 = V.panel;
-V.panel = function () { var d = S.inv, h = V_panel0(); if (!d || !d.can_check) return h; return '<div class="card v3 row" style="margin-bottom:14px"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>Вовлечения на проверке: ' + d.queue.length + '</h3><div class="small">Проверить и начислить баллы</div></div>' + vbtn('Открыть', 'tab', 'sm', '', ' data-id="inv"') + '</div>' + h; };
+V.panel = function () { var d = S.inv, h = facPanel() + V_panel0(); if (!d || !d.can_check) return h; return '<div class="card v3" style="margin-bottom:14px">' + vitem('users', 'Вовлечения на проверке: ' + d.queue.length, 'Проверить и начислить баллы', vbtn('Открыть', 'tab', 'sm', '', ' data-id="inv"')) + '</div>' + h; };
+
+/* ---- факультеты ---- */
+var L_dz0 = L.dz;
+L.dz = async function () { await L_dz0(); try { S.fac = await rpc('kap_fac_state', P()); } catch (e) { S.fac = null; } };
+A.addTask = function () { return run(async function () {
+  var fs = document.getElementById('nt_file').files, files = [], i, cb = document.getElementById('nt_fac'), fid = cb && cb.checked ? val('nt_facid') : null;
+  if (cb && cb.checked && !fid) throw new Error('need_faculty');
+  for (i = 0; i < fs.length; i++) files.push(await upload(fs[i], kindOf(fs[i])));
+  await rpc('kap_task_put2', P({ p_title: val('nt_title'), p_body: val('nt_body'), p_deadline: fromInput(val('nt_dl')), p_files: files, p_faculty: fid }));
+  await L.dz(); S.info = fid ? 'Факультетное задание добавлено' : 'Задание добавлено';
+}); };
+A.facChoose = function (id, title) { if (!confirm('Выбрать факультет «' + title + '»? Изменить выбор сможет только куратор или организатор.')) return; return run(async function () { await rpc('kap_fac_choose', T({ p_faculty: id })); await L.dz(); S.info = 'Факультет выбран'; }); };
+A.facEnable = function () { if (!confirm('Ввести факультеты в этой КП? Участники смогут выбрать факультет, а в заданиях появится галочка «Факультетное задание».')) return; return run(async function () { await rpc('kap_fac_enable', P()); await L.panel(); S.info = 'Факультеты введены. Добавьте названия'; }); };
+A.facAdd = function () { return run(async function () { await rpc('kap_fac_save', P({ p_id: null, p_title: val('fc_t') })); await L.panel(); S.info = 'Факультет добавлен'; }); };
+A.facSet = function () { return run(async function () { await rpc('kap_fac_set', P({ p_user: val('fm_u'), p_faculty: val('fm_f') || null })); await L.panel(); S.info = 'Сохранено'; }); };
+ERR.fac_off = 'Сначала введите факультеты'; ERR.fac_dup = 'Такой факультет уже есть'; ERR.fac_chosen = 'Факультет уже выбран. Изменить может куратор или организатор'; ERR.need_faculty = 'Выберите факультет для задания';
+function facPanel() {
+  var d = S.fac; if (!d || (S.panel && S.panel.my_role === 'assistant')) return '';
+  if (!d.enabled) return d.can_setup ? '<div class="card v3" style="margin-bottom:14px"><h3>Факультеты</h3><div class="small" style="margin:6px 0 12px">Пока не введены. После ввода участники выбирают факультет, а задания можно давать отдельному факультету.</div>' + vbtn('Ввести факультеты', 'facEnable', 'secondary') + '</div>' : '';
+  var nm = {}; d.list.forEach(function (x) { nm[x.id] = x.title; });
+  var h = '<div class="card v3" style="margin-bottom:14px"><div class="sectionhead"><h2>Факультеты</h2>' + tag('без факультета: ' + d.none, d.none ? '' : 'green') + '</div>' + (d.list.map(function (x) { return vitem('book', esc(x.title), x.count + ' ' + plural(x.count, 'участник', 'участника', 'участников'), ''); }).join('') || '<div class="empty">Добавьте первый факультет</div>');
+  if (d.can_setup) {
+    h += '<div class="field" style="margin-top:12px"><label for="fc_t">Новый факультет</label><input id="fc_t" placeholder="Название"></div>' + vbtn('Добавить факультет', 'facAdd', 'secondary sm');
+    if (d.list.length && d.members.length) h += '<div class="field" style="margin-top:16px"><label for="fm_u">Назначить или сменить факультет участнику</label><select id="fm_u">' + d.members.map(function (m) { return '<option value="' + m.user_id + '">' + esc(m.name) + ' · ' + esc(m.faculty_id ? nm[m.faculty_id] || '' : 'без факультета') + '</option>'; }).join('') + '</select></div><div class="field"><label for="fm_f">Факультет</label><select id="fm_f"><option value="">Без факультета</option>' + d.list.map(function (x) { return '<option value="' + x.id + '">' + esc(x.title) + '</option>'; }).join('') + '</select></div>' + vbtn('Назначить', 'facSet', 'secondary sm');
+  }
+  return h + '</div>';
+}
 
 /* ---- оболочка ---- */
 var SHELL = ['day', 'rits', 'rit', 'dz', 'task', 'tedit', 'goals', 'acts', 'inv', 'tr', 'rep', 'fails', 'groups', 'buddy', 'team', 'people', 'member', 'rating', 'points', 'pkinds', 'rules', 'profile', 'panel'];
@@ -1017,14 +1044,20 @@ V.dz = function () {
   var d = S.dz, st = d.is_staff, f = S.ttab || 'Все';
   var h = vhead('Задания', st ? 'Задания КП: сроки, тексты и вложения.' : 'Все задания КП, сроки и статус.') + vtabs(['Все', 'Общие', 'Специализированные', 'Факультативные', 'Выполненные'], f, 'ttab');
   if (!st && !d.started) return h + '<div class="card v3 empty">Задания откроются после старта КП</div>';
-  var list = d.tasks.filter(function (t) { return f === 'Все' || f === 'Общие' || (f === 'Выполненные' && t.my); });
-  if (f === 'Специализированные' || f === 'Факультативные') list = [];
+  var pts = d.pts || {}, fc = S.fac || { list: [] };
+  function ty(t) { return !t.faculty_id ? 'common' : st ? 'spec' : t.ftype; }
+  var list = d.tasks.filter(function (t) { return f === 'Все' || (f === 'Общие' && ty(t) === 'common') || (f === 'Специализированные' && ty(t) === 'spec') || (f === 'Факультативные' && ty(t) === 'fac') || (f === 'Выполненные' && t.my); });
+  if (!st && d.fac_enabled) {
+    var mf = null; fc.list.forEach(function (x) { if (x.id === d.my_faculty) mf = x; });
+    if (mf) h += '<div class="card v3 row" style="margin-bottom:14px"><div class="iwrap">' + I('book') + '</div><div class="spacer"><h3>Твой факультет: ' + esc(mf.title) + '</h3><div class="small">Задания своего факультета: ' + sgn(pts.task_spec || 0) + '. Задания других факультетов по желанию: ' + sgn(pts.task_fac || 0) + '.</div></div></div>';
+    else h += '<div class="card v3" style="margin-bottom:14px"><h3>Выбери факультет</h3><div class="small" style="margin:6px 0 12px">Выбор делается один раз. Изменить его потом может только куратор или организатор.</div>' + (fc.list.length ? '<div class="row" style="flex-wrap:wrap;gap:8px">' + fc.list.map(function (x) { return vbtn(esc(x.title), 'facChoose', 'secondary', '', ' data-id="' + x.id + '" data-x="' + esc(x.title) + '"'); }).join('') + '</div>' : '<div class="small">Старшие ещё не добавили факультеты.</div>') + '</div>';
+  }
   h += '<div class="grid g2">' + (list.map(function (t) {
     var sent = !!t.my, late = t.deadline && Date.parse(t.deadline) < Date.now();
-    return '<div class="card v3 taskcard"><div class="row">' + tag('Общее') + (t.is_base ? tag('Базовое') : '') + '<span class="spacer"></span>' + (st ? '' : tag(sent ? 'Сдано' : late ? 'Срок прошёл' : 'В работе', sent ? 'green' : late ? 'red' : '')) + '</div><div class="desc"><h2>' + esc(t.title) + '</h2>' + (st && t.body ? '<p class="pre">' + esc(t.body) + '</p>' : '') + (st ? (t.attach || []).map(fileView).join('') : '') + '</div><div class="row small">' + I('calendar') + (t.deadline ? 'До ' + dt(t.deadline) : 'Без срока') + '<span class="spacer"></span><span class="pos num">+10 баллов</span></div><div class="foot"><span class="small">' + (st ? (t.is_base ? 'Базовое задание' : 'Задание добавлено старшими') : sent ? 'Отправлено: ' + dt(t.my.submitted_at) : 'Early Bird: +3 за сдачу в первые 2 дня') + '</span>' +
+    return '<div class="card v3 taskcard"><div class="row">' + (t.faculty_id ? tag(esc(t.faculty || 'Факультет'), ty(t) === 'spec' && !st ? 'green' : '') + (st ? '' : tag(ty(t) === 'spec' ? 'Свой факультет' : 'По желанию')) : tag('Общее')) + (t.is_base ? tag('Базовое') : '') + '<span class="spacer"></span>' + (st ? '' : tag(sent ? 'Сдано' : late ? 'Срок прошёл' : 'В работе', sent ? 'green' : late ? 'red' : '')) + '</div><div class="desc"><h2>' + esc(t.title) + '</h2>' + (st && t.body ? '<p class="pre">' + esc(t.body) + '</p>' : '') + (st ? (t.attach || []).map(fileView).join('') : '') + '</div><div class="row small">' + I('calendar') + (t.deadline ? 'До ' + dt(t.deadline) : 'Без срока') + '<span class="spacer"></span><span class="pos num">' + sgn((ty(t) === 'common' ? pts.task_done : ty(t) === 'spec' && !st ? pts.task_spec : st ? pts.task_spec : pts.task_fac) || 0) + (st && t.faculty_id ? ' / ' + sgn(pts.task_fac || 0) : '') + ' баллов</span></div><div class="foot"><span class="small">' + (st ? (t.is_base ? 'Базовое задание' : t.faculty_id ? 'Своему факультету / остальным по желанию. Без штрафа' : 'Задание добавлено старшими') : sent ? 'Отправлено: ' + dt(t.my.submitted_at) : 'Early Bird: +3 за сдачу в первые 2 дня') + '</span>' +
       (st ? (t.is_base ? '' : '<span class="row"><button class="btn secondary sm" data-a="editTask" data-id="' + t.id + '">Изменить</button><button class="btn ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать</button></span>') : vbtn(sent ? 'Открыть' : 'Сдать отчёт', 'openTask', sent ? 'secondary sm' : '', sent ? '' : 'upload', ' data-id="' + t.id + '"')) + '</div></div>';
-  }).join('') || '<div class="card v3 empty">' + (f === 'Специализированные' || f === 'Факультативные' ? 'Задания по факультетам пока не введены: правила согласуются' : 'Нет заданий в этой категории') + '</div>') + '</div>';
-  if (st) h += vsection('Новое задание', '<div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) + '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label><div class="xs muted">Файл не больше 50 МБ</div>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>');
+  }).join('') || '<div class="card v3 empty">' + ((f === 'Специализированные' || f === 'Факультативные') && !d.fac_enabled ? 'Факультеты пока не введены' : f === 'Факультативные' && st ? 'Задания факультетов собраны во вкладке «Специализированные»' : 'Нет заданий в этой категории') + '</div>') + '</div>';
+  if (st) h += vsection('Новое задание', '<div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) + '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label><div class="xs muted">Файл не больше 50 МБ</div>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + (d.fac_enabled && fc.list.length ? '<label class="row" style="gap:10px;margin:12px 0;align-items:center"><input id="nt_fac" type="checkbox" style="width:22px;height:22px;flex:none"><span>Факультетное задание</span></label><div class="col"><label for="nt_facid">Какому факультету (если стоит галочка)</label><select id="nt_facid">' + fc.list.map(function (x) { return '<option value="' + x.id + '">' + esc(x.title) + '</option>'; }).join('') + '</select></div><div class="xs muted">Свой факультет получает ' + sgn(pts.task_spec || 0) + ', остальные по желанию ' + sgn(pts.task_fac || 0) + '. Штрафа за несдачу нет.</div>' : '') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>');
   return h;
 };
 V.goals = function () {
