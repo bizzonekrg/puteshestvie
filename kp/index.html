@@ -593,10 +593,27 @@ var V = {
   rating: function () {
     var d = S.rt, h = nav() + '<h1>Рейтинг</h1>', sg = function (n) { return (n > 0 ? '+' : '') + n; };
     if (!d.rows.length) h += '<p class="muted small">Пока пусто.</p>';
-    d.rows.forEach(function (x, i) {
-      h += '<div class="card' + (i < 3 && x.total > 0 ? ' hot' : '') + '" data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><div class="between"><div class="b">' + (i + 1) + '. ' + esc(x.name) + '</div><div class="logo" style="flex:none;font-size:22px">' + x.total + '</div></div>' +
-        '<div class="xs muted">Тренировок: ' + x.trainings + '/30 · совместных: ' + (x.joint || 0) + '/10 · общекомандных: ' + (x.team || 0) + '/4 · Вовлечение: ' + x.involved + '</div></div>';
-    });
+    if (d.rows.length) {
+      var top = d.rows.slice(0, 3), ord = top.length === 3 ? [1, 0, 2] : top.length === 2 ? [1, 0] : [0], PH = [96, 68, 46], PB = ['var(--gold)', '#8F7A33', '#4A4226'], PC = ['#0B0B0C', '#0B0B0C', 'var(--text)'];
+      h += '<div style="display:flex;align-items:flex-end;gap:8px;padding:8px 4px 0;border-bottom:1px solid var(--line2)">' + ord.map(function (k) {
+        var x = top[k];
+        return '<div data-a="openPoints" data-id="' + x.user_id + '" style="flex:1;min-width:0;text-align:center;cursor:pointer">' + (k === 0 ? '<div style="color:var(--goldt);font-size:20px;line-height:1">★</div>' : '') +
+          '<div class="small b" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name) + '</div><div class="logo" style="font-size:' + (k === 0 ? 26 : 20) + 'px">' + x.total + '</div>' +
+          '<div style="height:' + PH[k] + 'px;margin-top:6px;border-radius:10px 10px 0 0;background:' + PB[k] + ';color:' + PC[k] + ';display:flex;align-items:center;justify-content:center;font-weight:700;font-size:' + (k === 0 ? 30 : 22) + 'px">' + (k + 1) + '</div></div>';
+      }).join('') + '</div>';
+      var mp = 0, mn = 0; d.rows.forEach(function (x) { if (x.total > mp) mp = x.total; if (-x.total > mn) mn = -x.total; });
+      var span = (mp + mn) || 1, nw = Math.round(mn / span * 100), pw = 100 - nw;
+      h += '<div class="card" style="gap:14px">';
+      d.rows.forEach(function (x, i) {
+        var w = Math.max(x.total === 0 ? 0 : 2, Math.round(Math.abs(x.total) / span * 100));
+        h += '<div data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><div class="between"><div class="small b" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (i + 1) + '. ' + esc(x.name) + '</div><div class="b" style="flex:none;color:' + (x.total < 0 ? '#FFB4A8' : 'var(--goldt)') + '">' + x.total + '</div></div>' +
+          '<div style="display:flex;height:12px;margin:6px 0 4px;background:var(--bg);border-radius:6px;overflow:hidden">' +
+          '<div style="width:' + nw + '%;display:flex;justify-content:flex-end">' + (x.total < 0 ? '<div style="width:' + Math.min(100, Math.round(w / (nw || 1) * 100)) + '%;background:#C9564A;border-radius:6px 0 0 6px"></div>' : '') + '</div>' +
+          '<div style="width:' + pw + '%">' + (x.total > 0 ? '<div style="height:100%;width:' + Math.min(100, Math.round(w / (pw || 1) * 100)) + '%;background:var(--gold);border-radius:0 6px 6px 0"></div>' : '') + '</div></div>' +
+          '<div class="xs muted">Тренировок: ' + x.trainings + '/30 · совместных: ' + (x.joint || 0) + '/10 · общекомандных: ' + (x.team || 0) + '/4 · Вовлечение: ' + x.involved + '</div></div>';
+      });
+      h += '</div><div class="xs muted">Золотая полоса: плюс, красная: минус. Нажмите на участника, чтобы увидеть его историю.</div>';
+    }
     if (d.kinds.length) {
       h += '<h2>Внести баллы</h2><div class="card">';
       if (d.is_staff) h += '<div class="col"><label for="pu">Участник</label><select id="pu">' + d.rows.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).map(function (x) { return '<option value="' + x.user_id + '">' + esc(x.name) + '</option>'; }).join('') + '</select></div>';
