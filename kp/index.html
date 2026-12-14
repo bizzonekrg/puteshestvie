@@ -342,11 +342,13 @@ function ritHistory(m) {
   if (!days.length) return '';
   function cell(dd, kind) {
     var r = by[dd + kind], closed = dd < m.today || (kind === 'morning' ? m.m_closed : m.e_closed) || (m.until && dd <= m.until && m.until < m.today), st, col = '';
-    if (r && r.ok) { st = 'вовремя · ' + tm(r.submitted_at); col = 'color:#51c995'; okc++; due++; }
+    var am = (m.amnesty || []).indexOf(dd) >= 0;
+    if (am && r && r.ok) { st = 'зачтено'; col = 'color:#51c995'; okc++; due++; }
+    else if (r && r.ok) { st = 'вовремя · ' + tm(r.submitted_at); col = 'color:#51c995'; okc++; due++; }
     else if (r) { st = 'после окна · ' + tm(r.submitted_at); col = 'color:#FFB4A8'; due++; }
     else if (closed) { st = 'не сдан'; col = 'color:#FFB4A8'; due++; }
     else st = 'ещё не сдан';
-    return '<div class="kv"><span>' + (kind === 'morning' ? 'Утро' : 'Вечер') + '</span><span class="b" style="' + col + '">' + st + '</span></div>' + (r ? (r.edits ? '<div class="xs" style="color:#FFB4A8">заменено после окна: ' + r.edits + '</div>' : '') + ritData(kind, r.data) : '');
+    return '<div class="kv"><span>' + (kind === 'morning' ? 'Утро' : 'Вечер') + '</span><span class="b" style="' + col + '">' + st + '</span></div>' + (r ? (r.edits ? '<div class="xs" style="color:#FFB4A8">заменено после окна: ' + r.edits + '</div>' : '') + (r.data && r.data.amnesty ? '<div class="small muted">Зачтено решением куратора: первый день КП.</div>' : ritData(kind, r.data)) : '');
   }
   days.forEach(function (dd) { h += '<div class="card"><div class="b">' + day(dd) + '</div>' + cell(dd, 'morning') + cell(dd, 'evening') + '</div>'; });
   return '<h2>Ритуалы по дням</h2><p class="small muted">Вовремя: ' + okc + ' из ' + due + '. Окна: утро 06:00–08:59, вечер 20:00–22:59.</p>' + h;
