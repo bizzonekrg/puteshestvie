@@ -965,6 +965,23 @@ function finPanel() {
   return f.can_finish ? '<div class="card v3" style="margin-bottom:14px"><h3>Завершение КП</h3><div class="small" style="margin:6px 0 12px">После завершения сайт перестаёт считать баллы, ритуалы, задания и «Цену слова». Итоги остаются для просмотра.</div>' + vbtn('Завершить КП', 'finish', 'secondary') + '</div>' : '';
 }
 
+/* ---- удаление КП (только администратор сайта) ---- */
+var V_admin0 = V.admin;
+V.admin = function () {
+  var h = V_admin0(); if (!S.me || !S.me.is_owner) return h;
+  var b = '<h2>Удалить КП</h2><p class="small muted">Стирается всё, что внутри КП: участники, заявки, задания, баллы, «Цена слова». Вернуть нельзя. Люди и их коды входа остаются.</p>';
+  if (!S.programs.length) b += '<p class="muted small">КП нет.</p>';
+  S.programs.forEach(function (x) { b += '<div class="card"><div class="between"><div><div>' + esc(x.title) + '</div><div class="small muted">' + esc(x.city || '') + (x.start_at ? ' · старт: ' + dt(x.start_at) : '') + '</div></div><button class="ghost sm" style="flex:none" data-a="delKp" data-id="' + x.id + '"' + dis() + '>Удалить</button></div></div>'; });
+  return h + b;
+};
+A.delKp = function (id) {
+  var x = null; S.programs.forEach(function (q) { if (q.id === id) x = q; }); if (!x) return;
+  if (!confirm('Удалить КП «' + x.title + '»? Сотрётся всё, что в ней есть. Вернуть будет нельзя.')) return;
+  if (!confirm('Точно удалить «' + x.title + '» навсегда?')) return;
+  return run(async function () { await rpc('kap_program_delete', T({ p_program: id, p_title: x.title })); if (load('kap_pid') === id) save('kap_pid', ''); await refresh(); S.info = 'КП «' + x.title + '» удалена'; });
+};
+ERR.bad_confirm = 'Название КП изменилось, обновите страницу'; ERR.no_program = ERR.no_program || 'Такой КП нет';
+
 /* ---- оболочка ---- */
 var SHELL = ['day', 'rits', 'rit', 'dz', 'task', 'tedit', 'goals', 'acts', 'inv', 'tr', 'rep', 'fails', 'groups', 'buddy', 'team', 'people', 'member', 'rating', 'points', 'pkinds', 'rules', 'profile', 'panel'];
 var LEGACY = ['rit', 'task', 'tedit', 'tr', 'rep', 'fails', 'groups', 'buddy', 'people', 'member', 'points', 'pkinds', 'panel'];
