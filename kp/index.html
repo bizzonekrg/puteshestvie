@@ -201,6 +201,7 @@ var A = {
   saveSettings: function () { return run(async function () {
     var p = S.panel.program, full = S.panel.my_role !== 'capcap';
     await rpc('kap_program_update', P({ p_title: full ? val('ptitle') : p.title, p_city: full ? val('pcity') : p.city, p_start_at: full ? fromInput(val('pstart')) : p.start_at, p_dz_deadline: fromInput(val('pdz')) }));
+    if (full) await rpc('kap_program_final_set', P({ p_final: val('pfinal') || null }));
     await L.panel(); S.info = 'Сохранено';
   }); },
   savePay: function () { return run(async function () {
@@ -311,6 +312,7 @@ function fileView(path) {
   if (/^video\//.test(path)) return '<video controls preload="metadata" src="' + u + '"></video>';
   return '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + u + '">Открыть файл</a>';
 }
+function plural(n, a, b, c) { n = Math.abs(n) % 100; var k = n % 10; return n > 10 && n < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; }
 function day(d) { return esc(String(d || '').split('-').reverse().join('.')); }
 function ritData(kind, d) {
   d = d || {};
@@ -393,7 +395,7 @@ var V = {
         '<div class="row"><button class="ghost sm" data-a="tab" data-id="rit" data-x="morning">Утренние ритуалы</button><button class="ghost sm" data-a="tab" data-id="rit" data-x="evening">Вечерние ритуалы</button></div></div>';
       var full = r !== 'capcap';
       h += '<h2 id="s_kp">КП</h2><div class="card">' + (full ? inp('ptitle', 'Название', p.title) + inp('pcity', 'Город', p.city) + inp('pstart', 'Старт КП (время Астаны)', toInput(p.start_at), 'datetime-local') : '<div class="kv"><span>Старт КП</span><span>' + dt(p.start_at) + '</span></div>') +
-        inp('pdz', 'Срок сдачи ДЗ (время Астаны)', toInput(p.dz_deadline), 'datetime-local') +
+        inp('pdz', 'Срок сдачи ДЗ (время Астаны)', toInput(p.dz_deadline), 'datetime-local') + (full ? inp('pfinal', 'Дата финала', p.final_date || '', 'date') : '') +
         '<div class="kv"><span>Утренний ритуал</span><span>06:00 – 08:59</span></div><div class="kv"><span>Вечерний ритуал</span><span>20:00 – 22:59</span></div><button data-a="saveSettings"' + dis() + '>Сохранить</button></div>';
     }
     h += '<h2 id="s_pay">Реквизиты</h2>';
@@ -594,6 +596,15 @@ var V = {
     var d = S.rt, h = nav() + '<h1>Рейтинг</h1>', sg = function (n) { return (n > 0 ? '+' : '') + n; };
     if (!d.rows.length) h += '<p class="muted small">Пока пусто.</p>';
     if (d.rows.length) {
+      var inv = 0; d.rows.forEach(function (x) { inv += x.involved || 0; });
+      var dl = d.days_left, fin = dl == null ? '' : dl > 0 ? 'До финала осталось ' + dl + ' ' + plural(dl, 'день', 'дня', 'дней') : dl === 0 ? 'Финал сегодня' : 'Финал прошёл';
+      h += '<div style="display:flex;flex-direction:column;gap:8px">' + (fin ? '<div style="flex:1;min-width:0;background:var(--gold);color:#0B0B0C;border-radius:12px;padding:12px 14px;font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:1px;text-transform:uppercase;text-align:center">' + fin + '</div>' : '') +
+        '<div style="background:var(--hot);border:1px solid var(--gold);border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center"><div class="small" style="color:var(--goldt);letter-spacing:1px;text-transform:uppercase">Вовлечение всего</div><div class="logo" style="font-size:28px">' + inv + '</div></div></div>';
+      var az = d.rows.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }), cell = 'style="padding:6px 0;text-align:center;border-left:1px solid var(--line);min-width:34px"';
+      h += '<h2>Тренировки и вовлечение</h2><div class="card" style="padding:0;overflow-x:auto;display:block"><table style="border-collapse:collapse;font-size:14px"><tr><td style="position:sticky;left:0;background:var(--card);min-width:96px"></td>' +
+        az.map(function (x) { return '<td data-a="openPoints" data-id="' + x.user_id + '" style="border-left:1px solid var(--line);vertical-align:bottom;padding:8px 0;min-width:34px;cursor:pointer"><div style="writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;max-height:130px;overflow:hidden;text-overflow:ellipsis;margin:0 auto;font-weight:600;font-size:13px">' + esc(x.name) + '</div></td>'; }).join('') + '</tr>' +
+        '<tr style="border-top:1px solid var(--line2)"><td style="position:sticky;left:0;background:var(--card);padding:6px 10px;font-weight:600">Тренировка</td>' + az.map(function (x) { return '<td ' + cell + '>' + (x.trainings ? '<b>' + x.trainings + '</b>' : '') + '</td>'; }).join('') + '</tr>' +
+        '<tr style="border-top:1px solid var(--line)"><td style="position:sticky;left:0;background:var(--card);padding:6px 10px;font-weight:600">Вовлечение</td>' + az.map(function (x) { return '<td ' + cell + '>' + (x.involved ? '<b>' + x.involved + '</b>' : '') + '</td>'; }).join('') + '</tr></table></div><h2>Топчики</h2>';
       var top = d.rows.slice(0, 3), ord = top.length === 3 ? [1, 0, 2] : top.length === 2 ? [1, 0] : [0], PH = [96, 68, 46], PB = ['var(--gold)', '#8F7A33', '#4A4226'], PC = ['#0B0B0C', '#0B0B0C', 'var(--text)'];
       h += '<div style="display:flex;align-items:flex-end;gap:8px;padding:8px 4px 0;border-bottom:1px solid var(--line2)">' + ord.map(function (k) {
         var x = top[k];
