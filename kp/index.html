@@ -201,7 +201,7 @@ var A = {
   saveSettings: function () { return run(async function () {
     var p = S.panel.program, full = S.panel.my_role !== 'capcap';
     await rpc('kap_program_update', P({ p_title: full ? val('ptitle') : p.title, p_city: full ? val('pcity') : p.city, p_start_at: full ? fromInput(val('pstart')) : p.start_at, p_dz_deadline: fromInput(val('pdz')) }));
-    if (full) await rpc('kap_program_final_set', P({ p_final: val('pfinal') || null }));
+    if (full) { var g = val('pgoal') === '' ? null : parseInt(val('pgoal'), 10); if (g !== null && (isNaN(g) || g < 0)) throw new Error('need_points'); await rpc('kap_program_extra_set', P({ p_final: val('pfinal') || null, p_goal: g })); }
     await L.panel(); S.info = 'Сохранено';
   }); },
   savePay: function () { return run(async function () {
@@ -312,6 +312,7 @@ function fileView(path) {
   if (/^video\//.test(path)) return '<video controls preload="metadata" src="' + u + '"></video>';
   return '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + u + '">Открыть файл</a>';
 }
+function addDays(d, n) { var t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
 function plural(n, a, b, c) { n = Math.abs(n) % 100; var k = n % 10; return n > 10 && n < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; }
 function day(d) { return esc(String(d || '').split('-').reverse().join('.')); }
 function ritData(kind, d) {
@@ -395,7 +396,7 @@ var V = {
         '<div class="row"><button class="ghost sm" data-a="tab" data-id="rit" data-x="morning">Утренние ритуалы</button><button class="ghost sm" data-a="tab" data-id="rit" data-x="evening">Вечерние ритуалы</button></div></div>';
       var full = r !== 'capcap';
       h += '<h2 id="s_kp">КП</h2><div class="card">' + (full ? inp('ptitle', 'Название', p.title) + inp('pcity', 'Город', p.city) + inp('pstart', 'Старт КП (время Астаны)', toInput(p.start_at), 'datetime-local') : '<div class="kv"><span>Старт КП</span><span>' + dt(p.start_at) + '</span></div>') +
-        inp('pdz', 'Срок сдачи ДЗ (время Астаны)', toInput(p.dz_deadline), 'datetime-local') + (full ? inp('pfinal', 'Дата финала', p.final_date || '', 'date') : '') +
+        inp('pdz', 'Срок сдачи ДЗ (время Астаны)', toInput(p.dz_deadline), 'datetime-local') + (full ? inp('pfinal', 'Дата финала (первый день тренинга)', p.final_date || '', 'date') + '<div class="xs muted">Финал это первый день четырёхдневного тренинга. ' + (p.final_date ? 'Даты тренинга: ' + day(p.final_date) + ' – ' + day(addDays(p.final_date, 3)) + '.' : 'Даты тренинга сайт посчитает сам.') + '</div>' + inp('pgoal', 'Цель по вовлечению, человек', p.involve_goal == null ? '' : p.involve_goal, 'number') : '') +
         '<div class="kv"><span>Утренний ритуал</span><span>06:00 – 08:59</span></div><div class="kv"><span>Вечерний ритуал</span><span>20:00 – 22:59</span></div><button data-a="saveSettings"' + dis() + '>Сохранить</button></div>';
     }
     h += '<h2 id="s_pay">Реквизиты</h2>';
@@ -598,8 +599,11 @@ var V = {
     if (d.rows.length) {
       var inv = 0; d.rows.forEach(function (x) { inv += x.involved || 0; });
       var dl = d.days_left, fin = dl == null ? '' : dl > 0 ? 'До финала осталось ' + dl + ' ' + plural(dl, 'день', 'дня', 'дней') : dl === 0 ? 'Финал сегодня' : 'Финал прошёл';
-      h += '<div style="display:flex;flex-direction:column;gap:8px">' + (fin ? '<div style="flex:1;min-width:0;background:var(--gold);color:#0B0B0C;border-radius:12px;padding:12px 14px;font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:1px;text-transform:uppercase;text-align:center">' + fin + '</div>' : '') +
-        '<div style="background:var(--hot);border:1px solid var(--gold);border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center"><div class="small" style="color:var(--goldt);letter-spacing:1px;text-transform:uppercase">Вовлечение всего</div><div class="logo" style="font-size:28px">' + inv + '</div></div></div>';
+      var goal = d.involve_goal, left = goal == null ? null : Math.max(0, goal - inv), pct = goal ? Math.min(100, Math.round(inv / goal * 100)) : 0;
+      if (dl != null && dl < 0 && dl >= -3) fin = 'Идёт тренинг: день ' + (1 - dl) + ' из 4'; else if (dl != null && dl < -3) fin = 'Тренинг завершён';
+      h += '<div style="display:flex;flex-direction:column;gap:8px">' + (fin ? '<div style="background:var(--gold);color:#0B0B0C;border-radius:12px;padding:12px 14px;text-align:center"><div style="font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:1px;text-transform:uppercase">' + fin + '</div><div style="font-size:13px;font-weight:600">Тренинг: ' + day(d.final_date) + ' – ' + day(d.final_end) + '</div></div>' : '') +
+        '<div style="background:var(--hot);border:1px solid var(--gold);border-radius:12px;padding:10px 14px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="small" style="color:var(--goldt);letter-spacing:1px;text-transform:uppercase">Вовлечение' + (goal == null ? ' всего' : '') + '</div><div class="logo" style="font-size:26px">' + inv + (goal == null ? '' : ' <span style="font-size:16px;color:var(--muted)">из ' + goal + '</span>') + '</div></div>' +
+        (goal ? '<div style="height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin:6px 0 4px"><div style="height:100%;width:' + pct + '%;background:var(--gold)"></div></div><div class="xs muted">' + (left > 0 ? 'До цели осталось: ' + left : 'Цель по вовлечению выполнена') + '</div>' : '') + '</div></div>';
       var az = d.rows.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }), cell = 'style="padding:6px 0;text-align:center;border-left:1px solid var(--line);min-width:34px"';
       h += '<h2>Тренировки и вовлечение</h2><div class="card" style="padding:0;overflow-x:auto;display:block"><table style="border-collapse:collapse;font-size:14px"><tr><td style="position:sticky;left:0;background:var(--card);min-width:96px"></td>' +
         az.map(function (x) { return '<td data-a="openPoints" data-id="' + x.user_id + '" style="border-left:1px solid var(--line);vertical-align:bottom;padding:8px 0;min-width:34px;cursor:pointer"><div style="writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;max-height:130px;overflow:hidden;text-overflow:ellipsis;margin:0 auto;font-weight:600;font-size:13px">' + esc(x.name) + '</div></td>'; }).join('') + '</tr>' +
