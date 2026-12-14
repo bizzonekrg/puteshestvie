@@ -892,45 +892,38 @@ ERR.goal_closed = 'Эту цель сейчас изменить нельзя'; 
 var DEST = { sparta: 'Спарта', step: 'Первый шаг' }, PAYK = { pre: 'предоплата', full: 'полная оплата' };
 L.inv = async function () { S.inv = await rpc('kap_involves_state', P()); };
 var L_panel0 = L.panel;
-L.panel = async function () { await L_panel0(); S.inv = null; if (['assistant', 'curator', 'organizer'].indexOf(S.panel.my_role) >= 0) { try { S.inv = await rpc('kap_involves_state', P()); } catch (e) {} } };
+L.panel = async function () { await L_panel0(); S.inv = null; if (['assistant', 'curator'].indexOf(S.panel.my_role) >= 0) { try { S.inv = await rpc('kap_involves_state', P()); } catch (e) {} } };
 A.invNew = function () {
-  var pr = (S.inv && S.inv.price) || {}; S.invRc = null;
-  S.modal = { title: 'Новое вовлечение', body: '<p class="small">Вовлечённый засчитывается только когда есть оплата, чек и заполненная регистрационная форма. Баллы начисляются после проверки.</p>' +
-    '<div class="field"><label for="iv_n">ФИО вовлечённого</label><input id="iv_n" autocomplete="off"></div>' +
-    '<div class="field"><label for="iv_p">Телефон вовлечённого</label><input id="iv_p" type="tel" inputmode="tel" placeholder="+7 ___ ___ __ __" autocomplete="off"></div>' +
+  var pr = (S.inv && S.inv.price) || {};
+  S.modal = { title: 'Есть вовлечённый', body: '<p class="small">Напиши, кого ты вовлёк. Куратор или ассистент проверит, что условия регистрации выполнены, и после этого начислятся баллы.</p>' +
+    '<div class="field"><label for="iv_n">Кто вовлечён (ФИО)</label><input id="iv_n" autocomplete="off"></div>' +
     '<div class="field"><label for="iv_d">Куда</label><select id="iv_d"><option value="sparta">Спарта' + (pr.sparta != null ? ' (' + sgn(pr.sparta) + ')' : '') + '</option><option value="step">Первый шаг' + (pr.step != null ? ' (' + sgn(pr.step) + ')' : '') + '</option></select></div>' +
-    '<div class="field"><label for="iv_pay">Оплата</label><select id="iv_pay"><option value="pre">Предоплата</option><option value="full">Полная оплата</option></select></div>' +
-    '<div class="field"><label for="iv_f">Чек об оплате (фото или PDF)</label><input id="iv_f" type="file" accept="image/*,application/pdf"></div>' +
-    '<label class="row" style="gap:10px;margin:12px 0;align-items:flex-start"><input id="iv_ok" type="checkbox" style="width:22px;height:22px;flex:none"><span>Вовлечённый заполнил регистрационную форму по ссылке</span></label>' +
-    '<button class="btn" data-a="invSave" data-busy' + dis() + '>' + I('upload') + 'Отправить на проверку</button>' };
+    '<button class="btn" data-a="invSave" data-busy' + dis() + '>' + I('check') + 'Отметить</button>' };
   S.err = ''; render();
 };
 A.invSave = function () { return run(async function () {
   if (val('iv_n').trim().length < 3) throw new Error('need_name');
-  var ok = document.getElementById('iv_ok'), f = document.getElementById('iv_f').files[0];
-  if (!S.invRc) { if (!f) throw new Error('no_receipt'); S.invRc = await upload(f, 'receipt'); }
-  if (!ok || !ok.checked) throw new Error('need_form');
-  await rpc('kap_involve_send', P({ p_name: val('iv_n'), p_phone: val('iv_p'), p_dest: val('iv_d'), p_pay: val('iv_pay'), p_receipt: S.invRc, p_form: true }));
-  S.invRc = null; S.modal = null; await L.inv(); S.info = 'Отправлено на проверку';
+  await rpc('kap_involve_send', P({ p_name: val('iv_n'), p_dest: val('iv_d') }));
+  S.modal = null; await L.inv(); S.info = 'Отмечено. Ждёт проверки';
 }); };
 A.invOk = function (id) { return run(async function () { var r = await rpc('kap_involve_decide', T({ p_id: id, p_ok: true, p_reason: null })); await L.inv(); S.info = 'Принято' + (r && r.points != null ? ', начислено ' + sgn(r.points) : ', баллы за этот вид пока не назначены'); }); };
 A.invNo = function (id) { S.modal = { title: 'Отклонить вовлечение', body: '<div class="field"><label for="iv_r">Причина (участник её увидит)</label><textarea id="iv_r" placeholder="Например: чек не читается"></textarea></div><button class="btn" data-a="invNoSave" data-id="' + id + '" data-busy' + dis() + '>Отклонить</button>' }; S.err = ''; render(); };
 A.invNoSave = function (id) { return run(async function () { await rpc('kap_involve_decide', T({ p_id: id, p_ok: false, p_reason: val('iv_r') })); S.modal = null; await L.inv(); S.info = 'Отклонено'; }); };
-ERR.need_name = 'Укажите ФИО вовлечённого'; ERR.need_form = 'Отметьте, что регистрационная форма заполнена'; ERR.involve_dup = 'Этот человек уже оформлен как вовлечённый'; ERR.involve_closed = 'Это вовлечение уже проверено'; ERR.bad_input = 'Проверьте заполнение формы'; ERR.no_receipt = ERR.no_receipt || 'Прикрепите чек';
+ERR.need_name = 'Укажите ФИО вовлечённого'; ERR.involve_dup = 'Этот человек у тебя уже отмечен'; ERR.involve_closed = 'Это вовлечение уже проверено'; ERR.bad_input = 'Проверьте заполнение формы';
 V.inv = function () {
   var d = S.inv || { mine: [], queue: [], done: [], team: [], price: {} }, st = { pending: ['На проверке', ''], accepted: ['Принято', 'green'], rejected: ['Отклонено', 'red'] };
-  function line(v) { return DEST[v.dest] + ' · ' + PAYK[v.pay]; }
-  var h = vhead('Вовлечения', d.can_check && !d.is_member ? 'Проверка чеков и регистрации вовлечённых.' : 'Оформи вовлечённого: оплата, чек и регистрационная форма.', d.is_member ? vbtn('Новое вовлечение', 'invNew', '', 'plus') : '');
-  h += '<div class="card v3"><h3>Когда вовлечённый засчитывается</h3><div class="small" style="margin-top:6px">1. Внесена предоплата или полная оплата.<br>2. Отправлен чек.<br>3. Заполнена регистрационная форма по ссылке.<br>Условия одинаковы для «Спарты» и «Первого шага». Устная договорённость регистрацией не считается.</div></div>';
-  if (d.can_check) h += vsection('На проверке', '<div class="card v3">' + (d.queue.map(function (v) { return '<div class="item wrap"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(v.name) + '</h3><div class="small">' + phone(v.phone) + ' · ' + line(v) + '</div><div class="small">Вовлёк: ' + esc(v.by) + ' · ' + dt(v.at) + '</div><div style="margin-top:8px">' + fileView(v.receipt) + '</div><div class="row" style="margin-top:10px;gap:8px">' + vbtn('Принять', 'invOk', 'sm', '', ' data-id="' + v.id + '"') + vbtn('Отклонить', 'invNo', 'secondary sm', '', ' data-id="' + v.id + '"') + '</div></div></div>'; }).join('') || '<div class="empty">Новых вовлечений на проверку нет</div>') + '</div>', tag(String(d.queue.length)));
-  if (d.is_member) h += vsection('Мои вовлечения', '<div class="card v3">' + (d.mine.map(function (v) { var s = st[v.status]; return vitem('users', esc(v.name), line(v) + ' · ' + dt(v.at) + (v.status === 'rejected' && v.reason ? '<br>Причина: ' + esc(v.reason) : ''), tag(s[0], s[1]) + (v.status === 'accepted' && v.points != null ? ' <span class="num pos">' + sgn(v.points) + '</span>' : ''), v.status === 'accepted'); }).join('') || '<div class="empty">Пока никого. Нажми «Новое вовлечение»</div>') + '</div>');
+  function line(v) { return DEST[v.dest]; }
+  var h = vhead('Вовлечения', d.can_check && !d.is_member ? 'Проверка вовлечённых и начисление баллов.' : 'Отметь, кого ты вовлёк. Баллы начисляются после проверки.', d.is_member ? vbtn('Есть вовлечённый', 'invNew', '', 'plus') : '');
+  h += '<div class="card v3"><h3>Условия регистрации ВВ (вовлечённых)</h3><div class="small" style="margin-top:6px">Чтобы вовлечённый официально числился зарегистрированным:<br>1. Внесена предоплата или полная оплата за участие.<br>2. Отправлен чек, подтверждающий оплату.<br>3. Заполнена регистрационная форма по предоставленной ссылке.<br><br>Условия распространяются и на вовлечённых на «Первый шаг», и на вовлечённых на «Спарту».<br>Только при выполнении всех трёх условий ВВ считается зарегистрированным и засчитывается в твой результат.<br>Устная договорённость, намерение участвовать или обещание оплатить не являются регистрацией.<br>Ответственность за соблюдение условий лежит на участнике КП.</div></div>';
+  if (d.can_check) h += vsection('На проверке', '<div class="card v3">' + (d.queue.map(function (v) { return '<div class="item wrap"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(v.name) + '</h3><div class="small">' + line(v) + '</div><div class="small">Вовлёк: ' + esc(v.by) + ' · ' + dt(v.at) + '</div><div class="row" style="margin-top:10px;gap:8px">' + vbtn('Принять', 'invOk', 'sm', '', ' data-id="' + v.id + '"') + vbtn('Отклонить', 'invNo', 'secondary sm', '', ' data-id="' + v.id + '"') + '</div></div></div>'; }).join('') || '<div class="empty">Новых вовлечений на проверку нет</div>') + '</div>', tag(String(d.queue.length)));
+  if (d.is_member) h += vsection('Мои вовлечения', '<div class="card v3">' + (d.mine.map(function (v) { var s = st[v.status]; return vitem('users', esc(v.name), line(v) + ' · ' + dt(v.at) + (v.status === 'rejected' && v.reason ? '<br>Причина: ' + esc(v.reason) : ''), tag(s[0], s[1]) + (v.status === 'accepted' && v.points != null ? ' <span class="num pos">' + sgn(v.points) + '</span>' : ''), v.status === 'accepted'); }).join('') || '<div class="empty">Пока никого. Нажми «Есть вовлечённый»</div>') + '</div>');
   h += vsection('Вовлечённые команды', '<div class="card v3">' + (d.team.map(function (v) { return vitem('check', esc(v.name), DEST[v.dest] + ' · вовлёк ' + esc(v.by), '', true); }).join('') || '<div class="empty">Принятых вовлечений пока нет</div>') + '</div>', tag(String(d.team.length), 'green'));
-  if (d.can_check && d.done.length) h += vsection('Проверенные', '<div class="card v3">' + d.done.map(function (v) { var s = st[v.status]; return vitem(v.status === 'accepted' ? 'check' : 'x', esc(v.name), phone(v.phone) + ' · ' + line(v) + '<br>Вовлёк: ' + esc(v.by) + ' · проверил ' + esc(v.decided_by || '') + (v.reason ? '<br>Причина: ' + esc(v.reason) : ''), tag(s[0], s[1]), v.status === 'accepted'); }).join('') + '</div>');
+  if (d.can_check && d.done.length) h += vsection('Проверенные', '<div class="card v3">' + d.done.map(function (v) { var s = st[v.status]; return vitem(v.status === 'accepted' ? 'check' : 'x', esc(v.name), line(v) + '<br>Вовлёк: ' + esc(v.by) + ' · проверил ' + esc(v.decided_by || '') + (v.reason ? '<br>Причина: ' + esc(v.reason) : ''), tag(s[0], s[1]), v.status === 'accepted'); }).join('') + '</div>');
   if (asst()) h += '<div class="section">' + vbtn('Назад в управление', 'page', 'secondary', '', ' data-id="admin"') + '</div>';
   return h;
 };
 var V_panel0 = V.panel;
-V.panel = function () { var d = S.inv, h = V_panel0(); if (!d || !d.can_check) return h; return '<div class="card v3 row" style="margin-bottom:14px"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>Вовлечения на проверке: ' + d.queue.length + '</h3><div class="small">Чеки и регистрация вовлечённых</div></div>' + vbtn('Открыть', 'tab', 'sm', '', ' data-id="inv"') + '</div>' + h; };
+V.panel = function () { var d = S.inv, h = V_panel0(); if (!d || !d.can_check) return h; return '<div class="card v3 row" style="margin-bottom:14px"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>Вовлечения на проверке: ' + d.queue.length + '</h3><div class="small">Проверить и начислить баллы</div></div>' + vbtn('Открыть', 'tab', 'sm', '', ' data-id="inv"') + '</div>' + h; };
 
 /* ---- оболочка ---- */
 var SHELL = ['day', 'rits', 'rit', 'dz', 'task', 'tedit', 'goals', 'acts', 'inv', 'tr', 'rep', 'fails', 'groups', 'buddy', 'team', 'people', 'member', 'rating', 'points', 'pkinds', 'rules', 'profile', 'panel'];
@@ -1054,7 +1047,7 @@ V.acts = function () {
   var d = S.day, items = (S.ph && S.ph.items) || [], live = items.filter(function (x) { return !x.cancelled; }), f = S.htab || 'Все', price = (S.rt && S.rt.price) || [], mine = (S.rt && S.rt.kinds) || [];
   function cnt(re) { return live.filter(function (x) { return re.test(x.title) && x.points > 0; }).length; }
   var q = '<div class="card v3 row"><div class="iwrap">' + I('dumbbell') + '</div><div class="spacer"><h3>Тренировка</h3><span class="pos small">личная, совместная или общекомандная</span></div><button class="iconbtn" aria-label="Отметить тренировку" data-a="tab" data-id="tr">' + I('plus') + '</button></div>';
-  q += '<div class="card v3 row"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>Вовлечение</h3><span class="pos small">форма с чеком, баллы после проверки</span></div><button class="iconbtn" aria-label="Оформить вовлечение" data-a="tab" data-id="inv">' + I('plus') + '</button></div>';
+  q += '<div class="card v3 row"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>Вовлечение</h3><span class="pos small">отметь кого, баллы после проверки</span></div><button class="iconbtn" aria-label="Оформить вовлечение" data-a="tab" data-id="inv">' + I('plus') + '</button></div>';
   price.filter(function (k) { return k.who !== 'auto' && k.points > 0 && !/^training|^goal$|^involve/.test(k.code || ''); }).forEach(function (k) {
     var can = mine.some(function (m) { return m.title === k.title; }) && k.who === 'self';
     q += '<div class="card v3 row"><div class="iwrap">' + I(/встреч|зум/i.test(k.title) ? 'calendar' : /книг/i.test(k.title) ? 'book' : /вовлеч|приглаш/i.test(k.title) ? 'users' : 'tasks') + '</div><div class="spacer"><h3>' + esc(k.title) + '</h3><span class="' + (can ? 'pos' : 'muted') + ' small">' + sgn(k.points) + ' баллов' + (can ? '' : ' · отмечают старшие') + '</span></div>' + (can ? '<button class="iconbtn" aria-label="Добавить: ' + esc(k.title) + '" data-a="quick" data-id="' + esc(k.code) + '">' + I('plus') + '</button>' : '') + '</div>';
