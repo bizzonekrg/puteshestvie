@@ -569,7 +569,13 @@ var V = {
     }
     h += '<h2>Сегодня</h2>';
     if (!r.today.length) h += '<p class="muted small">Пока никого.</p>';
-    r.today.forEach(function (x) { h += '<div class="card"><div class="between"><button class="ghost sm" style="flex:1;justify-content:flex-start" data-a="openMember" data-id="' + x.user_id + '">' + esc(x.name) + '</button><div style="flex:none;min-width:52px;text-align:right">' + tm(x.at) + '</div></div></div>'; });
+    var rno = r.today.filter(function (x) { return !x.at; }).length;
+    if (r.started && r.w_open && r.today.length) h += '<p class="small" style="color:' + (rno ? (r.w_closed ? '#FFB4A8' : 'inherit') : '#51c995') + '">' + (rno ? (r.w_closed ? 'Не сдали: ' : 'Ещё не сдали: ') + rno + ' из ' + r.today.length : 'Сдали все: ' + r.today.length) + '</p>';
+    r.today.slice().sort(function (a, b) { return (a.at ? (a.ok ? 2 : 1) : 0) - (b.at ? (b.ok ? 2 : 1) : 0); }).forEach(function (x) {
+      var st = x.at ? (x.ok ? 'вовремя · ' + tm(x.at) : 'после окна · ' + tm(x.at)) : !r.started || !r.w_open ? '—' : r.w_closed ? 'не сдал' : 'ещё не сдал';
+      var col = x.at ? (x.ok ? '#51c995' : '#FFB4A8') : r.started && r.w_closed ? '#FFB4A8' : 'inherit';
+      h += '<div class="card"><div class="between"><button class="ghost sm" style="flex:1;justify-content:flex-start" data-a="openMember" data-id="' + x.user_id + '">' + esc(x.name) + '</button><div class="b small" style="flex:none;min-width:52px;text-align:right;color:' + col + '">' + st + '</div></div></div>';
+    });
     return h + back();
   },
   groups: function () {
@@ -829,7 +835,20 @@ function dshort(d) { if (!d) return ''; var a = String(d).slice(0, 10).split('-'
 function vweek(w, today, mode) { return '<div class="week">' + (w || []).map(function (x, i) { var ok = x.m && x.e, half = (x.m || x.e) && !ok; return '<div class="day">' + WD[i] + '<b class="' + (ok ? 'ok ' : '') + (x.day === today ? 'today' : '') + '" title="' + (ok ? 'оба ритуала' : half ? 'один ритуал' : 'нет ритуалов') + '">' + Number(x.day.slice(8)) + (half ? '<span class="half" aria-label="один ритуал"></span>' : '') + '</b></div>'; }).join('') + '</div>'; }
 
 /* ---- загрузчики новых экранов ---- */
-L.day = async function () { S.day = await rpc('kap_home', P()); };
+L.day = async function () { S.day = await rpc('kap_home', P()); S.rs = null; if (S.day && !S.day.is_member) { try { S.rs = { morning: await rpc('kap_ritual_state', P({ p_kind: 'morning' })), evening: await rpc('kap_ritual_state', P({ p_kind: 'evening' })) }; } catch (e) {} } };
+function ritMiss(r) { var no = [], late = [], t = (r && r.today) || []; t.forEach(function (x) { if (!x.at) no.push(x); else if (!x.ok) late.push(x); }); return { no: no, late: late, all: t.length }; }
+function ritNames(a) { var n = a.slice(0, 12).map(function (x) { return esc(x.name); }).join(', '); return n + (a.length > 12 ? ' и ещё ' + (a.length - 12) : ''); }
+function ritHintLine(k) {
+  var r = S.rs && S.rs[k]; if (!r) return '';
+  var m = ritMiss(r), ttl = k === 'morning' ? 'Утро' : 'Вечер', t;
+  if (!r.started) t = tag('КП не началась');
+  else if (!r.w_open) t = tag('окно ещё не открылось');
+  else if (!m.no.length && !m.late.length) t = tag('все сдали вовремя', 'green');
+  else t = tag((r.w_closed ? 'не сдали: ' : 'ещё не сдали: ') + m.no.length + ' из ' + m.all, m.no.length ? (r.w_closed ? 'red' : 'amber') : 'green');
+  var sub = !r.started || !r.w_open ? '' : (m.no.length ? '<div class="small" style="margin-top:4px">' + (r.w_closed ? 'Не сдали: ' : 'Ждём: ') + ritNames(m.no) + '</div>' : '') + (m.late.length ? '<div class="small" style="margin-top:4px">После окна: ' + ritNames(m.late) + '</div>' : '');
+  return '<div class="item wrap"><div class="iwrap">' + I(k === 'morning' ? 'sun' : 'moon') + '</div><div class="spacer"><h3>' + ttl + ' · ' + (k === 'morning' ? '06:00 – 08:59' : '20:00 – 22:59') + '</h3>' + sub + '</div>' + t + '</div>';
+}
+function ritHint() { return S.rs ? '<div class="card v3 section"><div class="sectionhead"><h2>Ритуалы сегодня</h2>' + vbtn('Отчёты', 'page', 'ghost sm', '', ' data-id="rituals"') + '</div>' + ritHintLine('morning') + ritHintLine('evening') + '</div>' : ''; }
 L.rits = L.day;
 L.goals = async function () { S.gl = await rpc('kap_goals_state', P()); };
 L.team = async function () { S.day = await rpc('kap_home', P()); S.rt = await rpc('kap_rating', P()); };
@@ -1066,7 +1085,7 @@ V.day = function () {
   if (!d.is_member) {
     var tx = d.team, pc = tx.involve_goal ? Math.round(tx.involve / tx.involve_goal * 100) : null;
     return vhead(first(d.name) + ', команда на связи.', sub, vbtn('Управление', 'page', '', 'settings', ' data-id="admin"'), eye) +
-      '<div class="grid g3">' + vmetric('Участники', tx.members, 'users') + vmetric('Баллы команды', tx.points, 'trophy', 'red') + vmetric('Тренировки', tx.trainings, 'dumbbell') + '</div>' +
+      '<div class="grid g3">' + vmetric('Участники', tx.members, 'users') + vmetric('Баллы команды', tx.points, 'trophy', 'red') + vmetric('Тренировки', tx.trainings, 'dumbbell') + '</div>' + ritHint() +
       '<div class="grid g2 section"><div class="card v3"><div class="sectionhead"><h2>Командная планка</h2>' + vbtn('Команда', 'page', 'ghost sm', '', ' data-id="team"') + '</div><div class="value">' + tx.involve + ' <span class="small">' + (tx.involve_goal ? '/ ' + tx.involve_goal + ' вовлечений' : 'вовлечений') + '</span></div>' + (tx.involve_goal ? vprog(pc) + '<p class="small">' + pc + '% · осталось ' + Math.max(0, tx.involve_goal - tx.involve) + '</p>' : '<p class="small" style="margin-top:8px">Цель по вовлечению не задана. Её задают в «Управлении».</p>') + '</div>' +
       '<div class="card v3"><div class="sectionhead"><h2>Что проверить</h2></div>' + vitem('shield', 'Цена слова', 'Случаи и видео на проверку', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="cs"')) + vitem('target', 'Цели', 'Достижения на подтверждение', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="goals"')) + vitem('trophy', 'Рейтинг', 'Отметить присутствие, внести баллы', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="ranking"')) + '</div></div>';
   }
@@ -1089,7 +1108,7 @@ V.day = function () {
 };
 V.rits = function () {
   var d = S.day, rm = d.rituals.morning, re = d.rituals.evening, n = (rm && rm.ok ? 1 : 0) + (re && re.ok ? 1 : 0);
-  if (!d.is_member) return vhead('Ритуалы', 'Отчёты участников за утро и вечер.') + '<div class="grid g2">' + ['morning', 'evening'].map(function (k) { return '<div class="card v3"><div class="row"><div class="iwrap">' + I(k === 'morning' ? 'sun' : 'moon') + '</div><div class="spacer"><h2>' + (k === 'morning' ? 'Утренние' : 'Вечерние') + ' ритуалы</h2><div class="small">' + (k === 'morning' ? '06:00 – 08:59' : '20:00 – 22:59') + '</div></div></div><div style="margin-top:16px">' + vbtn('Отчёты участников', 'tab', 'secondary', '', ' data-id="rit" data-x="' + k + '"') + '</div></div>'; }).join('') + '</div>';
+  if (!d.is_member) return vhead('Ритуалы', 'Отчёты участников за утро и вечер.') + ritHint() + '<div class="grid g2 section">' + ['morning', 'evening'].map(function (k) { return '<div class="card v3"><div class="row"><div class="iwrap">' + I(k === 'morning' ? 'sun' : 'moon') + '</div><div class="spacer"><h2>' + (k === 'morning' ? 'Утренние' : 'Вечерние') + ' ритуалы</h2><div class="small">' + (k === 'morning' ? '06:00 – 08:59' : '20:00 – 22:59') + '</div></div></div><div style="margin-top:16px">' + vbtn('Отчёты участников', 'tab', 'secondary', '', ' data-id="rit" data-x="' + k + '"') + '</div></div>'; }).join('') + '</div>';
   function card(k, x) { var m = k === 'morning'; return '<div class="card v3"><div class="sectionhead"><div class="row"><div class="iwrap">' + I(m ? 'sun' : 'moon') + '</div><div><h2>' + (m ? 'Утренний' : 'Вечерний') + ' ритуал</h2><div class="small">Окно ' + (m ? '06:00 – 08:59' : '20:00 – 22:59') + ' · время Астаны</div></div></div>' + tag(x ? (x.ok ? 'Выполнен' : 'Вне окна') : 'Не отправлен', x ? (x.ok ? 'green' : 'red') : 'amber') + '</div>' +
     (m ? ['Созвон с бади', 'Отчёт текстом'] : ['Что сделал', 'Что понял и почувствовал', 'План на завтра', 'Три приоритетные задачи', 'Состояние на день', 'Сжигание спички']).map(function (t) { return '<div class="item"><span class="check ' + (x ? 'on' : '') + '">' + (x ? I('check') : '') + '</span><div class="spacer">' + t + '</div></div>'; }).join('') +
     '<div style="margin-top:16px">' + vbtn(x ? 'Открыть отчёт' : 'Заполнить ритуал', 'tab', x ? 'secondary' : '', 'check', ' data-id="rit" data-x="' + k + '"') + '</div>' + (x ? '<p class="small" style="margin-top:8px">Отправлен в ' + tm(x.at) + (x.ok ? '' : '. Засчитывается только отчёт, отправленный в окно') + '</p>' : '') + '</div>'; }
