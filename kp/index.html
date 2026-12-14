@@ -924,7 +924,7 @@ V.inv = function () {
   return h;
 };
 var V_panel0 = V.panel;
-V.panel = function () { var d = S.inv, h = facPanel() + V_panel0() + finPanel(); if (!d || !d.can_check) return h; return '<div class="card v3" style="margin-bottom:14px">' + vitem('users', 'Вовлечения на проверке: ' + d.queue.length, 'Проверить и начислить баллы', vbtn('Открыть', 'tab', 'sm', '', ' data-id="inv"')) + '</div>' + h; };
+V.panel = function () { var d = S.inv, h = facPanel() + V_panel0() + rulesPanel() + finPanel(); if (!d || !d.can_check) return h; return '<div class="card v3" style="margin-bottom:14px">' + vitem('users', 'Вовлечения на проверке: ' + d.queue.length, 'Проверить и начислить баллы', vbtn('Открыть', 'tab', 'sm', '', ' data-id="inv"')) + '</div>' + h; };
 
 /* ---- факультеты ---- */
 var L_dz0 = L.dz;
@@ -955,10 +955,16 @@ function facPanel() {
 
 /* ---- завершение КП ---- */
 async function loadFin(force) { if (!S.pid) return; if (!force && S.fin && S.fin.pid === S.pid) return; try { var r = await rpc('kap_program_status', P()); r.pid = S.pid; S.fin = r; } catch (e) { S.fin = { pid: S.pid }; } }
-['day', 'rits', 'dz', 'goals', 'acts', 'inv', 'team', 'rating', 'rules', 'profile', 'panel', 'tr', 'rep', 'fails', 'groups', 'buddy', 'people', 'rit'].forEach(function (k) { var f = L[k]; if (!f) return; L[k] = async function () { await loadFin(k === 'panel' || k === 'day'); return f.apply(this, arguments); }; });
+['day', 'rits', 'dz', 'goals', 'acts', 'inv', 'team', 'rating', 'rules', 'profile', 'panel', 'tr', 'rep', 'fails', 'groups', 'buddy', 'people', 'rit'].forEach(function (k) { var f = L[k]; if (!f) return; L[k] = async function () { await loadFin(k === 'panel' || k === 'day' || k === 'rules'); return f.apply(this, arguments); }; });
 A.finish = function () { if (!confirm('Завершить КП? Сайт перестанет считать баллы, ритуалы, задания и «Цену слова». Участники смогут только смотреть итоги.')) return; if (!confirm('Точно завершить? Вернуть КП в работу сможет только куратор.')) return; return run(async function () { await rpc('kap_program_finish', P({ p_on: true })); await L.panel(); S.info = 'КП завершена'; }); };
 A.reopen = function () { if (!confirm('Вернуть КП в работу? Сайт снова начнёт считать ритуалы и задания. Пропущенное за время закрытия нарушением не считается.')) return; return run(async function () { await rpc('kap_program_finish', P({ p_on: false })); await L.panel(); S.info = 'КП снова в работе'; }); };
 ERR.finished = 'КП завершена: данные только для просмотра'; ERR.not_finished = 'КП не завершена';
+function rulesPanel() {
+  var f = S.fin; if (!f || f.pid !== S.pid || !f.can_setup) return '';
+  return '<div class="card v3" style="margin-bottom:14px"><h3>Ссылка на регламент</h3><div class="small" style="margin:6px 0 4px">Участники увидят кнопку «Открыть регламент» во вкладке «Регламент». Документ должен открываться по ссылке без входа.</div><div class="field"><label for="ru_u">Ссылка (начинается с https://)</label><input id="ru_u" type="url" inputmode="url" placeholder="https://" value="' + esc(f.rules_url || '') + '"></div>' + vbtn('Сохранить ссылку', 'rulesSave', 'secondary sm') + '</div>';
+}
+A.rulesSave = function () { return run(async function () { await rpc('kap_program_rules_set', P({ p_url: val('ru_u') })); await loadFin(true); S.info = val('ru_u').trim() ? 'Ссылка на регламент сохранена' : 'Ссылка убрана'; }); };
+ERR.bad_url = 'Ссылка должна начинаться с https:// и быть без пробелов';
 function finPanel() {
   var f = S.fin; if (!f || f.pid !== S.pid) return '';
   if (f.finished_at) return '<div class="card v3" style="margin-bottom:14px"><h3>КП завершена</h3><div class="small" style="margin:6px 0 12px">' + dt(f.finished_at) + (f.finished_by ? ' · завершил ' + esc(f.finished_by) : '') + '. Данные сохранены и доступны для просмотра.</div>' + (f.can_reopen ? vbtn('Вернуть в работу', 'reopen', 'secondary') : '') + '</div>';
@@ -1148,8 +1154,13 @@ function ruleList() {
   var f = S.ftab || 'Все', q = String(S.rq || '').toLowerCase(), WHO = { auto: 'Сайт начисляет сам', self: 'Участник вносит сам', staff: 'Ставят старшие' };
   return ((S.rt && S.rt.price) || []).filter(function (k) { return (f === 'Все' || (f === 'Начисления' ? k.points > 0 : k.points < 0)) && (k.title + ' ' + (k.descr || '')).toLowerCase().indexOf(q) >= 0; }).map(function (k) { return '<details><summary><span class="spacer"><b>' + esc(k.title) + '</b></span><span class="num ' + (k.points > 0 ? 'pos' : 'neg') + '">' + sgn(k.points) + '</span>' + I('chevron') + '</summary><p>' + esc(k.descr || 'Условия уточняются.') + '</p><p class="small">' + (WHO[k.who] || '') + '</p></details>'; }).join('') || '<div class="empty">Ничего не найдено</div>';
 }
+function rulesLink() {
+  var f = S.fin, u = f && f.pid === S.pid && f.rules_url;
+  if (u && /^https:\/\//i.test(u)) return '<div class="card v3" style="margin-bottom:14px"><h3>Регламент КП</h3><div class="small" style="margin:6px 0 12px">Полный текст регламента. Откроется в новой вкладке.</div><a class="btn" style="text-decoration:none" href="' + esc(u) + '" target="_blank" rel="noopener">' + I('book') + 'Открыть регламент</a></div>';
+  return f && f.pid === S.pid && f.can_setup ? '<div class="card v3" style="margin-bottom:14px"><h3>Регламент КП</h3><div class="small" style="margin-top:6px">Ссылка на полный текст не добавлена. Добавить её можно в «Управлении», блок «Ссылка на регламент».</div></div>' : '';
+}
 V.rules = function () {
-  return vhead('Регламент', 'Единые правила КП и прозрачное начисление баллов.') + '<div class="notice">Действующий справочник баллов этого КП. Цены меняют только куратор и организатор; уже начисленное при смене цены не пересчитывается.</div>' +
+  return vhead('Регламент', 'Единые правила КП и прозрачное начисление баллов.') + rulesLink() + '<div class="notice">Действующий справочник баллов этого КП. Цены меняют только куратор и организатор; уже начисленное при смене цены не пересчитывается.</div>' +
     vsection('Справочник баллов', vtabs(['Все', 'Начисления', 'Штрафы'], S.ftab || 'Все', 'ftab') + '<div class="card v3"><div class="field" style="margin-top:0"><label for="ruleq" class="sr">Поиск по правилам</label><input id="ruleq" type="search" placeholder="Найти правило…" value="' + esc(S.rq || '') + '"></div><div id="ruleList">' + ruleList() + '</div></div>') +
     vsection('Как это устроено', '<div class="card v3">' + vitem('sun', 'Ритуалы', 'Утро 06:00 – 08:59, вечер 20:00 – 22:59 по времени Астаны. Засчитывается отчёт, отправленный в окно.') + vitem('shield', 'Цена слова', 'Ставится за невыполненное вовремя. По неделям отвечают: участник, бади, малая группа, вся команда.') + vitem('dumbbell', 'Тренировки', 'Фото или видео отправляется боту, он выкладывает его в группу тренировок.') + '</div>');
 };
