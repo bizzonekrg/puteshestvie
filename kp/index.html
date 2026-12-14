@@ -1026,7 +1026,7 @@ function finPanel() {
 var V_admin0 = V.admin;
 V.admin = function () {
   var h = V_admin0(); if (!S.me || !S.me.is_owner) return h;
-  var b = '<h2>Удалить КП</h2><p class="small muted">Стирается всё, что внутри КП: участники, заявки, задания, баллы, «Цена слова». Вернуть нельзя. Люди и их коды входа остаются.</p>';
+  var b = '<h2>Удалить КП</h2><p class="small muted">Стирается всё, что внутри КП: участники, заявки, задания, баллы, «Цена слова», а также загруженные на сайт файлы (чеки, фото, видео). Вернуть нельзя. Люди и их коды входа остаются, отправленное в Telegram тоже.</p>';
   if (!S.programs.length) b += '<p class="muted small">КП нет.</p>';
   S.programs.forEach(function (x) { b += '<div class="card"><div class="between"><div><div>' + esc(x.title) + '</div><div class="small muted">' + esc(x.city || '') + (x.start_at ? ' · старт: ' + dt(x.start_at) : '') + '</div></div><button class="ghost sm" style="flex:none" data-a="delKp" data-id="' + x.id + '"' + dis() + '>Удалить</button></div></div>'; });
   return h + b;
