@@ -85,7 +85,7 @@ var ERR = {
   bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
   has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
   not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
-  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', tg_not_ready: 'Группа Telegram ещё не подключена. Напишите куратору', bad_key: 'Это не похоже на ключ бота. Скопируйте его из @BotFather целиком', tr_late: 'С тренировки прошло больше 24 часов, отметить её уже нельзя', one_per_day: 'За этот день тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', tg_not_ready: 'Группа Telegram ещё не подключена. Напишите куратору', bad_key: 'Это не похоже на ключ бота. Скопируйте его из @BotFather целиком', need_users: 'Отметьте хотя бы одного участника', tr_late: 'С тренировки прошло больше 24 часов, отметить её уже нельзя', one_per_day: 'За этот день тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
   group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
   upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
 };
@@ -250,6 +250,14 @@ var A = {
     await rpc('kap_training_add', P({ p_cat: val('tr_cat'), p_path: path, p_note: val('tr_note') })); tgFlush(); await L.tr(); S.info = 'Тренировка отмечена';
   }); },
   cancelTr: function (id) { return run(async function () { await rpc('kap_training_cancel', T({ p_training: id })); await L.tr(); S.info = 'Снято'; }); },
+  attAll: function () { var bs = document.querySelectorAll('input[data-att]'), on = false, i; for (i = 0; i < bs.length; i++) if (!bs[i].checked) on = true; for (i = 0; i < bs.length; i++) bs[i].checked = on; },
+  attSend: function () { return run(async function () {
+    var bs = document.querySelectorAll('input[data-att]'), us = [], i; for (i = 0; i < bs.length; i++) if (bs[i].checked) us.push(bs[i].getAttribute('data-att'));
+    if (!us.length) throw new Error('need_users');
+    var r = await rpc('kap_points_bulk', P({ p_kind: val('at_k'), p_users: us, p_day: val('at_d') || null, p_note: val('at_n') }));
+    for (i = 0; i < bs.length; i++) bs[i].checked = false;
+    await L.rating(); S.info = 'Начислено: ' + r.added + (r.skipped ? '. Уже было за этот день: ' + r.skipped : '');
+  }); },
   addPoint: function () { return run(async function () {
     var d = val('pd');
     await rpc('kap_points_add', P({ p_kind: val('pk'), p_user: val('pu') || null, p_day: d || null, p_note: val('pn') }));
@@ -629,6 +637,15 @@ var V = {
       });
       h += '</div><div class="xs muted">Золотая полоса: плюс, красная: минус. Нажмите на участника, чтобы увидеть его историю.</div>';
     }
+    if (d.is_staff && d.rows.length) {
+      var ak = d.kinds.filter(function (k) { return k.who === 'staff' && k.points > 0; }), gs = d.groups || [], mine = gs.filter(function (g) { return g.mine; })[0];
+      if (S.attG == null) S.attG = mine ? mine.id : '';
+      var list = d.rows.filter(function (x) { return !S.attG || x.group_id === S.attG; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+      if (ak.length) h += '<h2>Отметить присутствие</h2><div class="card"><div class="col"><label for="at_k">Событие</label><select id="at_k">' + ak.map(function (k) { return '<option value="' + k.id + '">' + esc(k.title) + ' (' + sg(k.points) + ')</option>'; }).join('') + '</select></div>' +
+        inp('at_d', 'Дата', d.today, 'date') + (gs.length ? '<div class="col"><label for="at_g">Малая группа</label><select id="at_g"><option value="">Все участники</option>' + gs.map(function (g) { return '<option value="' + g.id + '"' + (S.attG === g.id ? ' selected' : '') + '>' + esc(g.title) + (g.mine ? ' (моя)' : '') + '</option>'; }).join('') + '</select></div>' : '') +
+        '<div class="xs muted">Отметьте тех, кто был.</div>' + (list.length ? list.map(function (x) { return '<label class="chk"><input id="at_' + x.user_id + '" data-att="' + x.user_id + '" type="checkbox"> ' + esc(x.name) + '</label>'; }).join('') : '<div class="small muted">В этой группе пока никого.</div>') +
+        '<div class="row"><button class="ghost sm" data-a="attAll">Отметить всех</button></div>' + inp('at_n', 'Комментарий', '') + '<button data-a="attSend"' + dis() + '>Начислить отмеченным</button><div class="xs muted">Одному участнику это событие начисляется один раз за день.</div></div>';
+    }
     if (d.kinds.length) {
       h += '<h2>Внести баллы</h2><div class="card">';
       if (d.is_staff) h += '<div class="col"><label for="pu">Участник</label><select id="pu">' + d.rows.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).map(function (x) { return '<option value="' + x.user_id + '">' + esc(x.name) + '</option>'; }).join('') + '</select></div>';
@@ -750,6 +767,7 @@ document.addEventListener('touchend', function (ev) {
 document.addEventListener('change', function (ev) {
   var t = ev.target;
   if (t.id === 'repeat') updAmount();
+  if (t.id === 'at_g') { S.attG = t.value; render(); }
   if (t.type === 'file') { var f = t.files[0], n = t.parentNode.querySelector('span'); if (n) n.textContent = t.files.length > 1 ? 'Выбрано файлов: ' + t.files.length : f ? 'Выбрано: ' + f.name : t.getAttribute('data-f'); }
 });
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
