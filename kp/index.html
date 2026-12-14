@@ -625,7 +625,7 @@ var V = {
       h += '<h2>Как считаются баллы</h2>';
       ['auto', 'self', 'staff'].forEach(function (w) {
         var l = d.price.filter(function (k) { return k.who === w; }); if (!l.length) return;
-        h += '<div class="card"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt)">' + WHO[w] + '</div>' + l.map(function (k) { return '<div class="kv"><span>' + esc(k.title) + (k.code === 'training' || k.code === 'training_kp' ? ' <span class="xs muted">(раздел «Трен.»)</span>' : '') + '</span><span class="b" style="flex:none;color:' + (k.points < 0 ? '#FFB4A8' : 'var(--goldt)') + '">' + sg(k.points) + '</span></div>'; }).join('') + '</div>';
+        h += '<div class="card"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt)">' + WHO[w] + '</div>' + l.map(function (k) { return '<div class="kv"><span>' + esc(k.title) + (/^training/.test(k.code || '') ? ' <span class="xs muted">(раздел «Трен.»)</span>' : '') + '</span><span class="b" style="flex:none;color:' + (k.points < 0 ? '#FFB4A8' : 'var(--goldt)') + '">' + sg(k.points) + '</span></div>'; }).join('') + '</div>';
       });
       h += '<div class="xs muted">Тренировка: личная 5; совместная 5 + 2 = 7; общекомандная 5 + 2 + 2 = 9. Менять баллы могут только куратор и организатор.</div>';
     }
