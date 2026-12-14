@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="format-detection" content="telephone=no">
-<title>Капитанская подготовка</title>
+<title>SPARTA PRO · Капитанская подготовка</title>
 <meta property="og:title" content="Капитанская подготовка">
 <meta property="og:description" content="Вход по номеру телефона">
 <meta property="og:type" content="website">
@@ -13,59 +13,70 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B0B0C;--card:#151516;--line:#2B2820;--line2:#3D382B;--text:#F5F1E6;--muted:#A9A396;--gold:#D4AF37;--goldt:#E6C65C;--hot:#19160C}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
-#app{max-width:480px;margin:0 auto;padding:24px 20px 48px;display:flex;flex-direction:column;gap:18px;min-height:100vh}
-h1,h2{font-family:Oswald,Inter,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;margin:0;line-height:1.15}
-h1{font-size:28px}h2{font-size:21px}
-p{margin:0}
-a{color:var(--goldt)}
-.logo{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:2px;color:var(--gold);font-size:22px}
-.big{font-size:60px;line-height:1}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.muted{color:var(--muted)}.small{font-size:14px}.xs{font-size:13px}.b{font-weight:600}
-.card{min-width:0;overflow:hidden;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.card.hot{border-color:var(--gold);background:var(--hot)}
-.todo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;cursor:pointer;border-top:1px solid #4A3F17}.todo .arr{font-size:22px;line-height:1;flex:none}.todo:active{opacity:.6}input.flash{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(212,175,55,.35)}
-.note{padding:12px 14px;border-radius:10px;background:var(--hot);border:1px solid #6B5A1E;color:var(--goldt);font-size:14px}
-.err{padding:12px 14px;border-radius:10px;background:#2A1614;border:1px solid #B5483B;color:#FFB4A8;font-size:14px}
-.ok{color:#8FD6A4}
-.col{display:flex;flex-direction:column;gap:6px;min-width:0}
-.row{display:flex;gap:8px}.row>*{flex:1}
+:root{color-scheme:dark;--bg:#0d0f13;--panel:#171a20;--line:#282d36;--muted:#969daa;--text:#f4f5f7;--accent:#ee5145;--green:#51c995;--r:18px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{border:0}button:disabled{opacity:.4;cursor:not-allowed}svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:25px 16px 16px;display:flex;flex-direction:column;background:#111318;overflow:auto}.brand{display:flex;align-items:center;gap:11px;margin:0 10px 29px}.mark{width:40px;height:44px;background:var(--accent);clip-path:polygon(50% 0,100% 17%,91% 73%,50% 100%,9% 73%,0 17%);display:grid;place-items:center;color:#fff;font-size:25px;font-weight:900;font-style:italic}.brand strong{font-size:21px;letter-spacing:-1px;line-height:1;display:block}.brand strong span{color:var(--accent)}.small,.muted{color:var(--muted)}.small{font-size:12px}.navlabel{color:#777f8c;font-size:10px;letter-spacing:1.4px;font-weight:700;margin:18px 12px 7px}.nav{display:grid;gap:3px}.nav button,.mobilemenu button{background:transparent;border-radius:11px;display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;color:#a7aeb9;font-weight:550}.nav button:hover,.mobilemenu button:hover{background:#20242c;color:white}.nav button.active,.mobilemenu button.active{color:#fff;background:#2a2021;box-shadow:inset 3px 0 var(--accent)}.nav button.active svg{color:var(--accent)}.sidefoot{margin-top:auto;padding:16px 10px 0}.tag{display:inline-flex;align-items:center;gap:6px;color:var(--muted);background:#21252d;border:1px solid #303640;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:600}.tag.green{color:var(--green);background:#16332a;border-color:#254638}.tag.red{color:#ff8178;background:#362325;border-color:#4a2d2e}.tag.amber{color:#f1bd73;background:#342b20;border-color:#493c29}.main{min-width:0}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#0d0f13e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}.topright,.row{display:flex;align-items:center;gap:12px}.topright{gap:14px}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#484e58,#242830);display:grid;place-items:center;color:#fff;font-weight:700;flex-shrink:0}.iconbtn{width:40px;height:40px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:#bfc5cf;position:relative}.iconbtn:hover{color:white;border-color:#555}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);position:absolute;top:8px;right:9px}.content{max-width:1280px;margin:auto;padding:32px 34px 50px;animation:enter .28s ease-out}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes grow{from{width:0}}@keyframes ring{from{stroke-dashoffset:276}}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);line-height:1.13;letter-spacing:-1.2px}h2{font-size:19px;letter-spacing:-.35px}h3{font-size:15px}p{color:var(--muted)}.head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.head p{margin-top:7px}.eyebrow{color:var(--accent);font-weight:750;font-size:11px;letter-spacing:1.6px;margin-bottom:9px}.btn{background:var(--accent);border-radius:11px;padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;white-space:nowrap;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.secondary{background:#242831;border:1px solid #343a45}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.sm{padding:7px 12px;font-size:12px}.btn svg{width:17px;height:17px}.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.dashgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}.hero{background:radial-gradient(ellipse at 90% 10%,#572b2b 0,transparent 47%),linear-gradient(125deg,#24232a,#171a20 75%);position:relative;overflow:hidden;min-height:200px}.hero:after{content:'';position:absolute;width:280px;height:280px;right:-110px;top:-70px;border:1px solid #ffffff0c;transform:rotate(35deg);pointer-events:none;box-shadow:0 0 0 30px #ffffff04,0 0 0 65px #ffffff03}.hero .row{position:relative;z-index:1}.big{font-size:46px;line-height:1;font-weight:800;letter-spacing:-1.8px;font-variant-numeric:tabular-nums}.value{font-size:30px;line-height:1.1;font-weight:760;letter-spacing:-.8px}.metric{display:flex;gap:12px;align-items:center}.metric .iwrap,.iwrap{width:40px;height:40px;display:grid;place-items:center;background:#262b34;border-radius:12px;color:#b9c0cc;flex-shrink:0}.metric .iwrap.red{background:#392527;color:#f3746b}.metric .iwrap.green{background:#19382d;color:var(--green)}.spacer{flex:1}.ring{width:120px;height:120px;position:relative;flex-shrink:0}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring .track{stroke:#45404a;stroke-width:8}.ring .fill{stroke:var(--accent);stroke-width:8;stroke-dasharray:276;animation:ring .8s ease-out;stroke-linecap:round}.ring .center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font-size:28px;line-height:1}.progress{height:8px;border-radius:20px;background:#2a3039;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--accent);border-radius:20px;animation:grow .65s ease-out}.progress.green i{background:var(--green)}.section{margin-top:22px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0;padding-bottom:0}.item:first-child{padding-top:0}.item>div:nth-child(2){min-width:0}.item .iwrap{width:39px;height:39px}.item.done .iwrap{color:var(--green);background:#1c332c}.item h3{margin-bottom:3px}.item button{margin-left:auto}.check{width:25px;height:25px;border:1px solid #424954;border-radius:8px;background:transparent;display:grid;place-items:center;flex-shrink:0}.check.on{background:#204237;border-color:#36715a;color:var(--green)}.check svg{width:16px;height:16px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}.tab{padding:8px 13px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);font-weight:650;font-size:13px}.tab.active{background:#302224;color:#fff;border-color:#693638}.link{background:none;color:#f17a71;font-weight:650;padding:0;text-align:left}.taskcard{display:flex;flex-direction:column;gap:13px}.taskcard .desc{flex:1}.taskcard .desc h2{margin:6px 0}.taskcard .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;gap:10px}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:15px 0 3px}.day{text-align:center;color:var(--muted);font-size:11px}.day b{display:grid;place-items:center;margin-top:7px;height:36px;border-radius:10px;background:#232730;color:#b9c0cc;font-size:13px}.day b.ok{color:var(--green);background:#1d372e}.day b.today{border:1px solid var(--accent);color:#fff}.ranking{width:100%;border-collapse:collapse;text-align:left}.ranking th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}.ranking th,.ranking td{padding:13px 10px;border-bottom:1px solid var(--line)}.ranking tr:last-child td{border-bottom:0}.ranking .me{background:#302224}.ranking td:last-child,.ranking th:last-child{text-align:right}.ranking td:first-child{width:48px}.rank{font-size:19px;font-weight:750;color:var(--muted)}.rank.top3{color:#f0b978}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;font-weight:650;color:#c3c9d2}input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;background:#101217;border:1px solid #373d47;color:var(--text)}textarea{resize:vertical;min-height:90px}details{border-bottom:1px solid var(--line);padding:13px 0}details:last-child{border-bottom:0}summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}summary::-webkit-details-marker{display:none}details p{padding:8px 0 2px 0}.num{font-variant-numeric:tabular-nums;font-weight:750}.pos{color:var(--green)}.neg{color:#f37b73}.bargraph{height:138px;display:flex;gap:10px;align-items:end;margin-top:12px}.barcol{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px;color:var(--muted);font-size:10px}.barcol i{display:block;background:linear-gradient(0deg,#733a38,var(--accent));width:60%;max-width:32px;border-radius:6px 6px 2px 2px;min-height:3px;animation:enter .5s}.bottom,.mobilebrand{display:none}.overlay{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:20;backdrop-filter:blur(5px);animation:enter .15s}.modal{width:min(100%,480px);max-height:90dvh;overflow:auto;background:#1a1e25;border:1px solid #363d48;border-radius:22px;padding:22px;box-shadow:0 20px 70px #0008}.modal .head{margin-bottom:10px}.toast{position:fixed;bottom:26px;right:24px;background:#203c30;border:1px solid #38634e;padding:14px 18px;border-radius:12px;z-index:30;box-shadow:0 12px 40px #0006;animation:enter .2s}.notice{padding:12px 14px;border:1px solid #39313a;background:#241f25;border-radius:11px;color:#b9aeb7;font-size:12px}.empty{text-align:center;padding:28px;color:var(--muted)}.mobilemenu{display:grid;gap:4px;grid-template-columns:1fr 1fr}.demo{font-size:10px;color:#818995;text-transform:uppercase;letter-spacing:1px}.nowrap{white-space:nowrap}.wrap{flex-wrap:wrap}.divider{height:1px;background:var(--line);margin:14px 0}.hidden{display:none!important}@media(max-width:1050px){.app{grid-template-columns:205px minmax(0,1fr)}.side{padding-left:10px;padding-right:10px}.content{padding:24px}.top{padding:0 24px}.g4{grid-template-columns:repeat(2,1fr)}.dashgrid{grid-template-columns:1fr 1fr}}@media(max-width:760px){.app{display:block}.side{display:none}.top{height:62px;padding:0 15px}.top .crumb{display:none}.mobilebrand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:18px;letter-spacing:-.6px}.mobilebrand .mark{width:28px;height:31px;font-size:19px}.topright{gap:8px}.topright .who{display:none}.content{padding:21px 15px 102px}.head{align-items:flex-start;flex-wrap:wrap;margin-bottom:19px}.head .btn{width:auto}.card{padding:16px;border-radius:16px}.g2,.dashgrid{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.g4{gap:9px}.g4 .card{padding:13px}.metric{gap:8px}.metric .iwrap{width:34px;height:34px}.value{font-size:24px}.big{font-size:43px}.hero{min-height:174px}.ring{width:103px;height:103px}.ring b{font-size:24px}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#15181ef5;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:10;justify-content:space-around}.bottom button{background:transparent;color:#929ba9;font-size:10px;display:grid;justify-items:center;gap:4px;min-width:55px;padding:5px 2px}.bottom button.active{color:var(--accent)}.bottom svg{width:22px;height:22px}.ranking th,.ranking td{padding:10px 5px}.ranking .avatar{width:30px;height:30px}.ranking td:first-child{width:30px}.ranking .row{gap:7px}.toast{bottom:88px;right:14px;left:14px}.mobilemenu button{padding:12px 8px;gap:8px}.mobilemenu svg{width:18px}.taskcard .foot{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.mobile-sub{display:none}.mobile-sub[hidden]{display:none!important}
+@media(max-width:760px){
+.mobile-sub{display:flex;gap:6px;position:sticky;top:62px;z-index:4;background:#0d0f13f5;backdrop-filter:blur(14px);padding:8px 15px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.mobile-sub button{flex:0 0 auto;white-space:nowrap;min-height:40px;border-radius:10px;color:#a7aeb9;background:transparent;padding:8px 11px;font-size:12px;font-weight:650}.mobile-sub button.active{color:#ff7770;background:#2c2023}.bottom{padding:6px 4px calc(8px + env(safe-area-inset-bottom));gap:0}.bottom button{flex:1;min-width:0;min-height:58px;font-size:10px;gap:3px;padding:3px 0;align-content:center}.bottom .navicon{display:grid;place-items:center;width:44px;height:30px;border-radius:11px;transition:background .18s ease,transform .18s ease}.bottom button.active .navicon{background:#362329;color:var(--accent)}.bottom button:active .navicon{transform:scale(.92)}.bottom button.active{font-weight:750;color:#ff7770}.bottom svg{width:21px;height:21px}.content{padding-bottom:115px}}
+
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}.quick-tile{background:#242932;color:var(--text);border:1px solid #303640;border-radius:15px;min-height:91px;padding:12px 4px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;font-size:12px;font-weight:650;transition:background .18s,transform .18s}.quick-tile svg{width:25px;height:25px;color:#ff8279}.quick-tile:hover{background:#34303a}.quick-tile:active{transform:scale(.96)}.quick-hint{font-size:13px;color:var(--muted)}.quick-history{width:100%;justify-content:center}.quick-sheet{animation:sheetIn .25s cubic-bezier(.2,.8,.2,1)}@keyframes sheetIn{from{transform:translateY(45px);opacity:.5}to{transform:translateY(0);opacity:1}}
+@media(max-width:760px){.bottom{align-items:end;padding-top:6px}.bottom button.quick-report{color:#f8f5f5;min-height:66px;gap:4px}.bottom .quick-report .navicon{width:49px;height:49px;border-radius:50%;background:#d94138;box-shadow:0 5px 15px #ee514540;color:#fff;margin-top:-12px;border:2px solid #f06c61}.bottom .quick-report svg{width:29px;height:29px}.bottom .quick-report:active .navicon{transform:scale(.91)}.quick-overlay{align-items:end;padding:0}.quick-sheet{width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));max-height:90dvh}.quick-sheet::before{content:'';display:block;width:36px;height:4px;border-radius:3px;background:#5b626e;margin:0 auto 16px}.quick-sheet .head h2{font-size:21px}.quick-sheet .head{display:flex;align-items:center;justify-content:space-between}.quick-tile{min-height:88px}}
+@media(prefers-reduced-motion:reduce){.quick-sheet,.quick-tile{animation:none!important;transition:none!important}}
+
+/* ===== совместимость рабочих экранов с токенами V3 ===== */
+:root{--gold:#ee5145;--goldt:#ff8279;--hot:#2a2021;--card:#171a20;--line2:#343a45}
+html{-webkit-text-size-adjust:100%}
+#app.v3solo{min-height:100vh;display:grid;place-items:start center;padding:28px 16px 48px}
+.solo{width:min(100%,460px);display:flex;flex-direction:column;gap:16px}
+.solohead{display:flex;justify-content:space-between;align-items:center;gap:10px}.solohead img{height:44px;width:auto;display:block}
+.emb{width:40px;height:40px;border-radius:50%;display:block;flex:none}.mobilebrand .emb{width:30px;height:30px}
+.card{display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.card.v3{display:block;overflow:visible}.card.v3.metric,.card.v3.row{display:flex;flex-direction:row;align-items:center;gap:12px}.card.v3.taskcard{display:flex;flex-direction:column;gap:13px}.card.v3.hero{overflow:hidden}
+.card.hot{border-color:#693638;background:#2a2021}
+.content.legacy,.legacy{display:flex;flex-direction:column;gap:16px}
+.legacy h1{margin-bottom:4px}.legacy h2{margin-top:8px}
+.col{display:grid;gap:6px;min-width:0}
+label{font-size:12px;font-weight:650;color:#c3c9d2}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13px}.kv>span:first-child{color:var(--muted);flex:none}.kv>span:last-child{text-align:right;word-break:break-word}
 .between{display:flex;justify-content:space-between;gap:10px;align-items:center}
-label{font-size:14px;color:var(--muted)}
-input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],input[type=datetime-local],select,textarea{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:16px;padding:0 14px;font-family:inherit}
-input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],input[type=datetime-local],select{height:50px}
-input[type=date],input[type=datetime-local]{text-align:left;line-height:48px}
-textarea{padding:12px 14px;resize:vertical;min-height:84px;line-height:1.4}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:36px}
-input[type=checkbox]{width:26px;height:26px;accent-color:var(--gold);margin:0;flex:none}
-.chk{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--text)}
-button,.btn{min-height:50px;border-radius:10px;border:0;background:var(--gold);color:#111;font-size:16px;font-weight:600;font-family:inherit;padding:0 14px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;text-align:center}
-button.ghost,.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:500}
-button.line,.btn.line{background:transparent;border:1px solid var(--gold);color:var(--goldt)}
-button.sm,.btn.sm{min-height:44px;font-size:14px}
-button:disabled{opacity:.5}
-.file{min-height:84px;border:1px dashed #6B6452;background:var(--bg);color:var(--text);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:600;font-size:15px;cursor:pointer}
-.file input{display:none}
-.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kv>span:first-child{color:var(--muted);flex:none}.kv>span:last-child{text-align:right;word-break:break-word}
-.timer{display:flex;justify-content:center;gap:12px;font-family:Oswald,sans-serif}
-.timer div{display:flex;flex-direction:column;align-items:center}.timer b{font-size:44px;font-weight:600;line-height:1;color:var(--goldt)}.timer i{font-style:normal;font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
-.tag{align-self:flex-start;padding:5px 10px;border-radius:14px;background:#24221C;font-size:13px}
-.mbtn{flex:none;display:flex;align-items:center;gap:8px;width:auto;min-height:48px;height:48px;padding:0 12px 0 5px;background:var(--hot);border:1.5px solid var(--gold);border-radius:24px;color:var(--goldt);font-size:15px;font-weight:600}.mbtn img{display:block;width:36px;height:36px}.mbtn .chev{font-size:20px;line-height:1;margin-top:-2px}.mbtn:active{opacity:.6}
-.shade{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.62);z-index:40}
-.drawer{position:fixed;left:0;top:0;bottom:0;width:132px;z-index:41;background:#111112;border-right:1px solid var(--line2);padding:22px 10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
-.drawer button{width:100%;min-height:48px;border-radius:12px;font-size:16px;padding:0 12px;text-align:left;background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:500}
-.drawer button.on{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
-.drawer .cap{font-family:Oswald,sans-serif;letter-spacing:2px;color:var(--gold);font-size:20px;padding:0 4px 8px}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;min-height:42px;border-radius:21px;font-size:14px;padding:0 16px;background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:500}
-.tabs button.on{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
+.xs{font-size:12px}.b{font-weight:650}.legacy .small,.solo .small{font-size:13px}
+.logo{font-weight:780;font-size:22px;letter-spacing:-.5px;color:var(--text);font-variant-numeric:tabular-nums}
+.note{padding:12px 14px;border:1px solid #493c29;background:#342b20;border-radius:11px;color:#f1bd73;font-size:13px}
+.err{padding:12px 14px;border:1px solid #4a2d2e;background:#362325;border-radius:11px;color:#ff8178;font-size:13px;margin-bottom:12px}
+.ok{color:var(--green)}
+.chk{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text);min-height:44px}
+input[type=checkbox]{width:22px;height:22px;padding:0;flex:none;accent-color:var(--accent)}
+input,select,textarea{min-height:44px;font-size:16px}textarea{min-height:90px}
+input[type=date],input[type=datetime-local]{-webkit-appearance:none;appearance:none}
+.file{min-height:84px;border:1px dashed #4a515d;background:#101217;color:var(--text);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:650;cursor:pointer}.file input{display:none}
+.solo button:not([class]),.legacy button:not([class]),.modal button:not([class]){background:var(--accent);border-radius:11px;padding:11px 16px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;color:#fff;width:100%}
+button.ghost:not(.btn),button.line:not(.btn){background:#242831;border:1px solid #343a45;border-radius:11px;padding:10px 14px;min-height:46px;display:flex;align-items:center;justify-content:center;font-weight:650;color:var(--text)}
+button.line:not(.btn){background:transparent;border-color:#693638;color:#ff8279}
+button.sm:not(.btn){min-height:44px;font-size:13px;padding:8px 12px}.btn.sm{min-height:36px}
+.legacy .row,.solo .row{display:flex;gap:8px;align-items:stretch}.legacy .row>*,.solo .row>*{flex:1}
+.timer{display:flex;justify-content:center;gap:12px}.timer div{display:flex;flex-direction:column;align-items:center}.timer b{font-size:40px;font-weight:800;line-height:1;color:#ff8279;font-variant-numeric:tabular-nums}.timer i{font-style:normal;font-size:11px;color:var(--muted)}
+.legacy .tag,.solo .tag{align-self:flex-start}
+.todo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;cursor:pointer;border-top:1px solid var(--line)}.todo .arr{font-size:22px;line-height:1;flex:none}
+input.flash{border-color:var(--accent)!important}
 img.ph{width:100%;border-radius:10px;display:block}video{width:100%;border-radius:10px;background:#000}
 .pre{white-space:pre-wrap;word-break:break-word}
+.big{font-size:46px}
+a{color:#f17a71}
+.vtabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}.tab{min-height:40px}
+.day b{position:relative}.day .half{position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#f1bd73}
+.barcol .num{font-size:10px;color:var(--muted)}.barcol .num.neg{color:#f37b73}.barcol i.negbar{background:linear-gradient(0deg,#3a2224,#8c3f3c);border-radius:2px 2px 6px 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.item.wrap{flex-wrap:wrap}.item .btn{margin-left:0}.item>.btn:first-of-type,.item>svg{margin-left:auto}
+.quick-history{margin-top:4px}
+.toast{animation:enter .2s,toastout .4s 3.2s forwards}@keyframes toastout{to{opacity:0;visibility:hidden}}
+.bottom button,.mobile-sub button,.nav button{min-height:44px}
+.modal .field:first-of-type{margin-top:6px}
+.link{min-height:44px}
+@media(max-width:760px){.legacy .row{flex-wrap:wrap}.head .btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none!important}}
+.content>.card.hot,.content>.err{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -770,6 +781,339 @@ document.addEventListener('change', function (ev) {
   if (t.id === 'at_g') { S.attG = t.value; render(); }
   if (t.type === 'file') { var f = t.files[0], n = t.parentNode.querySelector('span'); if (n) n.textContent = t.files.length > 1 ? 'Выбрано файлов: ' + t.files.length : f ? 'Выбрано: ' + f.name : t.getAttribute('data-f'); }
 });
+/* ===== SPARTA PRO V3: оболочка, навигация и экраны поверх рабочей логики ===== */
+var IC = { home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>', moon: '<path d="M20.9 13.3A9 9 0 1 1 10.7 3.1a7 7 0 0 0 10.2 10.2Z"/>', tasks: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', activity: '<path d="M2 12h5l3-8 4 16 3-8h5"/>', shield: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/>', users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/>', team: '<path d="M3 21V8l9-5 9 5v13M3 21h18M9 21v-6h6v6M8 9h1m6 0h1"/>', trophy: '<path d="M8 3h8v7a4 4 0 0 1-8 0V3zm0 2H3v2a5 5 0 0 0 5 5m8-7h5v2a5 5 0 0 1-5 5m-4 2v5m-5 2h10"/>', book: '<path d="M12 7c-3-3-6-4-10-3v15c4-1 7 0 10 3 3-3 6-4 10-3V4c-4-1-7 0-10 3v15"/>', user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/>', settings: '<circle cx="12" cy="12" r="3"/><path d="m10 2-1 3-3 1-3-1-2 4 2 2v3l-2 2 2 4 3-1 3 1 1 3h4l1-3 3-1 3 1 2-4-2-2v-3l2-2-2-4-3 1-3-1-1-3z" transform="translate(1 1) scale(.91)"/>', bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-11 12a2 2 0 0 0 4 0"/>', plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="m5 12 4 4L19 6"/>', chevron: '<path d="m9 18 6-6-6-6"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', fire: '<path d="M12 22c5 0 8-4 8-8 0-3-2-5-3-6 0 3-2 4-3 4 1-6-3-9-5-10 1 5-5 8-5 13 0 4 3 7 8 7z"/>', dumbbell: '<path d="M6 6v12m12-12v12M3 9v6m18-6v6M6 12h12"/>', x: '<path d="m6 6 12 12M6 18 18 6"/>', calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>', upload: '<path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/>', chart: '<path d="M4 20V4m0 16h17M8 16v-4m5 4V7m5 9V9"/>' };
+function I(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (IC[n] || IC.activity) + '</svg>'; }
+var PAGES = [['home', 'Главная', 'home'], ['rituals', 'Ритуалы', 'sun'], ['tasks', 'Задания', 'tasks'], ['goals', 'Цели', 'target'], ['activities', 'Активности', 'activity'], ['cs', 'Цена слова', 'shield'], ['group', 'Малая группа', 'users'], ['team', 'Команда', 'team'], ['ranking', 'Рейтинг', 'trophy'], ['rules', 'Регламент', 'book'], ['profile', 'Профиль', 'user'], ['admin', 'Управление', 'settings']];
+var VIEW_PAGE = { day: 'home', rits: 'rituals', rit: 'rituals', dz: 'tasks', task: 'tasks', tedit: 'tasks', goals: 'goals', acts: 'activities', inv: 'activities', tr: 'activities', rep: 'cs', fails: 'cs', groups: 'group', buddy: 'group', team: 'team', people: 'team', member: 'team', rating: 'ranking', points: 'ranking', pkinds: 'ranking', rules: 'rules', profile: 'profile', panel: 'admin' };
+var GROUPS = [['home', 'Сегодня', 'home', ['home', 'rituals', 'cs']], ['tasks', 'Задания', 'tasks', ['tasks']], ['report', 'Отчёт', 'plus', []], ['team', 'Команда', 'users', ['team', 'group', 'ranking']], ['profile', 'Профиль', 'user', ['profile', 'goals', 'activities', 'rules', 'admin']]];
+var SUBT = { home: 'Мой день', team: 'Команда', profile: 'Мои данные', activities: 'Активности', admin: 'Управление' };
+var WD = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], WDL = ['ВОСКРЕСЕНЬЕ', 'ПОНЕДЕЛЬНИК', 'ВТОРНИК', 'СРЕДА', 'ЧЕТВЕРГ', 'ПЯТНИЦА', 'СУББОТА'], MON = ['ЯНВАРЯ', 'ФЕВРАЛЯ', 'МАРТА', 'АПРЕЛЯ', 'МАЯ', 'ИЮНЯ', 'ИЮЛЯ', 'АВГУСТА', 'СЕНТЯБРЯ', 'ОКТЯБРЯ', 'НОЯБРЯ', 'ДЕКАБРЯ'];
+function curPage() { return VIEW_PAGE[S.view] || 'home'; }
+function pageOk(id) { return id !== 'admin' || isStaff(); }
+function tag(t, c) { return '<span class="tag ' + (c || '') + '">' + t + '</span>'; }
+function vbtn(t, a, cls, ic, extra) { return '<button class="btn ' + (cls || '') + '" data-a="' + a + '"' + (extra || '') + dis() + '>' + (ic ? I(ic) : '') + t + '</button>'; }
+function vhead(title, desc, action, eye) { var p = prog(); return '<div class="head"><div><div class="eyebrow">' + (eye || esc(((p ? p.title : '') + (p && p.city ? ' / ' + p.city : '')).toUpperCase())) + '</div><h1>' + title + '</h1>' + (desc ? '<p>' + desc + '</p>' : '') + '</div>' + (action || '') + '</div>' + vmsgs() + warn(); }
+function vmsgs() { return S.err && !S.modal ? '<div class="err" role="alert">' + esc(S.err) + '</div>' : ''; }
+function vprog(v, c) { return '<div class="progress ' + (c || '') + '"><i style="width:' + Math.max(0, Math.min(100, v || 0)) + '%"></i></div>'; }
+function vsection(t, body, a) { return '<div class="section"><div class="sectionhead"><h2>' + t + '</h2>' + (a || '') + '</div>' + body + '</div>'; }
+function vmetric(t, v, ic, c) { return '<div class="card v3 metric"><div class="iwrap ' + (c || '') + '">' + I(ic) + '</div><div><div class="small">' + t + '</div><div class="value">' + v + '</div></div></div>'; }
+function vitem(icon, title, desc, action, done) { return '<div class="item ' + (done ? 'done' : '') + '"><div class="iwrap">' + I(icon) + '</div><div class="spacer"><h3>' + title + '</h3><div class="small">' + (desc || '') + '</div></div>' + (action || '') + '</div>'; }
+function vring(n, t, title) { var has = n != null; return '<div class="ring" title="' + esc(title || '') + '"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/>' + (has ? '<circle class="fill" cx="50" cy="50" r="44" stroke-dashoffset="' + (276 * (1 - Math.max(0, Math.min(100, n)) / 100)) + '"/>' : '') + '</svg><div class="center"><b>' + (has ? n + '%' : '—') + '</b><span class="small">' + t + '</span></div></div>'; }
+function vtabs(opts, active, act) { return '<div class="vtabs">' + opts.map(function (t) { return '<button class="tab ' + (t === active ? 'active' : '') + '" data-a="' + act + '" data-id="' + t + '"' + (t === active ? ' aria-pressed="true"' : '') + '>' + t + '</button>'; }).join('') + '</div>'; }
+function sgn(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); }
+function ini(n) { n = String(n || '').trim(); return esc(n ? n.charAt(0).toUpperCase() : '?'); }
+function first(n) { n = String(n || '').trim().split(/\s+/); return esc(n[0] || ''); }
+function dshort(d) { if (!d) return ''; var a = String(d).slice(0, 10).split('-'); return Number(a[2]) + ' ' + MON[Number(a[1]) - 1].toLowerCase().slice(0, 3) + '.'; }
+function vweek(w, today, mode) { return '<div class="week">' + (w || []).map(function (x, i) { var ok = x.m && x.e, half = (x.m || x.e) && !ok; return '<div class="day">' + WD[i] + '<b class="' + (ok ? 'ok ' : '') + (x.day === today ? 'today' : '') + '" title="' + (ok ? 'оба ритуала' : half ? 'один ритуал' : 'нет ритуалов') + '">' + Number(x.day.slice(8)) + (half ? '<span class="half" aria-label="один ритуал"></span>' : '') + '</b></div>'; }).join('') + '</div>'; }
+
+/* ---- загрузчики новых экранов ---- */
+L.day = async function () { S.day = await rpc('kap_home', P()); };
+L.rits = L.day;
+L.goals = async function () { S.gl = await rpc('kap_goals_state', P()); };
+L.team = async function () { S.day = await rpc('kap_home', P()); S.rt = await rpc('kap_rating', P()); };
+L.rules = async function () { S.rt = await rpc('kap_rating', P()); };
+L.profile = async function () { S.day = await rpc('kap_home', P()); S.ph = await rpc('kap_points_history', P({ p_user: S.me.id })); };
+L.acts = async function () { S.day = await rpc('kap_home', P()); S.rt = await rpc('kap_rating', P()); S.ph = await rpc('kap_points_history', P({ p_user: S.me.id })); };
+var L_rating0 = L.rating;
+L.rating = async function () { await L_rating0(); try { S.day = await rpc('kap_home', P()); } catch (e) {} };
+
+/* ---- действия ---- */
+A.noop = function () {};
+A.page = function (id) {
+  S.modal = null; S.menu = false;
+  if (!pageOk(id)) id = 'home';
+  if (asst()) id = 'admin';
+  if (id === 'cs') return A.tab(isStaff() ? 'fails' : 'rep');
+  if (id === 'admin') return A.openPanel(S.pid);
+  if (id === 'tasks') return A.tab('dz');
+  if (id === 'group') return A.tab('groups');
+  if (id === 'ranking') return A.tab('rating');
+  return A.tab({ home: 'day', rituals: 'rits', goals: 'goals', activities: 'acts', team: 'team', rules: 'rules', profile: 'profile' }[id] || 'day');
+};
+function asst() { var p = prog(); return !!(p && p.my_role === 'assistant'); }
+A.openKp = function (id) { S.pid = id; save('kap_pid', id); if (asst()) return A_openPanel0(id); return go('day'); };
+var A_openPanel0 = A.openPanel;
+A.openPanel = function (id) { save('kap_pid', id); if (S.view === 'home' || !S.pid) { S.pid = id; if (asst()) return A_openPanel0(id); return go('day'); } return A_openPanel0(id); };
+var A_tab0 = A.tab;
+A.tab = function (v, k) { S.modal = null; return A_tab0(v, k); };
+A.closeModal = function () { S.modal = null; S.err = ''; render(); };
+A.sheet = function () {
+  var acts = [['sun', 'Ритуал', 'page', 'rituals'], ['tasks', 'Задание', 'page', 'tasks'], ['dumbbell', 'Тренировка', 'tab', 'tr'], ['shield', 'Цена слова', 'page', 'cs'], ['users', 'Вовлечение', 'tab', 'inv'], ['book', 'Книга', 'quick', 'book'], ['calendar', 'Встреча', 'quick', 'zoom'], ['target', 'Цель', 'page', 'goals'], ['activity', 'Все действия', 'page', 'activities']];
+  S.modal = { sheet: true, title: 'Что хочешь добавить?', body: '<p class="quick-hint">Выбери действие, чтобы отправить отчёт или отметить выполнение.</p><div class="quick-grid">' + acts.map(function (a) { return '<button class="quick-tile" data-a="' + a[2] + '" data-id="' + a[3] + '">' + I(a[0]) + '<span>' + a[1] + '</span></button>'; }).join('') + '</div><button class="btn secondary quick-history" data-a="page" data-id="activities">' + I('clock') + ' История активностей</button>' };
+  S.err = ''; render();
+};
+A.quick = function (code) { return run(async function () {
+  if (!S.rt) S.rt = await rpc('kap_rating', P());
+  var k = null; (S.rt.price || []).forEach(function (x) { if (x.code === code) k = x; });
+  var mine = null; (S.rt.kinds || []).forEach(function (x) { if (k && x.title === k.title) mine = x; });
+  if (!k) throw new Error('bad_kind');
+  if (!mine) { S.modal = { title: esc(k.title), body: '<p>' + esc(k.descr || '') + '</p><div class="notice" style="margin-top:12px">Это событие отмечают старшие: куратор, организатор или капитан капитанов.</div>' }; return; }
+  S.modal = { title: esc(k.title), body: '<p class="small">' + esc(k.descr || '') + '</p><div class="field"><label for="q_d">Дата</label><input id="q_d" type="date" value="' + S.rt.today + '" max="' + S.rt.today + '"></div><div class="field"><label for="q_n">Комментарий</label><textarea id="q_n" placeholder="Что сделал? Какой результат?"></textarea></div><div class="row"><span class="pos num">' + sgn(k.points) + ' баллов</span><span class="spacer"></span><button class="btn" data-a="quickSend" data-id="' + mine.id + '" data-x="' + k.points + '" data-busy' + dis() + '>' + I('check') + 'Отправить</button></div>' };
+}); };
+A.quickSend = function (id, pts) { return run(async function () {
+  await rpc('kap_points_add', P({ p_kind: id, p_user: null, p_day: val('q_d') || null, p_note: val('q_n') }));
+  S.modal = null; if (L[S.view]) await L[S.view](); S.info = 'Записано: ' + sgn(Number(pts)) + ' баллов';
+}); };
+A.rtab = function (t) { S.rtab = t; render(); };
+A.ftab = function (t) { S.ftab = t; render(); };
+A.htab = function (t) { S.htab = t; render(); };
+A.ttab = function (t) { S.ttab = t; render(); };
+A.notif = function () {
+  var d = S.day, h = '';
+  if (d && d.is_member) {
+    if (!d.rituals.morning) h += vitem('sun', 'Утренний ритуал', 'Окно 06:00 – 08:59', vbtn('Открыть', 'tab', 'secondary sm', '', ' data-id="rit" data-x="morning"'));
+    if (!d.rituals.evening) h += vitem('moon', 'Вечерний ритуал', 'Окно 20:00 – 22:59', vbtn('Открыть', 'tab', 'secondary sm', '', ' data-id="rit" data-x="evening"'));
+    (d.tasks || []).slice(0, 4).forEach(function (t) { h += vitem('tasks', esc(t.title), t.deadline ? (t.late ? 'Срок прошёл: ' : 'Сдать до: ') + dt(t.deadline) : 'Без срока', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="tasks"')); });
+    (d.cs || []).forEach(function (c) { h += vitem('shield', 'Цена слова №' + c.num, 'Видео сдать до: ' + dt(c.due), vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="cs"')); });
+  }
+  S.modal = { title: 'Уведомления', body: h || '<div class="empty">Новых уведомлений нет</div>' }; render();
+};
+function notifCount() { var d = S.day; if (!d || !d.is_member) return 0; return (d.rituals.morning ? 0 : 1) + (d.rituals.evening ? 0 : 1) + (d.tasks || []).length + (d.cs || []).length; }
+A.settings = function () { S.modal = { title: 'Настройки профиля', body: '<div class="kv"><span>Имя</span><span>' + esc(S.me.full_name || '') + '</span></div><div class="kv"><span>Телефон</span><span>' + phone(S.me.phone) + '</span></div><div class="divider"></div><div class="list"><button class="btn secondary" data-a="editName">Изменить имя</button><button class="btn secondary" data-a="home">К списку КП</button><button class="btn ghost" data-a="logout">Выйти</button></div><p class="small" style="margin-top:12px">Роль и доступы меняет только администратор или старшие КП.</p>' }; render(); };
+var A_editName0 = A.editName; A.editName = function () { S.modal = null; S.pid = null; return A_editName0(); };
+var A_logout0 = A.logout; A.logout = function () { S.modal = null; S.pid = null; save('kap_pid', null); return A_logout0(); };
+var A_home0 = A.home; A.home = function () { S.modal = null; save('kap_pid', null); return A_home0(); };
+/* цели */
+function goalById(id) { var g = null; ((S.gl && S.gl.mine) || []).concat((S.gl && S.gl.queue) || []).forEach(function (x) { if (x.id === id) g = x; }); return g; }
+A.goalNew = function () { S.modal = { title: 'Новая цель', body: '<div class="field"><label for="g_t">Название</label><input id="g_t" placeholder="Например, 20 тренировок"></div><div class="field"><label for="g_c">Критерий достижения</label><input id="g_c" placeholder="Как понять, что цель выполнена"></div><div class="field"><label for="g_m">Целевое количество (необязательно)</label><input id="g_m" type="number" min="1" inputmode="numeric"></div><div class="field"><label for="g_u">Единица измерения</label><input id="g_u" placeholder="раз, книг, человек"></div><button class="btn" data-a="goalSave" data-busy' + dis() + '>Создать цель</button>' }; S.err = ''; render(); };
+A.goalSave = function () { return run(async function () { var m = val('g_m'); await rpc('kap_goal_save', P({ p_title: val('g_t'), p_criterion: val('g_c'), p_unit: val('g_u'), p_target: m === '' ? null : Number(m) })); S.modal = null; await L.goals(); S.info = 'Цель добавлена'; }); };
+A.goalUpd = function (id) { var g = goalById(id); if (!g) return; S.modal = { title: 'Обновить прогресс', body: '<div class="field"><label for="g_f">' + esc(g.title) + (g.target != null ? ' · цель ' + g.target + ' ' + esc(g.unit || '') : '') + '</label><input id="g_f" type="number" min="0" inputmode="decimal" value="' + g.fact + '"></div><button class="btn" data-a="goalUpdSave" data-id="' + id + '" data-busy' + dis() + '>Сохранить</button>' }; S.err = ''; render(); };
+A.goalUpdSave = function (id) { return run(async function () { var f = val('g_f'); await rpc('kap_goal_progress', T({ p_goal: id, p_fact: f === '' ? null : Number(f) })); S.modal = null; await L.goals(); S.info = 'Прогресс обновлён'; }); };
+A.goalSend = function (id) { var g = goalById(id); if (!g) return; S.modal = { title: 'Подтвердить достижение', body: '<p class="small">' + esc(g.title) + '. Опишите результат: старший проверит и подтвердит. Баллы начисляются только после подтверждения.</p><div class="field"><label for="g_p">Отчёт о достижении</label><textarea id="g_p" placeholder="Что сделано, чем подтверждается"></textarea></div><button class="btn" data-a="goalSendSave" data-id="' + id + '" data-busy' + dis() + '>' + I('upload') + 'Отправить на проверку</button>' }; S.err = ''; render(); };
+A.goalSendSave = function (id) { return run(async function () { await rpc('kap_goal_submit', T({ p_goal: id, p_proof: val('g_p') })); S.modal = null; await L.goals(); S.info = 'Отправлено на проверку'; }); };
+A.goalArch = function (id) { return run(async function () { await rpc('kap_goal_archive', T({ p_goal: id })); await L.goals(); S.info = 'Цель убрана'; }); };
+A.goalOk = function (id) { return run(async function () { await rpc('kap_goal_decide', T({ p_goal: id, p_ok: true, p_reason: null })); await L.goals(); S.info = 'Цель подтверждена, баллы начислены'; }); };
+A.goalNo = function (id) { S.modal = { title: 'Отклонить', body: '<div class="field"><label for="g_r">Причина (участник её увидит)</label><textarea id="g_r"></textarea></div><button class="btn" data-a="goalNoSave" data-id="' + id + '" data-busy' + dis() + '>Отклонить</button>' }; S.err = ''; render(); };
+A.goalNoSave = function (id) { return run(async function () { await rpc('kap_goal_decide', T({ p_goal: id, p_ok: false, p_reason: val('g_r') })); S.modal = null; await L.goals(); S.info = 'Отклонено'; }); };
+ERR.goal_closed = 'Эту цель сейчас изменить нельзя'; ERR.need_proof = 'Опишите, чем подтверждается достижение'; ERR.need_reason = 'Укажите причину';
+
+/* ---- вовлечения: форма с чеком, проверка ассистентом ---- */
+var DEST = { sparta: 'Спарта', step: 'Первый шаг' }, PAYK = { pre: 'предоплата', full: 'полная оплата' };
+L.inv = async function () { S.inv = await rpc('kap_involves_state', P()); };
+var L_panel0 = L.panel;
+L.panel = async function () { await L_panel0(); S.inv = null; if (['assistant', 'curator'].indexOf(S.panel.my_role) >= 0) { try { S.inv = await rpc('kap_involves_state', P()); } catch (e) {} } };
+A.invNew = function () {
+  var pr = (S.inv && S.inv.price) || {};
+  S.modal = { title: 'Есть вовлечённый', body: '<p class="small">Напиши, кого ты вовлёк. Куратор или ассистент проверит, что условия регистрации выполнены, и после этого начислятся баллы.</p>' +
+    '<div class="field"><label for="iv_n">Кто вовлечён (ФИО)</label><input id="iv_n" autocomplete="off"></div>' +
+    '<div class="field"><label for="iv_d">Куда</label><select id="iv_d"><option value="sparta">Спарта' + (pr.sparta != null ? ' (' + sgn(pr.sparta) + ')' : '') + '</option><option value="step">Первый шаг' + (pr.step != null ? ' (' + sgn(pr.step) + ')' : '') + '</option></select></div>' +
+    '<button class="btn" data-a="invSave" data-busy' + dis() + '>' + I('check') + 'Отметить</button>' };
+  S.err = ''; render();
+};
+A.invSave = function () { return run(async function () {
+  if (val('iv_n').trim().length < 3) throw new Error('need_name');
+  await rpc('kap_involve_send', P({ p_name: val('iv_n'), p_dest: val('iv_d') }));
+  S.modal = null; await L.inv(); S.info = 'Отмечено. Ждёт проверки';
+}); };
+A.invOk = function (id) { return run(async function () { var r = await rpc('kap_involve_decide', T({ p_id: id, p_ok: true, p_reason: null })); await L.inv(); S.info = 'Принято' + (r && r.points != null ? ', начислено ' + sgn(r.points) : ''); }); };
+A.invNo = function (id) { S.modal = { title: 'Отклонить вовлечение', body: '<div class="field"><label for="iv_r">Причина (участник её увидит)</label><textarea id="iv_r" placeholder="Например: чек не читается"></textarea></div><button class="btn" data-a="invNoSave" data-id="' + id + '" data-busy' + dis() + '>Отклонить</button>' }; S.err = ''; render(); };
+A.invNoSave = function (id) { return run(async function () { await rpc('kap_involve_decide', T({ p_id: id, p_ok: false, p_reason: val('iv_r') })); S.modal = null; await L.inv(); S.info = 'Отклонено'; }); };
+ERR.need_name = 'Укажите ФИО вовлечённого'; ERR.use_involve = 'Вовлечение отмечается в разделе «Вовлечения» и начисляется после проверки'; ERR.involve_dup = 'Этот человек у тебя уже отмечен'; ERR.involve_closed = 'Это вовлечение уже проверено'; ERR.bad_input = 'Проверьте заполнение формы';
+V.inv = function () {
+  var d = S.inv || { mine: [], queue: [], done: [], team: [], price: {} }, st = { pending: ['На проверке', ''], accepted: ['Принято', 'green'], rejected: ['Отклонено', 'red'] };
+  function line(v) { return DEST[v.dest]; }
+  var h = vhead('Вовлечения', d.can_check && !d.is_member ? 'Проверка вовлечённых и начисление баллов.' : 'Отметь, кого ты вовлёк. Баллы начисляются после проверки.', d.is_member ? vbtn('Есть вовлечённый', 'invNew', '', 'plus') : '');
+  h += '<div class="card v3"><h3>Условия регистрации ВВ (вовлечённых)</h3><div class="small" style="margin-top:6px">Чтобы вовлечённый официально числился зарегистрированным:<br>1. Внесена предоплата или полная оплата за участие.<br>2. Отправлен чек, подтверждающий оплату.<br>3. Заполнена регистрационная форма по предоставленной ссылке.<br><br>Условия распространяются и на вовлечённых на «Первый шаг», и на вовлечённых на «Спарту».<br>Только при выполнении всех трёх условий ВВ считается зарегистрированным и засчитывается в твой результат.<br>Устная договорённость, намерение участвовать или обещание оплатить не являются регистрацией.<br>Ответственность за соблюдение условий лежит на участнике КП.</div></div>';
+  if (d.can_check) h += vsection('На проверке', '<div class="card v3">' + (d.queue.map(function (v) { return '<div class="item wrap"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(v.name) + '</h3><div class="small">' + line(v) + '</div><div class="small">Вовлёк: ' + esc(v.by) + ' · ' + dt(v.at) + '</div><div class="row" style="margin-top:10px;gap:8px">' + vbtn('Принять', 'invOk', 'sm', '', ' data-id="' + v.id + '"') + vbtn('Отклонить', 'invNo', 'secondary sm', '', ' data-id="' + v.id + '"') + '</div></div></div>'; }).join('') || '<div class="empty">Новых вовлечений на проверку нет</div>') + '</div>', tag(String(d.queue.length)));
+  if (d.is_member) h += vsection('Мои вовлечения', '<div class="card v3">' + (d.mine.map(function (v) { var s = st[v.status]; return vitem('users', esc(v.name), line(v) + ' · ' + dt(v.at) + (v.status === 'rejected' && v.reason ? '<br>Причина: ' + esc(v.reason) : ''), tag(s[0], s[1]) + (v.status === 'accepted' && v.points != null ? ' <span class="num pos">' + sgn(v.points) + '</span>' : ''), v.status === 'accepted'); }).join('') || '<div class="empty">Пока никого. Нажми «Есть вовлечённый»</div>') + '</div>');
+  h += vsection('Вовлечённые команды', '<div class="card v3">' + (d.team.map(function (v) { return vitem('check', esc(v.name), DEST[v.dest] + ' · вовлёк ' + esc(v.by), '', true); }).join('') || '<div class="empty">Принятых вовлечений пока нет</div>') + '</div>', tag(String(d.team.length), 'green'));
+  if (d.can_check && d.done.length) h += vsection('Проверенные', '<div class="card v3">' + d.done.map(function (v) { var s = st[v.status]; return vitem(v.status === 'accepted' ? 'check' : 'x', esc(v.name), line(v) + '<br>Вовлёк: ' + esc(v.by) + ' · проверил ' + esc(v.decided_by || '') + (v.reason ? '<br>Причина: ' + esc(v.reason) : ''), tag(s[0], s[1]), v.status === 'accepted'); }).join('') + '</div>');
+  if (asst()) h += '<div class="section">' + vbtn('Назад в управление', 'page', 'secondary', '', ' data-id="admin"') + '</div>';
+  return h;
+};
+var V_panel0 = V.panel;
+V.panel = function () { var d = S.inv, h = V_panel0(); if (!d || !d.can_check) return h; return '<div class="card v3 row" style="margin-bottom:14px"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>Вовлечения на проверке: ' + d.queue.length + '</h3><div class="small">Проверить и начислить баллы</div></div>' + vbtn('Открыть', 'tab', 'sm', '', ' data-id="inv"') + '</div>' + h; };
+
+/* ---- оболочка ---- */
+var SHELL = ['day', 'rits', 'rit', 'dz', 'task', 'tedit', 'goals', 'acts', 'inv', 'tr', 'rep', 'fails', 'groups', 'buddy', 'team', 'people', 'member', 'rating', 'points', 'pkinds', 'rules', 'profile', 'panel'];
+var LEGACY = ['rit', 'task', 'tedit', 'tr', 'rep', 'fails', 'groups', 'buddy', 'people', 'member', 'points', 'pkinds', 'panel'];
+function nav() { var t = { rit: S.rk === 'evening' ? 'Вечерний ритуал' : 'Утренний ритуал' }; return vmsgs() + warn(); }
+function back() { return ''; }
+function head(right) { return '<div class="solohead"><img src="logo.png" alt="Спарта"><div class="small">' + (right || '') + '</div></div>'; }
+function shell(html) {
+  var p = prog() || {}, pg = curPage(), cur = GROUPS[0], role = p.my_role ? ROLE[p.my_role] : 'Участник КП', n = notifCount();
+  GROUPS.forEach(function (g) { if (g[3].indexOf(pg) >= 0) cur = g; });
+  function nb(x) { return '<button class="' + (pg === x[0] ? 'active' : '') + '" data-a="page" data-id="' + x[0] + '"' + (pg === x[0] ? ' aria-current="page"' : '') + '>' + I(x[2]) + x[1] + '</button>'; }
+  var pages = PAGES.filter(function (x) { return pageOk(x[0]); });
+  var side = [['МОЙ ДЕНЬ', pages.slice(0, 6)], ['КОМАНДА', pages.slice(6, 9)], ['СИСТЕМА', pages.slice(9)]].map(function (a) { return '<div class="navlabel">' + a[0] + '</div><div class="nav">' + a[1].map(nb).join('') + (a[0] === 'КОМАНДА' ? '<button class="' + (S.view === 'buddy' ? 'active' : '') + '" data-a="tab" data-id="buddy">' + I('users') + 'Бади</button><button class="' + (S.view === 'people' || S.view === 'member' ? 'active' : '') + '" data-a="tab" data-id="people">' + I('user') + 'Участники</button>' : '') + '</div>'; }).join('');
+  var subs = cur[3].filter(pageOk), sub = '';
+  if (subs.length > 1 || cur[0] === 'team') {
+    sub = subs.map(function (id) { var x = PAGES.filter(function (q) { return q[0] === id; })[0]; var on = pg === id && S.view !== 'buddy' && S.view !== 'people' && S.view !== 'member'; return '<button class="' + (on ? 'active' : '') + '" data-a="page" data-id="' + id + '"' + (on ? ' aria-current="page"' : '') + '>' + (SUBT[id] || x[1]) + '</button>'; }).join('');
+    if (cur[0] === 'team') sub += '<button class="' + (S.view === 'buddy' ? 'active' : '') + '" data-a="tab" data-id="buddy">Бади</button><button class="' + (S.view === 'people' || S.view === 'member' ? 'active' : '') + '" data-a="tab" data-id="people">Участники</button>';
+  }
+  var bottom = GROUPS.map(function (g) { var on = g[3].indexOf(pg) >= 0; return g[0] === 'report' ? '<button class="quick-report" data-a="sheet" aria-label="Добавить отчёт"><span class="navicon">' + I('plus') + '</span><span>Отчёт</span></button>' : '<button class="' + (on ? 'active' : '') + '" data-a="page" data-id="' + g[0] + '"' + (on ? ' aria-current="page"' : '') + '><span class="navicon">' + I(g[2]) + '</span><span>' + g[1] + '</span></button>'; }).join('');
+  var ptitle = (PAGES.filter(function (x) { return x[0] === pg; })[0] || PAGES[0])[1], m = S.modal, md = '';
+  if (m) md = '<div class="overlay' + (m.sheet ? ' quick-overlay' : '') + '" data-a="closeModal"><div class="modal' + (m.sheet ? ' quick-sheet' : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(String(m.title).replace(/<[^>]+>/g, '')) + '" data-a="noop"><div class="head"><h2>' + m.title + '</h2><button class="iconbtn" data-a="closeModal" aria-label="Закрыть">' + I('x') + '</button></div>' + (S.err ? '<div class="err" role="alert">' + esc(S.err) + '</div>' : '') + m.body + '</div></div>';
+  return '<div class="app"><aside class="side"><div class="brand"><img class="emb" src="emblem.png" alt=""><div><strong>SPARTA<span>PRO</span></strong><div class="small">' + esc(p.title || '') + (p.city ? ' · ' + esc(p.city) : '') + '</div></div></div><div id="nav">' + side + '</div><div class="sidefoot"><button class="btn ghost sm" data-a="home">К списку КП</button></div></aside>' +
+    '<main class="main"><header class="top"><div class="crumb small">' + esc(p.title || '') + ' / <span style="color:var(--text)">' + ptitle + '</span></div><div class="mobilebrand"><img class="emb" src="emblem.png" alt="">SPARTA<span style="color:var(--accent)">PRO</span></div><div class="topright"><button class="iconbtn" data-a="notif" aria-label="Уведомления' + (n ? ': ' + n : '') + '">' + I('bell') + (n ? '<i class="dot"></i>' : '') + '</button><button class="avatar" data-a="page" data-id="profile" aria-label="Профиль">' + ini(S.me.full_name) + '</button><div class="who"><b>' + first(S.me.full_name) + '</b><div class="small">' + role + '</div></div></div></header>' +
+    (sub ? '<nav class="mobile-sub" aria-label="Подразделы">' + sub + '</nav>' : '') + '<div id="content" class="content' + (LEGACY.indexOf(S.view) >= 0 ? ' legacy' : '') + '">' + html + '</div></main></div><nav class="bottom" id="bottom" aria-label="Основное меню">' + bottom + '</nav>' + md +
+    (S.info ? '<div id="toast"><div class="toast" role="status">' + I('check') + ' ' + esc(S.info) + '</div></div>' : '');
+}
+var lastView = null;
+function render() {
+  var keep = {}, keepChk = {};
+  if (S.err) Array.prototype.forEach.call(document.querySelectorAll('#app input[id], #app textarea[id], #app select[id]'), function (e) { if (e.type === 'file' || e.type === 'password') return; if (e.type === 'checkbox') keepChk[e.id] = e.checked; else keep[e.id] = e.value; });
+  var inKp = !!S.pid && SHELL.indexOf(S.view) >= 0, html = (V[S.view] || V.login)(), app = document.getElementById('app');
+  if (inKp && S.view === 'panel' && !isStaff()) { html = '<div class="card v3 empty">Нет доступа к этому разделу</div>'; }
+  app.className = inKp ? 'v3app' : 'v3solo';
+  app.innerHTML = inKp ? shell(html) : '<div class="solo">' + html + '</div>';
+  for (var k in keep) { var e = document.getElementById(k); if (e) e.value = keep[k]; }
+  for (var c in keepChk) { var x = document.getElementById(c); if (x) x.checked = keepChk[c]; }
+  document.body.style.overflow = S.modal ? 'hidden' : '';
+  if (inKp) {
+    var h = '#' + curPage(); if (location.hash !== h) { try { history[lastView === null ? 'replaceState' : 'pushState'](null, '', h); } catch (er) {} }
+    var ct = document.getElementById('content'); if (ct && lastView === S.view && !S.modal) ct.style.animation = 'none';
+    lastView = S.view;
+    if (S.modal) { var f = app.querySelector('.modal input, .modal textarea, .modal select, .modal .quick-tile, .modal button'); if (f && document.activeElement !== f && !S.keepFocus) { try { f.focus({ preventScroll: true }); } catch (er) {} } }
+  } else lastView = null;
+  updAmount(); tick();
+}
+window.addEventListener('popstate', function () { var id = location.hash.slice(1); if (S.modal) { S.modal = null; render(); return; } if (S.pid && id && id !== curPage() && PAGES.some(function (x) { return x[0] === id; })) A.page(id); });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && S.modal) A.closeModal(); });
+document.addEventListener('input', function (ev) { if (ev.target.id === 'ruleq') { S.rq = ev.target.value; var l = document.getElementById('ruleList'); if (l) l.innerHTML = ruleList(); } });
+var SH = null;
+document.addEventListener('touchstart', function (ev) { var s = ev.target.closest && ev.target.closest('.quick-sheet'); SH = s && s.scrollTop <= 0 ? ev.touches[0].clientY : null; }, { passive: true });
+document.addEventListener('touchend', function (ev) { if (SH == null) return; var dy = ev.changedTouches[0].clientY - SH; SH = null; if (dy > 90 && S.modal) A.closeModal(); }, { passive: true });
+
+/* ---- экраны ---- */
+V.day = function () {
+  var d = S.day, c = d.course, t = d.today, wd = new Date(t + 'T00:00:00Z'), eye = WDL[wd.getUTCDay()] + ' · ' + wd.getUTCDate() + ' ' + MON[wd.getUTCMonth()];
+  var sub = c.state === 'nostart' ? 'Дата старта ещё не задана' : c.state === 'before' ? 'До старта ' + c.to_start + ' ' + plural(c.to_start, 'день', 'дня', 'дней') : c.state === 'after' ? 'КП завершён' : c.state === 'final' ? 'Идёт финальный тренинг' : 'День ' + c.day + (c.total ? ' из ' + c.total : '') + (c.left != null ? ' · До финала ' + c.left + ' ' + plural(c.left, 'день', 'дня', 'дней') : '');
+  if (!d.is_member) {
+    var tx = d.team, pc = tx.involve_goal ? Math.round(tx.involve / tx.involve_goal * 100) : null;
+    return vhead(first(d.name) + ', команда на связи.', sub, vbtn('Управление', 'page', '', 'settings', ' data-id="admin"'), eye) +
+      '<div class="grid g3">' + vmetric('Участники', tx.members, 'users') + vmetric('Баллы команды', tx.points, 'trophy', 'red') + vmetric('Тренировки', tx.trainings, 'dumbbell') + '</div>' +
+      '<div class="grid g2 section"><div class="card v3"><div class="sectionhead"><h2>Командная планка</h2>' + vbtn('Команда', 'page', 'ghost sm', '', ' data-id="team"') + '</div><div class="value">' + tx.involve + ' <span class="small">' + (tx.involve_goal ? '/ ' + tx.involve_goal + ' вовлечений' : 'вовлечений') + '</span></div>' + (tx.involve_goal ? vprog(pc) + '<p class="small">' + pc + '% · осталось ' + Math.max(0, tx.involve_goal - tx.involve) + '</p>' : '<p class="small" style="margin-top:8px">Цель по вовлечению не задана. Её задают в «Управлении».</p>') + '</div>' +
+      '<div class="card v3"><div class="sectionhead"><h2>Что проверить</h2></div>' + vitem('shield', 'Цена слова', 'Случаи и видео на проверку', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="cs"')) + vitem('target', 'Цели', 'Достижения на подтверждение', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="goals"')) + vitem('trophy', 'Рейтинг', 'Отметить присутствие, внести баллы', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="ranking"')) + '</div></div>';
+  }
+  var pt = d.points, ds = d.discipline, mt = d.metrics, tm2 = d.team, rm = d.rituals.morning, re = d.rituals.evening;
+  function rdesc(x, win) { return x ? (x.ok ? 'Выполнен в ' + tm(x.at) : 'Отправлен вне окна, в ' + tm(x.at)) : 'Окно ' + win; }
+  var items = vitem('sun', 'Утренний ритуал', rdesc(rm, '06:00 – 08:59'), rm ? I('check') : vbtn('Открыть', 'tab', 'secondary sm', '', ' data-id="rit" data-x="morning"'), !!rm) + vitem('moon', 'Вечерний ритуал', rdesc(re, '20:00 – 22:59'), re ? I('check') : vbtn('Открыть', 'tab', 'secondary sm', '', ' data-id="rit" data-x="evening"'), !!re);
+  var open = (d.tasks || []).slice(0, 3), cs = d.cs || [], total = 2 + (d.tasks || []).length + cs.length, done = (rm ? 1 : 0) + (re ? 1 : 0);
+  open.forEach(function (x) { items += vitem('tasks', esc(x.title), x.deadline ? (x.late ? 'Срок прошёл: ' : 'Сдать до: ') + dt(x.deadline) : 'Без срока', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="tasks"')); });
+  if ((d.tasks || []).length > 3) items += vitem('tasks', 'Ещё заданий: ' + ((d.tasks || []).length - 3), 'Все задания во вкладке «Задания»', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="tasks"'));
+  cs.forEach(function (x) { items += vitem('shield', 'Цена слова №' + x.num, 'Видео сдать до: ' + dt(x.due), vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="cs"')); });
+  var mx = 1; pt.by_day.forEach(function (x) { if (Math.abs(x.sum) > mx) mx = Math.abs(x.sum); });
+  var bars = pt.by_day.map(function (x, i) { return '<div class="barcol" title="' + sgn(x.sum) + '"><span class="num ' + (x.sum < 0 ? 'neg' : '') + '">' + (x.sum ? sgn(x.sum) : '') + '</span><i class="' + (x.sum < 0 ? 'negbar' : '') + '" style="height:' + (x.sum ? Math.max(4, Math.round(Math.abs(x.sum) / mx * 78)) : 0) + '%"></i>' + WD[i] + '</div>'; }).join('');
+  var pc2 = tm2.involve_goal ? Math.round(tm2.involve / tm2.involve_goal * 100) : null;
+  return vhead(first(d.name) + ', твой ход.', sub, vbtn('Добавить отчёт', 'sheet', '', 'plus'), eye) +
+    '<div class="grid dashgrid"><div class="card v3 hero"><div class="row"><div class="spacer"><div class="small">ТВОЙ РЕЗУЛЬТАТ</div><div class="big" style="margin:10px 0">' + pt.total + ' <span style="font-size:16px;color:#b2a9ae;letter-spacing:0">' + plural(pt.total, 'балл', 'балла', 'баллов') + '</span></div><span class="' + (pt.week < 0 ? 'neg' : 'pos') + '">' + sgn(pt.week) + ' за неделю</span><div class="divider"></div><div class="row wrap"><span>' + I('trophy') + ' <b>' + (pt.rank || '—') + '</b> место</span><span>' + I('fire') + ' <b>' + d.streak + '</b> ' + plural(d.streak, 'день', 'дня', 'дней') + ' подряд</span></div></div>' + vring(ds.pct, 'дисциплина', ds.due ? 'Ритуалов в окно: ' + ds.done + ' из ' + ds.due : 'Пока нет завершённых дней') + '</div>' + (ds.due ? '<div class="small" style="position:relative;z-index:1;margin-top:8px">Дисциплина: ритуалов в окно ' + ds.done + ' из ' + ds.due + '</div>' : '') + '</div>' +
+    '<div class="card v3"><div class="sectionhead"><h2>Путь к финалу</h2>' + (c.day ? tag('День ' + c.day) : '') + '</div><div class="value">' + (c.day || '—') + ' <span class="small">' + (c.total ? '/ ' + c.total + ' ' + plural(c.total, 'день', 'дня', 'дней') : 'день КП') + '</span></div>' + (c.pct != null ? vprog(c.pct) : '') + vweek(d.week, t) + '<p class="small" style="margin-top:10px">' + (d.program.final ? 'Финал и тренинг · ' + day(d.program.final) + ' – ' + day(d.program.final_end) : 'Дата финала не задана') + '</p></div></div>' +
+    '<div class="grid g4 section">' + vmetric('Тренировки', mt.trainings, 'dumbbell') + vmetric('Цели', mt.goals_done + ' / ' + mt.goals_all, 'target', 'green') + vmetric('Задания', mt.tasks_done + ' / ' + mt.tasks_all, 'tasks') + vmetric('Вовлечения', mt.involve, 'users', 'red') + '</div>' +
+    '<div class="grid dashgrid section"><div class="card v3"><div class="sectionhead"><h2>Сегодня</h2>' + tag(done + ' из ' + total, 'green') + '</div>' + items + '</div><div class="grid"><div class="card v3"><div class="sectionhead"><h2>Командная планка</h2>' + vbtn('Команда', 'page', 'ghost sm', '', ' data-id="team"') + '</div><div class="value">' + tm2.involve + ' <span class="small">' + (tm2.involve_goal ? '/ ' + tm2.involve_goal + ' вовлечений' : 'вовлечений') + '</span></div>' + (tm2.involve_goal ? vprog(pc2) + '<p class="small">' + pc2 + '% · осталось ' + Math.max(0, tm2.involve_goal - tm2.involve) + '</p>' : '<p class="small" style="margin-top:8px">Цель команды пока не задана</p>') + '</div>' +
+    '<div class="card v3"><div class="sectionhead"><h2>Баллы за неделю</h2><span class="' + (pt.week < 0 ? 'neg' : 'pos') + ' small">' + sgn(pt.week) + '</span></div><div class="bargraph">' + bars + '</div></div></div></div>';
+};
+V.rits = function () {
+  var d = S.day, rm = d.rituals.morning, re = d.rituals.evening, n = (rm && rm.ok ? 1 : 0) + (re && re.ok ? 1 : 0);
+  if (!d.is_member) return vhead('Ритуалы', 'Отчёты участников за утро и вечер.') + '<div class="grid g2">' + ['morning', 'evening'].map(function (k) { return '<div class="card v3"><div class="row"><div class="iwrap">' + I(k === 'morning' ? 'sun' : 'moon') + '</div><div class="spacer"><h2>' + (k === 'morning' ? 'Утренние' : 'Вечерние') + ' ритуалы</h2><div class="small">' + (k === 'morning' ? '06:00 – 08:59' : '20:00 – 22:59') + '</div></div></div><div style="margin-top:16px">' + vbtn('Отчёты участников', 'tab', 'secondary', '', ' data-id="rit" data-x="' + k + '"') + '</div></div>'; }).join('') + '</div>';
+  function card(k, x) { var m = k === 'morning'; return '<div class="card v3"><div class="sectionhead"><div class="row"><div class="iwrap">' + I(m ? 'sun' : 'moon') + '</div><div><h2>' + (m ? 'Утренний' : 'Вечерний') + ' ритуал</h2><div class="small">Окно ' + (m ? '06:00 – 08:59' : '20:00 – 22:59') + ' · время Астаны</div></div></div>' + tag(x ? (x.ok ? 'Выполнен' : 'Вне окна') : 'Не отправлен', x ? (x.ok ? 'green' : 'red') : 'amber') + '</div>' +
+    (m ? ['Созвон с бади', 'Отчёт текстом'] : ['Что сделал', 'Что понял и почувствовал', 'План на завтра', 'Три приоритетные задачи', 'Состояние на день', 'Сжигание спички']).map(function (t) { return '<div class="item"><span class="check ' + (x ? 'on' : '') + '">' + (x ? I('check') : '') + '</span><div class="spacer">' + t + '</div></div>'; }).join('') +
+    '<div style="margin-top:16px">' + vbtn(x ? 'Открыть отчёт' : 'Заполнить ритуал', 'tab', x ? 'secondary' : '', 'check', ' data-id="rit" data-x="' + k + '"') + '</div>' + (x ? '<p class="small" style="margin-top:8px">Отправлен в ' + tm(x.at) + (x.ok ? '' : '. Засчитывается только отчёт, отправленный в окно') + '</p>' : '') + '</div>'; }
+  return vhead('Ритуалы', 'Ежедневная дисциплина начинается с простых действий.') + '<div class="grid g3">' + vmetric('Серия', d.streak + ' ' + plural(d.streak, 'день', 'дня', 'дней'), 'fire', 'red') + vmetric('Сегодня', n + ' / 2', 'check', 'green') + vmetric('Баллы за день', n === 2 ? '+1' : '0', 'trophy') + '</div><div class="grid g2 section">' + card('morning', rm) + card('evening', re) + '</div>' +
+    vsection('Календарь выполнения', '<div class="card v3">' + vweek(d.week, d.today) + '<div class="divider"></div><p>+1 начисляется, когда оба ритуала дня отправлены в свои окна. За каждый пропущенный ритуал штраф по регламенту КП.</p></div>');
+};
+V.dz = function () {
+  var d = S.dz, st = d.is_staff, f = S.ttab || 'Все';
+  var h = vhead('Задания', st ? 'Задания КП: сроки, тексты и вложения.' : 'Все задания КП, сроки и статус.') + vtabs(['Все', 'Общие', 'Специализированные', 'Факультативные', 'Выполненные'], f, 'ttab');
+  if (!st && !d.started) return h + '<div class="card v3 empty">Задания откроются после старта КП</div>';
+  var list = d.tasks.filter(function (t) { return f === 'Все' || f === 'Общие' || (f === 'Выполненные' && t.my); });
+  if (f === 'Специализированные' || f === 'Факультативные') list = [];
+  h += '<div class="grid g2">' + (list.map(function (t) {
+    var sent = !!t.my, late = t.deadline && Date.parse(t.deadline) < Date.now();
+    return '<div class="card v3 taskcard"><div class="row">' + tag('Общее') + (t.is_base ? tag('Базовое') : '') + '<span class="spacer"></span>' + (st ? '' : tag(sent ? 'Сдано' : late ? 'Срок прошёл' : 'В работе', sent ? 'green' : late ? 'red' : '')) + '</div><div class="desc"><h2>' + esc(t.title) + '</h2>' + (st && t.body ? '<p class="pre">' + esc(t.body) + '</p>' : '') + (st ? (t.attach || []).map(fileView).join('') : '') + '</div><div class="row small">' + I('calendar') + (t.deadline ? 'До ' + dt(t.deadline) : 'Без срока') + '<span class="spacer"></span><span class="pos num">+10 баллов</span></div><div class="foot"><span class="small">' + (st ? (t.is_base ? 'Базовое задание' : 'Задание добавлено старшими') : sent ? 'Отправлено: ' + dt(t.my.submitted_at) : 'Early Bird: +3 за сдачу в первые 2 дня') + '</span>' +
+      (st ? (t.is_base ? '' : '<span class="row"><button class="btn secondary sm" data-a="editTask" data-id="' + t.id + '">Изменить</button><button class="btn ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать</button></span>') : vbtn(sent ? 'Открыть' : 'Сдать отчёт', 'openTask', sent ? 'secondary sm' : '', sent ? '' : 'upload', ' data-id="' + t.id + '"')) + '</div></div>';
+  }).join('') || '<div class="card v3 empty">' + (f === 'Специализированные' || f === 'Факультативные' ? 'Задания по факультетам пока не введены: правила согласуются' : 'Нет заданий в этой категории') + '</div>') + '</div>';
+  if (st) h += vsection('Новое задание', '<div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) + '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label><div class="xs muted">Файл не больше 50 МБ</div>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>');
+  return h;
+};
+V.goals = function () {
+  var d = S.gl, mem = d.is_member, pr = d.price, ST = { active: ['В процессе', ''], pending: ['На проверке', 'amber'], done: ['Достигнута', 'green'], rejected: ['Отклонена', 'red'] };
+  var h = vhead(mem ? 'Мои цели' : 'Цели участников', mem ? 'Конкретные результаты, ради которых ты проходишь КП.' : 'Достижения, которые ждут подтверждения.', mem ? vbtn('Новая цель', 'goalNew', '', 'plus') : '');
+  if (d.is_staff) h += vsection('На подтверждении', '<div class="card v3">' + (d.queue.map(function (g) { return '<div class="item wrap"><div class="iwrap">' + I('target') + '</div><div class="spacer"><h3>' + esc(g.title) + '</h3><div class="small">' + esc(g.name) + (g.target != null ? ' · ' + g.fact + ' / ' + g.target + ' ' + esc(g.unit || '') : '') + (pr != null ? ' · ' + sgn(pr) : '') + '</div>' + (g.criterion ? '<div class="small">Критерий: ' + esc(g.criterion) + '</div>' : '') + '<div class="pre" style="margin-top:6px">' + esc(g.proof || '') + '</div></div>' + vbtn('Принять', 'goalOk', 'sm', '', ' data-id="' + g.id + '"') + vbtn('Отклонить', 'goalNo', 'secondary sm', '', ' data-id="' + g.id + '"') + '</div>'; }).join('') || '<div class="empty">Все достижения обработаны</div>') + '</div>');
+  if (mem) {
+    h += '<div class="grid g3' + (d.is_staff ? ' section' : '') + '">' + (d.mine.map(function (g) {
+      var s = ST[g.status] || ST.active, pc = g.target ? g.fact / g.target * 100 : 0, ed = g.status === 'active' || g.status === 'rejected';
+      return '<div class="card v3 taskcard"><div class="row"><div class="iwrap">' + I('target') + '</div><span class="spacer"></span>' + tag(s[0], s[1]) + '</div><h2>' + esc(g.title) + '</h2>' + (g.criterion ? '<p class="small">' + esc(g.criterion) + '</p>' : '') + (g.target != null ? '<div class="value">' + g.fact + ' / ' + g.target + ' <span class="small">' + esc(g.unit || '') + '</span></div>' + vprog(pc, 'green') : '') +
+        (g.status === 'rejected' && g.reason ? '<div class="notice">Причина: ' + esc(g.reason) + '</div>' : '') + '<p class="small">' + (g.status === 'done' ? 'Подтверждено' + (pr != null ? ' · начислено ' + sgn(pr) : '') : 'За подтверждённое достижение' + (pr != null ? ' ' + sgn(pr) + ' баллов' : ' баллы по регламенту')) + '</p>' +
+        (ed ? vbtn('Обновить прогресс', 'goalUpd', 'secondary', '', ' data-id="' + g.id + '"') + vbtn('Подтвердить достижение', 'goalSend', '', 'check', ' data-id="' + g.id + '"') + '<button class="link" data-a="goalArch" data-id="' + g.id + '">Убрать цель</button>' : '') + '</div>';
+    }).join('') || '<div class="card v3 empty" style="grid-column:1/-1">Целей пока нет. Нажми «Новая цель».</div>') + '</div>';
+    h += vsection('Как это работает', '<div class="card v3">' + vitem('target', 'Поставь измеримую цель', 'Определи критерий достижения.') + vitem('chart', 'Отмечай прогресс', 'Отслеживай движение к результату.') + vitem('check', 'Подтверди достижение', 'Старший проверяет отчёт, затем начисляются баллы.') + '</div>');
+  }
+  return h;
+};
+function histType(t) { return /задани|Early/i.test(t) ? 'Задания' : /трениров/i.test(t) ? 'Тренировки' : /встреча/i.test(t) ? 'Встречи' : 'Другие'; }
+V.acts = function () {
+  var d = S.day, items = (S.ph && S.ph.items) || [], live = items.filter(function (x) { return !x.cancelled; }), f = S.htab || 'Все', price = (S.rt && S.rt.price) || [], mine = (S.rt && S.rt.kinds) || [];
+  function cnt(re) { return live.filter(function (x) { return re.test(x.title) && x.points > 0; }).length; }
+  var q = '<div class="card v3 row"><div class="iwrap">' + I('dumbbell') + '</div><div class="spacer"><h3>Тренировка</h3><span class="pos small">личная, совместная или общекомандная</span></div><button class="iconbtn" aria-label="Отметить тренировку" data-a="tab" data-id="tr">' + I('plus') + '</button></div>';
+  q += '<div class="card v3 row"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>Вовлечение</h3><span class="pos small">отметь кого, баллы после проверки</span></div><button class="iconbtn" aria-label="Оформить вовлечение" data-a="tab" data-id="inv">' + I('plus') + '</button></div>';
+  price.filter(function (k) { return k.who !== 'auto' && k.points > 0 && !/^training|^goal$|^involve/.test(k.code || ''); }).forEach(function (k) {
+    var can = mine.some(function (m) { return m.title === k.title; }) && k.who === 'self';
+    q += '<div class="card v3 row"><div class="iwrap">' + I(/встреч|зум/i.test(k.title) ? 'calendar' : /книг/i.test(k.title) ? 'book' : /вовлеч|приглаш/i.test(k.title) ? 'users' : 'tasks') + '</div><div class="spacer"><h3>' + esc(k.title) + '</h3><span class="' + (can ? 'pos' : 'muted') + ' small">' + sgn(k.points) + ' баллов' + (can ? '' : ' · отмечают старшие') + '</span></div>' + (can ? '<button class="iconbtn" aria-label="Добавить: ' + esc(k.title) + '" data-a="quick" data-id="' + esc(k.code) + '">' + I('plus') + '</button>' : '') + '</div>';
+  });
+  var hist = items.filter(function (x) { return f === 'Все' || histType(x.title) === f; });
+  return vhead('Активности', 'Тренировки, встречи, книги и вовлечения.', d.is_member ? vbtn('Добавить активность', 'sheet', '', 'plus') : '') +
+    '<div class="grid g4">' + vmetric('Тренировки', d.metrics.trainings, 'dumbbell') + vmetric('Вовлечения', d.metrics.involve, 'users') + vmetric('Книги', cnt(/книг/i), 'book') + vmetric('Встречи', cnt(/встреча/i), 'calendar') + '</div>' +
+    (d.is_member ? vsection('Быстрое действие', '<div class="grid g3">' + q + '</div>') : '') +
+    vsection('История начислений', vtabs(['Все', 'Задания', 'Тренировки', 'Встречи', 'Другие'], f, 'htab') + '<div class="card v3">' + (hist.map(function (x) { return vitem(x.points < 0 ? 'shield' : 'check', esc(x.title), day(x.day) + (x.note ? ' · ' + esc(x.note) : '') + (x.by ? ' · внёс ' + esc(x.by) : ''), (x.cancelled ? tag('Снято', 'red') + ' ' : '') + '<span class="num ' + (x.cancelled ? 'muted' : x.points > 0 ? 'pos' : 'neg') + '">' + sgn(x.points) + '</span>', x.points > 0 && !x.cancelled); }).join('') || '<div class="empty">Записей пока нет</div>') + '</div>');
+};
+V.team = function () {
+  var d = S.day, t = d.team, pc = t.involve_goal ? Math.round(t.involve / t.involve_goal * 100) : null, p = d.program;
+  var groups = (t.groups || []).map(function (g) { var v = g.tasks_all ? Math.round(g.tasks_done / g.tasks_all * 100) : null; return '<div style="margin-top:15px"><div class="row"><b>' + esc(g.title) + '</b><span class="small">' + g.members + ' ' + plural(g.members, 'участник', 'участника', 'участников') + '</span><span class="spacer"></span><span>' + (v == null ? '—' : v + '%') + '</span></div>' + vprog(v || 0, 'green') + '<div class="small">Сдано заданий: ' + g.tasks_done + ' из ' + g.tasks_all + ' · баллы группы: ' + g.points + '</div></div>'; }).join('');
+  var ev = (p.start ? vitem('calendar', 'Старт КП', day(p.start), tag('Команда')) : '') + (p.final ? vitem('calendar', 'Финал: первый день тренинга', day(p.final), tag('Команда')) + vitem('calendar', 'Тренинг', day(p.final) + ' – ' + day(p.final_end), tag('4 дня')) : '');
+  return vhead('Команда ' + esc(p.title), 'Общий результат создаётся действиями каждого.') + '<div class="grid g3">' + vmetric('Участники', t.members, 'users') + vmetric('Баллы команды', t.points, 'trophy', 'red') + vmetric('Тренировки', t.trainings, 'dumbbell') + '</div>' +
+    '<div class="grid g2 section"><div class="card v3 hero"><div class="sectionhead"><h2>Командная планка</h2>' + tag('Вовлечения') + '</div><div class="row"><div class="spacer"><div class="big">' + t.involve + ' <span class="small">' + (t.involve_goal ? '/ ' + t.involve_goal : '') + '</span></div><p style="margin:8px 0">' + (t.involve_goal ? (t.involve >= t.involve_goal ? 'Планка взята' : 'Осталось ' + (t.involve_goal - t.involve) + ' ' + plural(t.involve_goal - t.involve, 'человек', 'человека', 'человек')) : 'Цель по вовлечению не задана') + '</p>' + (t.involve_goal ? vprog(pc) : '') + '</div>' + vring(pc, 'цели') + '</div></div>' +
+    '<div class="card v3"><h2>Малые группы</h2>' + (groups || '<div class="empty">Малые группы ещё не введены</div>') + '</div></div>' +
+    vsection('События команды', '<div class="card v3">' + (ev || '<div class="empty">Даты старта и финала не заданы</div>') + '</div>') +
+    '<div class="row wrap section">' + vbtn('Рейтинг', 'page', 'secondary', 'trophy', ' data-id="ranking"') + vbtn('Участники', 'tab', 'secondary', 'users', ' data-id="people"') + '</div>';
+};
+var V_rating0 = V.rating;
+V.rating = function () {
+  var d = S.rt, f = S.rtab || 'Общий', key = f === 'Общий' ? 'total' : f === 'Тренировки' ? 'trainings' : 'involved', rows = d.rows.slice().sort(function (a, b) { return (b[key] - a[key]) || (a.name < b.name ? -1 : 1); }), place = {}, me = null, prev = null, n = 0;
+  rows.forEach(function (x, i) { if (prev === null || x[key] !== prev) n = i + 1; prev = x[key]; place[x.user_id] = n; if (x.user_id === d.me) me = x; });
+  var dy = S.day && S.day.points, dyn = f === 'Общий' && me && dy && dy.rank_prev ? dy.rank_prev - place[me.user_id] : null;
+  var h = vhead('Рейтинг', 'Личный вклад, динамика и командная мотивация.') + vtabs(['Общий', 'Тренировки', 'Вовлечения'], f, 'rtab');
+  if (me) h += '<div class="grid g3">' + vmetric('Твоё место', place[me.user_id], 'trophy', 'red') + vmetric(f === 'Общий' ? 'Твои баллы' : f, me[key], 'chart', 'green') + vmetric('Динамика за 7 дней', dyn == null ? '—' : dyn > 0 ? '↑ ' + dyn : dyn < 0 ? '↓ ' + (-dyn) : '0', 'activity') + '</div>';
+  h += vsection(f === 'Общий' ? 'Общий рейтинг' : f, '<div class="card v3" style="overflow:auto">' + (rows.length ? '<table class="ranking"><thead><tr><th>Место</th><th>Участник</th><th>' + (f === 'Общий' ? 'Баллы' : f) + '</th></tr></thead><tbody>' + rows.map(function (x) { var pl = place[x.user_id]; return '<tr class="' + (x.user_id === d.me ? 'me' : '') + '" data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><td><span class="rank ' + (pl <= 3 ? 'top3' : '') + '">' + pl + '</span></td><td><div class="row"><div class="avatar">' + ini(x.name) + '</div><b>' + esc(x.name) + (x.user_id === d.me ? ' <span class="small">· ты</span>' : '') + '</b></div></td><td class="num ' + (x[key] < 0 ? 'neg' : '') + '">' + x[key] + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="empty">В рейтинге пока никого нет</div>') + '</div>');
+  var old = V_rating0(), a = old.indexOf('<h2>Топчики</h2>'), b = old.indexOf('Нажмите на участника, чтобы увидеть его историю.</div>');
+  if (a >= 0 && b > a) old = old.slice(0, a) + old.slice(b + 'Нажмите на участника, чтобы увидеть его историю.</div>'.length);
+  old = old.replace('<h1>Рейтинг</h1>', '').replace(/<h2>Как считаются баллы<\/h2>[\s\S]*?(?=<button class="ghost sm" data-a="openKinds"|$)/, '');
+  return h + '<div class="legacy section">' + old + '<button class="ghost sm" data-a="page" data-id="rules">Как считаются баллы: регламент</button></div>';
+};
+function ruleList() {
+  var f = S.ftab || 'Все', q = String(S.rq || '').toLowerCase(), WHO = { auto: 'Сайт начисляет сам', self: 'Участник вносит сам', staff: 'Ставят старшие' };
+  return ((S.rt && S.rt.price) || []).filter(function (k) { return (f === 'Все' || (f === 'Начисления' ? k.points > 0 : k.points < 0)) && (k.title + ' ' + (k.descr || '')).toLowerCase().indexOf(q) >= 0; }).map(function (k) { return '<details><summary><span class="spacer"><b>' + esc(k.title) + '</b></span><span class="num ' + (k.points > 0 ? 'pos' : 'neg') + '">' + sgn(k.points) + '</span>' + I('chevron') + '</summary><p>' + esc(k.descr || 'Условия уточняются.') + '</p><p class="small">' + (WHO[k.who] || '') + '</p></details>'; }).join('') || '<div class="empty">Ничего не найдено</div>';
+}
+V.rules = function () {
+  return vhead('Регламент', 'Единые правила КП и прозрачное начисление баллов.') + '<div class="notice">Действующий справочник баллов этого КП. Цены меняют только куратор и организатор; уже начисленное при смене цены не пересчитывается.</div>' +
+    vsection('Справочник баллов', vtabs(['Все', 'Начисления', 'Штрафы'], S.ftab || 'Все', 'ftab') + '<div class="card v3"><div class="field" style="margin-top:0"><label for="ruleq" class="sr">Поиск по правилам</label><input id="ruleq" type="search" placeholder="Найти правило…" value="' + esc(S.rq || '') + '"></div><div id="ruleList">' + ruleList() + '</div></div>') +
+    vsection('Как это устроено', '<div class="card v3">' + vitem('sun', 'Ритуалы', 'Утро 06:00 – 08:59, вечер 20:00 – 22:59 по времени Астаны. Засчитывается отчёт, отправленный в окно.') + vitem('shield', 'Цена слова', 'Ставится за невыполненное вовремя. По неделям отвечают: участник, бади, малая группа, вся команда.') + vitem('dumbbell', 'Тренировки', 'Фото или видео отправляется боту, он выкладывает его в группу тренировок.') + '</div>');
+};
+V.profile = function () {
+  var d = S.day, items = (S.ph && S.ph.items) || [], p = d.program, role = d.is_member ? 'Участник' : (ROLE[d.role] || 'Старший');
+  return vhead('Мой профиль', 'Личная статистика и история начислений.', vbtn('Настройки', 'settings', 'secondary', 'settings')) +
+    '<div class="card v3 row"><div class="avatar" style="width:68px;height:68px;font-size:28px">' + ini(d.name) + '</div><div class="spacer"><h2>' + esc(d.name) + '</h2><p>' + esc(p.title) + (p.city ? ' · ' + esc(p.city) : '') + (d.group ? ' · ' + esc(d.group) : '') + '</p>' + tag(role) + '</div></div>' +
+    (d.is_member ? '<div class="grid g3 section">' + vmetric('Баллы', d.points.total, 'trophy', 'red') + vmetric('Дисциплина', d.discipline.pct == null ? '—' : d.discipline.pct + '%', 'shield', 'green') + vmetric('Тренировки', d.metrics.trainings, 'dumbbell') + '</div>' +
+      vsection('Мои активности', '<div class="card v3">' + vitem('activity', 'История отчётов', 'Тренировки, встречи, книги и вовлечения', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="activities"')) + vitem('target', 'Мои цели', d.metrics.goals_done + ' из ' + d.metrics.goals_all + ' подтверждено', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="goals"')) + '</div>') +
+      vsection('История баллов', '<div class="card v3">' + (items.map(function (x) { return vitem(x.points > 0 ? 'check' : 'shield', esc(x.title), day(x.day) + (x.note ? ' · ' + esc(x.note) : ''), (x.cancelled ? tag('Снято', 'red') + ' ' : '') + '<span class="num ' + (x.cancelled ? 'muted' : x.points > 0 ? 'pos' : 'neg') + '">' + sgn(x.points) + '</span>', x.points > 0 && !x.cancelled); }).join('') || '<div class="empty">Начислений пока нет</div>') + '</div>')
+      : vsection('Разделы', '<div class="card v3">' + vitem('settings', 'Управление', 'Заявки, оплаты, бади, настройки КП', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="admin"')) + vitem('book', 'Регламент', 'Справочник баллов', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="rules"')) + '</div>'));
+};
+/* заголовки старых экранов в стиле V3 */
+['rit', 'task', 'tedit', 'tr', 'rep', 'fails', 'groups', 'buddy', 'people', 'member', 'points', 'pkinds', 'panel'].forEach(function (k) {
+  var f = V[k]; if (!f) return;
+  V[k] = function () { var p = prog() || {}, h = f(); return '<div class="eyebrow">' + esc(((p.title || '') + (p.city ? ' / ' + p.city : '')).toUpperCase()) + '</div>' + h; };
+});
+/* восстановление раздела после перезагрузки */
+async function v3boot() {
+  var id = load('kap_pid'), pg = location.hash.slice(1);
+  if (!S.token || !S.me || S.view !== 'home' || !id) return;
+  var p = null; S.programs.forEach(function (x) { if (x.id === id && (x.is_member || x.my_role)) p = x; });
+  if (!p) return;
+  S.pid = id; if (!PAGES.some(function (x) { return x[0] === pg; })) pg = 'home';
+  await A.page(pg);
+}
+
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
 
@@ -777,6 +1121,7 @@ setInterval(tick, 1000);
   S.token = load('kap_token');
   if (S.token) { try { await refresh(); S.view = start(); } catch (e) { S.token = null; S.view = 'login'; } }
   render();
+  try { await v3boot(); } catch (e) {}
 })();
 </script>
 </body>

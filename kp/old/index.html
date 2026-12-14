@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<title>Капитанская подготовка</title>
+<meta property="og:title" content="Капитанская подготовка">
+<meta property="og:description" content="Вход по номеру телефона">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bizzonekrg.github.io/puteshestvie/kp/og.png">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0C;--card:#151516;--line:#2B2820;--line2:#3D382B;--text:#F5F1E6;--muted:#A9A396;--gold:#D4AF37;--goldt:#E6C65C;--hot:#19160C}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+#app{max-width:480px;margin:0 auto;padding:24px 20px 48px;display:flex;flex-direction:column;gap:18px;min-height:100vh}
+h1,h2{font-family:Oswald,Inter,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;margin:0;line-height:1.15}
+h1{font-size:28px}h2{font-size:21px}
+p{margin:0}
+a{color:var(--goldt)}
+.logo{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:2px;color:var(--gold);font-size:22px}
+.big{font-size:60px;line-height:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:var(--muted)}.small{font-size:14px}.xs{font-size:13px}.b{font-weight:600}
+.card{min-width:0;overflow:hidden;padding:16px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.card.hot{border-color:var(--gold);background:var(--hot)}
+.todo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;cursor:pointer;border-top:1px solid #4A3F17}.todo .arr{font-size:22px;line-height:1;flex:none}.todo:active{opacity:.6}input.flash{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(212,175,55,.35)}
+.note{padding:12px 14px;border-radius:10px;background:var(--hot);border:1px solid #6B5A1E;color:var(--goldt);font-size:14px}
+.err{padding:12px 14px;border-radius:10px;background:#2A1614;border:1px solid #B5483B;color:#FFB4A8;font-size:14px}
+.ok{color:#8FD6A4}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.between{display:flex;justify-content:space-between;gap:10px;align-items:center}
+label{font-size:14px;color:var(--muted)}
+input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],input[type=datetime-local],select,textarea{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font-size:16px;padding:0 14px;font-family:inherit}
+input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],input[type=datetime-local],select{height:50px}
+input[type=date],input[type=datetime-local]{text-align:left;line-height:48px}
+textarea{padding:12px 14px;resize:vertical;min-height:84px;line-height:1.4}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:36px}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--gold);margin:0;flex:none}
+.chk{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--text)}
+button,.btn{min-height:50px;border-radius:10px;border:0;background:var(--gold);color:#111;font-size:16px;font-weight:600;font-family:inherit;padding:0 14px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;text-align:center}
+button.ghost,.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:500}
+button.line,.btn.line{background:transparent;border:1px solid var(--gold);color:var(--goldt)}
+button.sm,.btn.sm{min-height:44px;font-size:14px}
+button:disabled{opacity:.5}
+.file{min-height:84px;border:1px dashed #6B6452;background:var(--bg);color:var(--text);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:600;font-size:15px;cursor:pointer}
+.file input{display:none}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}.kv>span:first-child{color:var(--muted);flex:none}.kv>span:last-child{text-align:right;word-break:break-word}
+.timer{display:flex;justify-content:center;gap:12px;font-family:Oswald,sans-serif}
+.timer div{display:flex;flex-direction:column;align-items:center}.timer b{font-size:44px;font-weight:600;line-height:1;color:var(--goldt)}.timer i{font-style:normal;font-family:Inter,sans-serif;font-size:12px;color:var(--muted)}
+.tag{align-self:flex-start;padding:5px 10px;border-radius:14px;background:#24221C;font-size:13px}
+.mbtn{flex:none;display:flex;align-items:center;gap:8px;width:auto;min-height:48px;height:48px;padding:0 12px 0 5px;background:var(--hot);border:1.5px solid var(--gold);border-radius:24px;color:var(--goldt);font-size:15px;font-weight:600}.mbtn img{display:block;width:36px;height:36px}.mbtn .chev{font-size:20px;line-height:1;margin-top:-2px}.mbtn:active{opacity:.6}
+.shade{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.62);z-index:40}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:132px;z-index:41;background:#111112;border-right:1px solid var(--line2);padding:22px 10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.drawer button{width:100%;min-height:48px;border-radius:12px;font-size:16px;padding:0 12px;text-align:left;background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:500}
+.drawer button.on{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
+.drawer .cap{font-family:Oswald,sans-serif;letter-spacing:2px;color:var(--gold);font-size:20px;padding:0 4px 8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:42px;border-radius:21px;font-size:14px;padding:0 16px;background:transparent;border:1px solid var(--line2);color:var(--text);font-weight:500}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:#111;font-weight:600}
+img.ph{width:100%;border-radius:10px;display:block}video{width:100%;border-radius:10px;background:#000}
+.pre{white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+var SB_URL = 'https://puyrnyhpojwjtktoqmqc.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1eXJueWhwb2p3anRrdG9xbXFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM3ODIwMzQsImV4cCI6MjA5OTM1ODAzNH0.BM8P6mcZoO_tIRxneuvk7kiaFQBHJ-d1XhSRaJE8WDg';
+var S = { token: null, me: null, programs: [], view: 'login', pid: null, panel: null, admin: [], err: '', info: '', busy: false, b: null, dz: null, task: null, r: null, rk: 'morning', g: null, people: [], m: null, f: null };
+var ROLE = { curator: 'Куратор', organizer: 'Организатор', capcap: 'Капитан капитанов', assistant: 'Ассистент' };
+var SCOPE = { self: 'индивидуальная ответственность', buddy: 'ответственность с бади', group: 'ответственность малой группы', team: 'общая ответственность за команду' };
+var ERR = {
+  auth: 'Сессия закончилась, войдите снова', forbidden: 'Нет прав на это действие', bad_phone: 'Проверьте номер телефона',
+  bad_pin: 'Код должен быть из 4 цифр', wrong_pin: 'Неверный код', locked: 'Слишком много попыток. Вход по этому номеру закрыт на 15 минут',
+  no_requisites: 'В этой КП ещё не указаны реквизиты', already: 'Уже отправлено', is_staff: 'Вы в составе старших этой КП',
+  no_receipt: 'Прикрепите чек об оплате', no_cash_to: 'Напишите, кому отдали наличные', is_candidate: 'Этот человек — участник этой КП',
+  after_start: 'После старта заявки одобряют куратор или организатор', self: 'С самим собой так нельзя', no_title: 'Напишите название',
+  bad_requisites: 'Укажите, куда платить, и сумму', bad_role: 'Эту роль сюда назначить нельзя', not_pending: 'Уже рассмотрено',
+  has_buddy: 'У одного из вас уже есть бади', no_buddy: 'У участника нет бади', trio_not_allowed: 'Третьим можно стать, только когда все остальные уже в парах',
+  not_started: 'Откроется после старта КП', need_emergency: 'Заполните экстренный контакт: имя, кем приходится, телефон', under18: 'Участие в КП — с 18 лет',
+  bad_file: 'Файл не загрузился, прикрепите его ещё раз', too_big: 'Файл больше 50 МБ. Снимите в качестве 480p', has_group: 'Вы уже в малой группе', need_both: 'Нужны оба видео: с кирпичом и берпи', need_consent: 'Поставьте галочку согласия', tg_not_ready: 'Группа Telegram ещё не подключена. Напишите куратору', bad_key: 'Это не похоже на ключ бота. Скопируйте его из @BotFather целиком', need_users: 'Отметьте хотя бы одного участника', tr_late: 'С тренировки прошло больше 24 часов, отметить её уже нельзя', one_per_day: 'За этот день тренировка уже отмечена', need_file: 'Прикрепите фото или видео тренировки', use_trainings: 'Тренировки отмечаются в разделе «Трен.»', today_only: 'Тренировку можно внести только в день, когда она была', bad_day: 'Дата не может быть в будущем', need_points: 'Укажите число баллов', need_title: 'Укажите название события', no_video: 'По этой «Цене слова» видео на сайт не сдаётся', report_closed: 'Эта «Цена слова» уже закрыта',
+  group_full: 'В группе нет мест', no_groups: 'Сначала создайте хотя бы одну группу', already_started: 'КП уже стартовала, время старта менять нельзя',
+  upload: 'Не удалось загрузить файл. Попробуйте ещё раз', network: 'Нет связи с сервером. Проверьте интернет', unknown: 'Что-то пошло не так. Попробуйте ещё раз'
+};
+var TODO = { no_requisites: 'Реквизиты не указаны — участники не смогут оплатить', no_start: 'Не задан старт КП', no_dz_deadline: 'Не задан срок сдачи ДЗ', pending_apps: 'Есть неодобренные заявки',
+  buddy_decision: 'Участник покинул проект — решите, остаётся ли его бади', single_member: 'Есть участник без бади — через сутки после ухода бади он покинет проект', new_fails: 'Есть новая «Цена слова»', no_groups: 'Малые группы ещё не введены' };
+var ANK = [['fio', 'ФИО'], ['birth', 'Дата рождения'], ['address', 'Адрес проживания'], ['phones', 'Телефоны для связи'], ['work', 'Место работы'], ['activity', 'Род деятельности'], ['instagram', 'Instagram'], ['gmail', 'Почта Gmail']];
+var EVE = [['did', 'Что сделал?', 4], ['felt', 'Что понял / почувствовал?', 2], ['plan', 'План на завтра', 4], ['top3', 'Три приоритетные задачи', 2], ['state', 'Состояние, с которым хочешь прожить день', 2]];
+
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function phone(p) { p = String(p || ''); return p.length === 11 ? '+7 ' + p.slice(1, 4) + ' ' + p.slice(4, 7) + ' ' + p.slice(7, 9) + ' ' + p.slice(9) : p; }
+function who(o) { return o.full_name ? esc(o.full_name) + ' · ' + phone(o.phone) : phone(o.phone); }
+function money(n) { return n == null ? '—' : Number(n).toLocaleString('ru-RU') + ' ₸'; }
+function dt(iso) { if (!iso) return 'не задано'; return new Date(iso).toLocaleString('ru-RU', { timeZone: 'Asia/Almaty', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
+function tm(iso) { if (!iso) return '—'; return new Date(iso).toLocaleString('ru-RU', { timeZone: 'Asia/Almaty', hour: '2-digit', minute: '2-digit' }); }
+function toInput(iso) { if (!iso) return ''; return new Date(Date.parse(iso) + 5 * 3600000).toISOString().slice(0, 16); }
+function fromInput(v) { return v ? v + ':00+05:00' : null; }
+function val(id) { var e = document.getElementById(id); return e ? e.value : ''; }
+function checked(id) { var e = document.getElementById(id); return !!(e && e.checked); }
+function save(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function pub(path) { return SB_URL + '/storage/v1/object/public/kap/' + path; }
+
+async function rpc(fn, args) {
+  var r;
+  try {
+    r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify(args || {}) });
+  } catch (e) { throw new Error('network'); }
+  var t = await r.text(), j = null;
+  try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) {
+    var m = /KAP:([a-z0-9_]+)/.exec((j && j.message) || '');
+    var code = m ? m[1] : 'unknown';
+    if (code === 'auth') { S.token = null; save('kap_token', null); S.view = 'login'; }
+    throw new Error(code);
+  }
+  return j;
+}
+function T(extra) { var a = { p_token: S.token }; for (var k in (extra || {})) a[k] = extra[k]; return a; }
+function P(extra) { var a = T(extra); a.p_program = S.pid; return a; }
+function kindOf(f) { var t = f.type || ''; return t.indexOf('video/') === 0 ? 'video' : t.indexOf('image/') === 0 ? 'photo' : 'file'; }
+async function upload(file, kind) {
+  if (file.size > 50 * 1024 * 1024) throw new Error('too_big');
+  var ext = (/\.([A-Za-z0-9]{1,5})$/.exec(file.name) || [])[1] || (kind === 'video' ? 'mp4' : 'jpg');
+  var path = await rpc('kap_upload_ticket', T({ p_kind: kind, p_ext: ext })), up;
+  try { up = await fetch(SB_URL + '/storage/v1/object/kap/' + path, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': file.type || 'application/octet-stream' }, body: file }); } catch (e) { throw new Error('network'); }
+  if (!up.ok) throw new Error('upload');
+  return path;
+}
+function tgFlush() { try { fetch(SB_URL + '/functions/v1/kap-bot', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify({ action: 'flush' }) }).catch(function () {}); } catch (e) {} }
+async function run(fn) {
+  if (S.busy) return;
+  S.busy = true; S.err = ''; S.info = '';
+  var b = document.querySelector('[data-busy]'); if (b) { b.disabled = true; b.textContent = 'Отправляю…'; }
+  try { await fn(); } catch (e) { S.err = ERR[e.message] || ERR.unknown; }
+  S.busy = false; render();
+}
+function start() { return !S.me.consent ? 'consent' : S.me.full_name ? 'home' : 'name'; }
+async function refresh() { S.me = await rpc('kap_me', T()); S.programs = await rpc('kap_programs_list', T()); }
+function prog() { for (var i = 0; i < S.programs.length; i++) if (S.programs[i].id === S.pid) return S.programs[i]; return null; }
+function isStaff() { var p = prog(); return !!(p && p.my_role); }
+var L = {
+  buddy: async function () { S.b = await rpc('kap_buddy_state', P()); },
+  dz: async function () { S.dz = await rpc('kap_dz_state', P()); },
+  rit: async function () { S.r = await rpc('kap_ritual_state', P({ p_kind: S.rk })); },
+  groups: async function () { S.g = await rpc('kap_groups_state', P()); },
+  people: async function () { S.people = await rpc('kap_people', P()); },
+  fails: async function () { S.f = await rpc('kap_fails_list', P()); },
+  rep: async function () { S.rep = await rpc('kap_reports_state', P()); },
+  rating: async function () { S.rt = await rpc('kap_rating', P()); },
+  tr: async function () { S.tr = await rpc('kap_trainings_state', P()); },
+  panel: async function () { S.panel = await rpc('kap_program_panel', P()); var st = S.panel.my_role !== 'assistant'; S.bl = st ? await rpc('kap_buddy_admin', P()) : []; S.dropped = st ? await rpc('kap_dropped', P()) : []; S.tg = null; if (S.panel.my_role === 'curator' || S.panel.my_role === 'organizer') { try { S.tg = await rpc('kap_tg_state', P()); } catch (e) { S.tg = null; } } }
+};
+function go(view, pre) { return run(async function () { if (pre) pre(); await L[view](); S.st = []; if (S.pid && ['home', 'login', 'name', 'admin', 'create', 'apply'].indexOf(view) < 0) { try { S.st = await rpc('kap_single_timers', P()); } catch (e) { S.st = []; } } S.view = view; window.scrollTo(0, 0); }); }
+function warn() { var a = Array.isArray(S.st) ? S.st : []; if (!a.length) return ''; return '<div class="card hot"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt)">Без бади · до выбытия из проекта</div>' + a.map(function (x) { return '<div class="between"><div>' + esc(x.name) + '</div><div class="cd b" style="flex:none;font-family:Oswald,sans-serif;font-size:20px;color:var(--goldt)" data-t="' + esc(x.until) + '"></div></div>'; }).join('') + '</div>'; }
+
+var A = {
+  login: function () { return run(async function () {
+    var j = await rpc('kap_login', { p_phone: val('tel'), p_pin: val('pin') });
+    if (!j.ok) throw new Error(j.error);
+    S.token = j.token; save('kap_token', j.token);
+    await refresh(); S.view = start();
+  }); },
+  saveName: function () { return run(async function () { await rpc('kap_set_name', T({ p_name: val('fio').replace(/,/g, ' ').replace(/\s+/g, ' ').trim() })); await refresh(); S.view = 'home'; }); },
+  consent: function () { return run(async function () { if (!document.getElementById('agree').checked) throw new Error('need_consent'); await rpc('kap_consent', T()); await refresh(); S.view = start(); }); },
+  editName: function () { S.view = 'name'; S.err = ''; render(); },
+  logout: function () { return run(async function () { try { await rpc('kap_logout', T()); } catch (e) {} S.token = null; save('kap_token', null); S.view = 'login'; }); },
+  home: function () { S.menu = false; return run(async function () { await refresh(); S.view = 'home'; S.pid = null; }); },
+  openApply: function (id) { S.pid = id; S.view = 'apply'; S.err = ''; render(); },
+  openKp: function (id) { S.pid = id; return go('buddy'); },
+  openPanel: function (id) { S.menu = false; S.pid = id; return go('panel'); },
+  openCreate: function () { S.view = 'create'; S.err = ''; render(); },
+  openAdmin: function () { return run(async function () { S.admin = await rpc('kap_admin_list', T()); S.tgk = await rpc('kap_tg_key_state', T()); S.view = 'admin'; }); },
+  menu: function () { S.menu = !S.menu; render(); },
+  tab: function (v, k) { S.menu = false; if (v === 'rit') S.rk = k; return go(v); },
+  jump: function (t) {
+    if (t === 'new_fails') return go('fails');
+    if (t === 'no_groups') return go('groups');
+    var m = { no_start: 'pstart', no_dz_deadline: 'pdz', no_requisites: 's_pay', pending_apps: 's_apps', buddy_decision: 's_mem', single_member: 's_mem' };
+    var el = document.getElementById(m[t]) || document.getElementById('s_kp'); if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (el.tagName === 'INPUT') { el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1800); }
+  },
+  apply: function () { return run(async function () {
+    var cash = checked('cash'), path = null;
+    if (!cash) { var f = document.getElementById('receipt').files[0]; if (!f) throw new Error('no_receipt'); path = await upload(f, 'receipt'); }
+    await rpc('kap_apply', P({ p_method: cash ? 'cash' : 'receipt', p_receipt_path: path, p_cash_to: cash ? val('cashto') : null, p_repeat: checked('repeat') }));
+    await refresh(); S.view = 'home';
+  }); },
+  create: function () { return run(async function () {
+    S.pid = await rpc('kap_program_create', T({ p_title: val('ctitle'), p_city: val('ccity'), p_start_at: fromInput(val('cstart')) }));
+    await refresh(); await L.panel(); S.view = 'panel';
+  }); },
+  saveSettings: function () { return run(async function () {
+    var p = S.panel.program, full = S.panel.my_role !== 'capcap';
+    await rpc('kap_program_update', P({ p_title: full ? val('ptitle') : p.title, p_city: full ? val('pcity') : p.city, p_start_at: full ? fromInput(val('pstart')) : p.start_at, p_dz_deadline: fromInput(val('pdz')) }));
+    if (full) { var g = val('pgoal') === '' ? null : parseInt(val('pgoal'), 10); if (g !== null && (isNaN(g) || g < 0)) throw new Error('need_points'); await rpc('kap_program_extra_set', P({ p_final: val('pfinal') || null, p_goal: g })); }
+    await L.panel(); S.info = 'Сохранено';
+  }); },
+  savePay: function () { return run(async function () {
+    await rpc('kap_program_set_payment', P({ p_pay_to: val('payto'), p_recipient: val('payrec'), p_price: Number(String(val('price')).replace(/\s/g, '').replace(',', '.')) || null }));
+    await L.panel(); S.info = 'Реквизиты сохранены';
+  }); },
+  decide: function (id, yes) { if (yes !== '1' && !confirm('Отклонить заявку?')) return; return run(async function () { await rpc('kap_application_decide', T({ p_app: id, p_approve: yes === '1' })); await L.panel(); }); },
+  addStaff: function () { return run(async function () { await rpc('kap_staff_add', P({ p_phone: val('stel'), p_role: val('srole') })); await L.panel(); S.info = 'Добавлен'; }); },
+  delStaff: function (id) { if (!confirm('Убрать из старших этой КП?')) return; return run(async function () { await rpc('kap_staff_remove', P({ p_user: id })); await L.panel(); }); },
+  resetPin: function (id) { if (!confirm('Сбросить код? При следующем входе человек придумает новый.')) return; return run(async function () { await rpc('kap_pin_reset', P({ p_user: id })); S.info = 'Код сброшен'; }); },
+  leave: function (id) { if (!confirm('Отметить, что участник покинул проект?')) return; return run(async function () { await rpc('kap_member_leave', P({ p_user: id })); await L.panel(); }); },
+  stay: function (id, yes) { if (yes !== '1' && !confirm('Этот участник тоже уходит из проекта?')) return; return run(async function () { await rpc('kap_member_decide', P({ p_user: id, p_stay: yes === '1' })); await L.panel(); }); },
+  breakB: function (id) { if (!confirm('Разорвать связку бади этого участника?')) return; return run(async function () { await rpc('kap_buddy_break', P({ p_user: id })); await L.panel(); S.info = 'Связка разорвана'; }); },
+  linkB: function (id) { return run(async function () { await rpc('kap_buddy_link', P({ p_user: id, p_target: val('bl_' + id) })); await L.panel(); S.info = 'Бади связаны'; }); },
+  editTask: function (id) { A.pickTask(id); S.view = 'tedit'; S.err = ''; S.info = ''; render(); window.scrollTo(0, 0); },
+  saveTask: function () { return run(async function () { var t = S.task; await rpc('kap_task_save', P({ p_task: t.id, p_title: val('et_title'), p_body: val('et_body'), p_kind: t.kind, p_deadline: fromInput(val('et_dl')), p_active: true })); await L.dz(); S.view = 'dz'; S.info = 'Задание изменено'; }); },
+  saveKey: function () { return run(async function () { await rpc('kap_tg_key_set', T({ p_value: val('tg_key') })); S.tgk = await rpc('kap_tg_key_state', T()); S.info = 'Ключ сохранён'; }); },
+  grant: function () { return run(async function () { await rpc('kap_admin_grant', T({ p_phone: val('gtel'), p_role: val('grole') })); S.admin = await rpc('kap_admin_list', T()); S.info = 'Роль выдана'; }); },
+  revoke: function (ph) { if (!confirm('Снять право создавать КП?')) return; return run(async function () { await rpc('kap_admin_revoke', T({ p_phone: ph })); S.admin = await rpc('kap_admin_list', T()); }); },
+  propose: function (id) { return run(async function () { await rpc('kap_buddy_propose', P({ p_to: id, p_message: val('bmsg') })); await L.buddy(); S.info = 'Предложение отправлено'; }); },
+  trio: function (group, user) { return run(async function () { await rpc('kap_buddy_trio', P({ p_group: group || null, p_user: user || null, p_message: val('bmsg') })); await L.buddy(); S.info = 'Предложение отправлено'; }); },
+  answer: function (id, yes) { return run(async function () { await rpc('kap_buddy_answer', T({ p_request: id, p_accept: yes === '1' })); await L.buddy(); }); },
+  pickTask: function (id) { S.task = null; for (var i = 0; i < S.dz.tasks.length; i++) if (S.dz.tasks[i].id === id) S.task = S.dz.tasks[i]; },
+  openTask: function (id) { A.pickTask(id); S.view = 'task'; S.err = ''; S.info = ''; render(); window.scrollTo(0, 0); },
+  sendTask: function () { return run(async function () {
+    var t = S.task, data = {}, files = (t.my && t.my.files) ? t.my.files.slice() : [], i, f;
+    if (t.kind === 'anketa') { ANK.concat([['em_name'], ['em_rel'], ['em_phone']]).forEach(function (a) { data[a[0]] = val('a_' + a[0]).trim(); }); }
+    if (t.kind === 'text') data.text = val('t_text');
+    var n = t.kind === 'photos3' ? 3 : t.kind === 'anketa' ? 0 : 1;
+    for (i = 0; i < n; i++) { f = document.getElementById('f' + i).files[0]; if (f) files[i] = await upload(f, t.kind === 'video' ? 'video' : t.kind === 'text' ? kindOf(f) : 'photo'); else if (files[i] === undefined) files[i] = ''; }
+    await rpc('kap_task_submit', T({ p_task: t.id, p_data: data, p_files: files }));
+    await L.dz(); A.pickTask(t.id); S.info = 'Отправлено';
+  }); },
+  addTask: function () { return run(async function () { var fs = document.getElementById('nt_file').files, files = [], i; for (i = 0; i < fs.length; i++) files.push(await upload(fs[i], kindOf(fs[i]))); await rpc('kap_task_put', P({ p_title: val('nt_title'), p_body: val('nt_body'), p_deadline: fromInput(val('nt_dl')), p_files: files })); await L.dz(); S.info = 'Задание добавлено'; }); },
+  offTask: function (id) { if (!confirm('Убрать это задание из ДЗ?')) return; return run(async function () { var t; S.dz.tasks.forEach(function (x) { if (x.id === id) t = x; }); await rpc('kap_task_save', P({ p_task: id, p_title: t.title, p_body: t.body, p_kind: t.kind, p_deadline: t.deadline, p_active: false })); await L.dz(); }); },
+  sendRit: function () { return run(async function () {
+    var d = {};
+    if (S.rk === 'morning') { d.called = checked('r_called'); d.text = val('r_text'); } else { EVE.forEach(function (e) { d[e[0]] = val('r_' + e[0]); }); d.match = checked('r_match'); }
+    await rpc('kap_ritual_submit', P({ p_kind: S.rk, p_data: d })); await L.rit(); S.info = 'Отчёт отправлен';
+  }); },
+  trLink: function () { return run(async function () { var r = await rpc('kap_training_link', P({ p_cat: val('tr_cat'), p_note: val('tr_note'), p_at: fromInput(val('tr_at')) })); if (r && r.url && window.location) window.location.href = r.url; }); },
+  sendTr: function () { return run(async function () {
+    var f = document.getElementById('tr_file').files[0]; if (!f) throw new Error('need_file');
+    var k = kindOf(f); if (k === 'file') throw new Error('need_file');
+    var path = await upload(f, k);
+    await rpc('kap_training_add', P({ p_cat: val('tr_cat'), p_path: path, p_note: val('tr_note') })); tgFlush(); await L.tr(); S.info = 'Тренировка отмечена';
+  }); },
+  cancelTr: function (id) { return run(async function () { await rpc('kap_training_cancel', T({ p_training: id })); await L.tr(); S.info = 'Снято'; }); },
+  attAll: function () { var bs = document.querySelectorAll('input[data-att]'), on = false, i; for (i = 0; i < bs.length; i++) if (!bs[i].checked) on = true; for (i = 0; i < bs.length; i++) bs[i].checked = on; },
+  attSend: function () { return run(async function () {
+    var bs = document.querySelectorAll('input[data-att]'), us = [], i; for (i = 0; i < bs.length; i++) if (bs[i].checked) us.push(bs[i].getAttribute('data-att'));
+    if (!us.length) throw new Error('need_users');
+    var r = await rpc('kap_points_bulk', P({ p_kind: val('at_k'), p_users: us, p_day: val('at_d') || null, p_note: val('at_n') }));
+    for (i = 0; i < bs.length; i++) bs[i].checked = false;
+    await L.rating(); S.info = 'Начислено: ' + r.added + (r.skipped ? '. Уже было за этот день: ' + r.skipped : '');
+  }); },
+  addPoint: function () { return run(async function () {
+    var d = val('pd');
+    await rpc('kap_points_add', P({ p_kind: val('pk'), p_user: val('pu') || null, p_day: d || null, p_note: val('pn') }));
+    await L.rating(); S.info = 'Внесено';
+  }); },
+  openPoints: function (id) { return run(async function () { S.ph = await rpc('kap_points_history', P({ p_user: id })); S.view = 'points'; window.scrollTo(0, 0); }); },
+  cancelPoint: function (id) { return run(async function () { await rpc('kap_points_cancel', T({ p_point: id })); S.ph = await rpc('kap_points_history', P({ p_user: S.ph.user_id })); }); },
+  openKinds: function () { return run(async function () { S.pkinds = await rpc('kap_point_kinds_all', P()); S.view = 'pkinds'; window.scrollTo(0, 0); }); },
+  saveKind: function (id, act) { return run(async function () {
+    var n = parseInt(val('kp_' + id), 10); if (isNaN(n)) throw new Error('need_points');
+    await rpc('kap_point_kind_save', P({ p_id: id, p_title: null, p_points: n, p_who: null, p_active: act === '' || act == null ? null : act === '1' }));
+    S.pkinds = await rpc('kap_point_kinds_all', P()); S.info = 'Сохранено';
+  }); },
+  addKind: function () { return run(async function () {
+    var n = parseInt(val('nk_points'), 10); if (isNaN(n)) throw new Error('need_points');
+    await rpc('kap_point_kind_save', P({ p_id: null, p_title: val('nk_title'), p_points: n, p_who: val('nk_who'), p_active: null }));
+    S.pkinds = await rpc('kap_point_kinds_all', P()); S.info = 'Добавлено';
+  }); },
+  openMember: function (id) { return run(async function () { S.m = await rpc('kap_member_view', P({ p_user: id })); S.back = S.view; S.view = 'member'; window.scrollTo(0, 0); }); },
+  backTo: function () { S.view = S.back || 'people'; S.err = ''; render(); },
+  tgLink: function (id, kind) { return run(async function () { var r = await rpc('kap_tg_link', P({ p_kind: kind, p_ref: id })); if (r && r.url && window.location) window.location.href = r.url; }); },
+  sendRep: function (id) { return run(async function () {
+    var a = document.getElementById('rb_' + id).files[0], b = document.getElementById('rp_' + id).files[0];
+    if (!a && !b) throw new Error('need_both');
+    var pa = a ? await upload(a, 'video') : null, pb = b ? await upload(b, 'video') : null;
+    await rpc('kap_report_submit', T({ p_report: id, p_brick: pa, p_burpee: pb })); await L.rep(); S.info = 'Отправлено';
+  }); },
+  chk: function (id, x) { return run(async function () { await rpc('kap_report_check', T({ p_report: id, p_ok: x === '1' })); await L.fails(); }); },
+  ack: function (id) { return run(async function () { await rpc('kap_fail_ack', T({ p_fail: id })); await L.fails(); }); },
+  saveGroup: function () { return run(async function () { await rpc('kap_group_save', P({ p_group: null, p_title: val('ng_title'), p_capacity: parseInt(val('ng_cap'), 10) || null })); await L.groups(); S.info = 'Группа создана'; }); },
+  gStaff: function (gid) { return run(async function () { await rpc('kap_group_staff_set', T({ p_group: gid, p_user: val('gs_' + gid), p_on: true })); await L.groups(); }); },
+  gStaffOff: function (gid, uid) { return run(async function () { await rpc('kap_group_staff_set', T({ p_group: gid, p_user: uid, p_on: false })); await L.groups(); }); },
+  gEnable: function () { return run(async function () { await rpc('kap_groups_enable', P({ p_deadline: fromInput(val('g_dl')) })); await L.groups(); S.info = 'Малые группы введены'; }); },
+  gReq: function (gid) { return run(async function () { await rpc('kap_group_request', T({ p_group: gid })); await L.groups(); S.info = 'Заявка отправлена'; }); },
+  gAns: function (id, yes) { return run(async function () { await rpc('kap_group_answer', T({ p_request: id, p_accept: yes === '1' })); await L.groups(); }); }
+};
+
+function head(right) { return '<div class="top"><img src="../logo.png" alt="Спарта" style="display:block;height:44px;width:auto;flex:none"><div class="small muted">' + (right || '') + '</div></div>'; }
+function msgs() { return (S.err ? '<div class="err">' + esc(S.err) + '</div>' : '') + (S.info ? '<div class="small ok">' + esc(S.info) + '</div>' : ''); }
+function back() { return '<button class="ghost sm" data-a="home">← К списку КП</button>'; }
+function dis() { return S.busy ? ' disabled' : ''; }
+function inp(id, label, v, type, ph) { return '<div class="col"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(v) + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '></div>'; }
+function area(id, label, v, rows) { return '<div class="col"><label for="' + id + '">' + label + '</label><textarea id="' + id + '" rows="' + (rows || 3) + '">' + esc(v) + '</textarea></div>'; }
+function tabBtn(v, label, k) { var on = (S.view === v && (v !== 'rit' || S.rk === k)) || (v === 'dz' && (S.view === 'task' || S.view === 'tedit')) || (v === 'people' && S.view === 'member') || (v === 'rating' && (S.view === 'points' || S.view === 'pkinds')); return '<button class="' + (on ? 'on' : '') + '" data-a="tab" data-id="' + v + '" data-x="' + (k || '') + '">' + label + '</button>'; }
+function nav() {
+  var p = prog(), ge = isStaff() || (S.b && S.b.groups_enabled) || (S.g && S.g.enabled), items = '', cur = '';
+  function it(v, label, k) { var b = tabBtn(v, label, k); if (b.indexOf('class="on"') >= 0) cur = label; return b; }
+  if (isStaff()) items += '<button data-a="openPanel" data-id="' + S.pid + '">Панель</button>' + it('fails', 'ЦС'); else items += it('buddy', 'Бади') + it('rep', 'ЦС');
+  items += it('dz', 'ДЗ') + it('rit', 'Утро', 'morning') + it('rit', 'Вечер', 'evening') + (ge ? it('groups', 'Группы') : '') + it('tr', 'Трен.') + it('rating', 'Рейтинг') + it('people', 'Люди');
+  var h = '<div class="top"><div class="row" style="gap:12px;align-items:center;flex:none"><button class="mbtn" data-a="menu" aria-label="Меню"><img src="../emblem.png" alt=""><span>Меню</span><span class="chev">›</span></button><div class="logo">' + (cur || 'КП') + '</div></div><div class="small muted" style="text-align:right">' + esc(p ? p.title : '') + '</div></div>';
+  if (S.menu) h += '<div class="shade" data-a="menu"></div><div class="drawer"><img src="../logo.png" alt="Спарта" style="display:block;width:88px;height:auto;margin:0 auto 8px">' + items + '<button data-a="home" style="margin-top:auto">К списку КП</button></div>';
+  return h + msgs() + warn();
+}
+function fileView(path) {
+  if (!path) return '';
+  var tgm = /^tg:(-?\d+):(\d+)$/.exec(path);
+  if (tgm) return tgm[1].indexOf('-100') === 0 ? '<a class="btn ghost sm" target="_blank" rel="noopener" href="https://t.me/c/' + tgm[1].slice(4) + '/' + tgm[2] + '">Смотреть в Telegram</a>' : '<div class="small muted">Видео в группе Telegram</div>';
+  var u = pub(esc(path));
+  if (/\.(jpg|jpeg|png|webp|gif)$/i.test(path)) return '<a href="' + u + '" target="_blank" rel="noopener"><img class="ph" src="' + u + '" alt="Фото"></a>';
+  if (/^video\//.test(path)) return '<video controls preload="metadata" src="' + u + '"></video>';
+  return '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + u + '">Открыть файл</a>';
+}
+function addDays(d, n) { var t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+function plural(n, a, b, c) { n = Math.abs(n) % 100; var k = n % 10; return n > 10 && n < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; }
+function day(d) { return esc(String(d || '').split('-').reverse().join('.')); }
+function ritData(kind, d) {
+  d = d || {};
+  if (kind === 'morning') return '<div class="small">' + (d.called ? 'Созвонился с бади' : 'Созвон не отмечен') + '</div><div class="pre small">' + esc(d.text) + '</div>';
+  return EVE.map(function (e) { return '<div class="col"><div class="xs muted">' + e[1] + '</div><div class="pre small">' + esc(d[e[0]]) + '</div></div>'; }).join('') + '<div class="small">Сжигание спички: ' + (d.match ? 'да' : 'нет') + '</div>';
+}
+
+var V = {
+  login: function () {
+    return '<div style="padding-top:20px" class="col"><img src="../logo.png" alt="Спарта" style="display:block;width:200px;max-width:60%;height:auto;margin:0 auto 6px"><h1>Капитанская подготовка</h1>' +
+      '<p class="muted" style="margin-top:8px">Войдите по номеру телефона. Если вы здесь впервые, придумайте свой код из 4 цифр и запомните его.</p></div>' + msgs() +
+      inp('tel', 'Номер телефона', '', 'tel', '+7 ___ ___ __ __') +
+      '<div class="col"><label for="pin">Код из 4 цифр</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="• • • •" style="font-size:24px;letter-spacing:10px"></div>' +
+      '<button data-a="login"' + dis() + '>Войти</button>' +
+      '<div class="card small muted">Забыли код? Обратитесь к куратору, организатору или капитану капитанов — любой из них сбросит код, и вы придумаете новый.</div>';
+  },
+  consent: function () {
+    return head(phone(S.me.phone)) + '<h1>Согласие на обработку данных</h1>' + msgs() +
+      '<div class="card small" style="line-height:1.5"><p>Я даю согласие организатору программы «Капитанская подготовка» на сбор и обработку моих персональных данных.</p>' +
+      '<p><b>Какие данные:</b> фамилия, имя, отчество, дата рождения, адрес, телефоны, место работы и род деятельности, Instagram, почта, экстренный контакт, фото, видео, чек об оплате и мои отчёты.</p>' +
+      '<p><b>Зачем:</b> для участия в программе, проверки заданий и связи со мной.</p>' +
+      '<p><b>Кто видит:</b> участники моей КП и её старшие (куратор, организатор, капитан капитанов); сведения об оплате также видит ассистент.</p>' +
+      '<p><b>Сколько хранятся:</b> до окончания КП. После окончания фото, видео и файлы удаляются.</p>' +
+      '<p><b>Отзыв согласия:</b> я могу отозвать согласие, написав куратору своей КП; после этого мои данные удаляются, а участие в программе прекращается.</p></div>' +
+      '<label class="chk"><input id="agree" type="checkbox"> Согласен на обработку персональных данных</label>' +
+      '<button data-a="consent"' + dis() + '>Продолжить</button><button class="ghost" data-a="logout">Выйти</button>';
+  },
+  name: function () {
+    return head(phone(S.me.phone)) + '<h1>Как вас зовут</h1>' + msgs() + '<p class="muted small">Напишите через пробел, без запятых. Например: Иванов Иван Иванович</p>' +
+      inp('fio', 'Фамилия Имя Отчество', S.me.full_name, 'text', 'Иванов Иван Иванович') + '<button data-a="saveName"' + dis() + '>Сохранить</button>' + (S.me.full_name ? back() : '');
+  },
+  home: function () {
+    var h = head(esc(S.me.full_name || phone(S.me.phone))) + msgs();
+    if (S.me.is_admin) h += '<button class="ghost" data-a="openAdmin">Администратор: роли</button>';
+    if (S.me.is_admin || S.me.creator_role) h += '<button class="line" data-a="openCreate">Создать новую КП</button>';
+    h += '<h1>Выберите КП</h1>';
+    if (!S.programs.length) h += '<p class="muted">Пока нет ни одной КП.</p>';
+    S.programs.forEach(function (p) {
+      var c = '<div class="col" style="gap:4px"><div class="b" style="font-size:18px">' + esc(p.title) + '</div><div class="small muted">' + (p.city ? esc(p.city) + ' · ' : '') + 'старт: ' + dt(p.start_at) + '</div></div>';
+      if (p.my_role) c += '<div class="tag">Вы — ' + ROLE[p.my_role].toLowerCase() + '</div><button class="line" data-a="openPanel" data-id="' + p.id + '">Открыть</button>';
+      else if (p.is_member) c += '<button class="line" data-a="openKp" data-id="' + p.id + '">Войти в КП</button>';
+      else if (p.app_status === 'pending') c += '<div class="note">Заявка отправлена. Ждёт одобрения куратора, организатора или капитана капитанов.</div>';
+      else if (!p.pay_to || p.price == null) c += '<div class="small muted">Приём заявок ещё не открыт.</div>';
+      else c += (p.app_status === 'rejected' ? '<div class="small muted">Заявка отклонена.</div>' : '') + '<button data-a="openApply" data-id="' + p.id + '">Подать заявку</button>';
+      h += '<div class="card">' + c + '</div>';
+    });
+    return h + '<div class="row"><button class="ghost sm" data-a="editName">Изменить имя</button><button class="ghost sm" data-a="logout">Выйти</button></div>';
+  },
+  apply: function () {
+    var p = prog(); if (!p) return V.home();
+    return head(esc(p.title)) + '<h1>Заявка в КП</h1>' + msgs() +
+      '<p class="muted small">Заявку можно подать после оплаты: прикрепите чек или укажите, что оплатили наличными.</p>' +
+      '<div class="card"><div class="kv"><span>Сумма</span><span id="amt" class="b"></span></div><div class="kv"><span>Куда платить</span><span>' + esc(p.pay_to) + '</span></div>' +
+      (p.pay_recipient ? '<div class="kv"><span>Получатель</span><span>' + esc(p.pay_recipient) + '</span></div>' : '') + '</div>' +
+      (p.repeat_auto ? '<div class="small muted">Вы проходите КП повторно — скидка 50%.</div><input id="repeat" type="checkbox" checked hidden>' : '<label class="chk"><input id="repeat" type="checkbox"> Прохожу КП повторно (скидка 50%)</label>') +
+      '<label class="file"><input id="receipt" data-f="Прикрепить чек об оплате" type="file" accept="image/*,application/pdf"><span>Прикрепить чек об оплате</span></label><div class="xs muted">Файл не больше 50 МБ</div>' +
+      '<div class="xs muted" style="text-align:center">или</div><label class="chk"><input id="cash" type="checkbox"> Оплатил наличными</label>' + inp('cashto', 'Кому отдал', '') +
+      '<button data-a="apply" data-busy' + dis() + '>Подать заявку</button>' + back();
+  },
+  create: function () {
+    return head('Новая КП') + '<h1>Создать КП</h1>' + msgs() + inp('ctitle', 'Название', '') + inp('ccity', 'Город', '') + inp('cstart', 'Старт КП (время Астаны)', '', 'datetime-local') + '<button data-a="create"' + dis() + '>Создать</button>' + back();
+  },
+  admin: function () {
+    var h = head('Администратор сайта') + '<h1>Роли</h1>' + msgs() + '<p class="small muted">Кому разрешено создавать КП. В своей КП куратор или организатор сам добавляет остальных старших.</p>' +
+      '<div class="card">' + inp('gtel', 'Номер телефона', '', 'tel', '+7 ___ ___ __ __') + '<div class="col"><label for="grole">Роль</label><select id="grole"><option value="curator">Куратор</option><option value="organizer">Организатор</option></select></div><button data-a="grant"' + dis() + '>Выдать роль</button></div><h2>Уже выданы</h2>';
+    if (!S.admin.length) h += '<p class="muted small">Пока никому.</p>';
+    S.admin.forEach(function (r) { h += '<div class="card"><div class="between"><div><div>' + who(r) + '</div><div class="small muted">' + ROLE[r.role] + '</div></div><button class="ghost sm" style="flex:none" data-a="revoke" data-id="' + esc(r.phone) + '">Снять</button></div></div>'; });
+    var k = S.tgk || {};
+    h += '<h2>Бот Telegram</h2><div class="card"><div class="kv"><span>Бот</span><span>@' + esc(k.bot || '') + '</span></div><div class="kv"><span>Ключ</span><span class="b">' + (k.set ? 'сохранён' : 'не задан') + '</span></div>' +
+      inp('tg_key', k.set ? 'Заменить ключ' : 'Ключ бота', '', 'password', 'вставьте ключ из @BotFather') + '<div class="xs muted">Ключ выдаёт @BotFather. Он выглядит так: цифры, двоеточие и длинный набор букв и цифр. Вставьте его целиком. После сохранения ключ здесь не показывается, его можно только заменить.</div><button data-a="saveKey"' + dis() + '>Сохранить</button></div>';
+    return h + back();
+  },
+  panel: function () {
+    var d = S.panel, p = d.program, r = d.my_role, h = head(ROLE[r] + ' · ' + esc(p.title)) + msgs() + warn();
+    var bl = Array.isArray(S.bl) ? S.bl : [], todo = d.todo.slice();
+    if (p.started && r !== 'assistant' && bl.some(function (x) { return !x.buddy_id; })) todo.push('single_member');
+    if (todo.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Ждёт вашего действия</div>' + todo.map(function (t) { return '<div class="todo" data-a="jump" data-id="' + t + '"><span>' + TODO[t] + '</span><span class="arr">›</span></div>'; }).join('') + '</div>';
+    if (r !== 'assistant') {
+      h += '<div class="col" style="gap:8px"><button class="line" data-a="tab" data-id="fails">Цена слова' + (d.fails_new ? ' · новых: ' + d.fails_new : '') + '</button><div class="row"><button class="ghost sm" data-a="tab" data-id="dz">ДЗ и задания</button><button class="ghost sm" data-a="tab" data-id="groups">Малые группы</button></div>' +
+        '<div class="row"><button class="ghost sm" data-a="tab" data-id="rit" data-x="morning">Утренние ритуалы</button><button class="ghost sm" data-a="tab" data-id="rit" data-x="evening">Вечерние ритуалы</button></div></div>';
+      var full = r !== 'capcap';
+      h += '<h2 id="s_kp">КП</h2><div class="card">' + (full ? inp('ptitle', 'Название', p.title) + inp('pcity', 'Город', p.city) + inp('pstart', 'Старт КП (время Астаны)', toInput(p.start_at), 'datetime-local') : '<div class="kv"><span>Старт КП</span><span>' + dt(p.start_at) + '</span></div>') +
+        inp('pdz', 'Срок сдачи ДЗ (время Астаны)', toInput(p.dz_deadline), 'datetime-local') + (full ? inp('pfinal', 'Дата финала (первый день тренинга)', p.final_date || '', 'date') + '<div class="xs muted">Финал это первый день четырёхдневного тренинга. ' + (p.final_date ? 'Даты тренинга: ' + day(p.final_date) + ' – ' + day(addDays(p.final_date, 3)) + '.' : 'Даты тренинга сайт посчитает сам.') + '</div>' + inp('pgoal', 'Цель по вовлечению, человек', p.involve_goal == null ? '' : p.involve_goal, 'number') : '') +
+        '<div class="kv"><span>Утренний ритуал</span><span>06:00 – 08:59</span></div><div class="kv"><span>Вечерний ритуал</span><span>20:00 – 22:59</span></div><button data-a="saveSettings"' + dis() + '>Сохранить</button></div>';
+    }
+    h += '<h2 id="s_pay">Реквизиты</h2>';
+    if (r === 'assistant' || r === 'organizer') h += '<div class="card">' + inp('payto', 'Куда платить', p.pay_to, 'text', 'например, номер Kaspi') + inp('payrec', 'Получатель', p.pay_recipient) + '<div class="col"><label for="price">Сумма, ₸ (повторным — 50% автоматически)</label><input id="price" type="text" inputmode="numeric" value="' + (p.price == null ? '' : Number(p.price)) + '"></div><button data-a="savePay"' + dis() + '>Сохранить реквизиты</button></div>';
+    else h += '<div class="card"><div class="kv"><span>Сумма</span><span>' + money(p.price) + '</span></div><div class="kv"><span>Куда платить</span><span>' + (p.pay_to ? esc(p.pay_to) : 'не указано') + '</span></div><div class="xs muted">Реквизиты вносит ассистент или организатор.</div></div>';
+    function payLine(a) { return a.pay_method === 'cash' ? '<div class="small">Наличными. Кому отдал: ' + esc(a.cash_to) + '</div>' : '<a class="btn ghost sm" target="_blank" rel="noopener" href="' + pub(esc(a.receipt_path)) + '">Открыть чек</a>'; }
+    if (d.applications) {
+      h += '<h2 id="s_apps">Заявки</h2>';
+      if (!d.applications.length) h += '<p class="muted small">Новых заявок нет.</p>';
+      d.applications.forEach(function (a) {
+        h += '<div class="card"><div class="between"><div class="b">' + who(a) + '</div><div style="flex:none">' + money(a.amount) + '</div></div>' +
+          (a.repeat_auto ? '<div class="xs muted">Проходит повторно (сайт узнал по номеру), скидка 50%</div>' : a.repeat_claim ? '<div class="xs" style="color:var(--goldt)">Отметил «прохожу повторно» — проверьте, скидка 50%</div>' : '') + payLine(a) +
+          (d.can_decide ? '<div class="row"><button class="sm" data-a="decide" data-id="' + a.id + '" data-x="1"' + dis() + '>Одобрить</button><button class="ghost sm" data-a="decide" data-id="' + a.id + '" data-x="0"' + dis() + '>Отклонить</button></div>' : '<div class="xs muted">После старта заявки одобряют куратор или организатор.</div>') + '</div>';
+      });
+      h += '<h2 id="s_mem">Кандидаты на капитаны</h2>';
+      if (!d.members.length) h += '<p class="muted small">Пока никого.</p>';
+      d.members.forEach(function (m) {
+        h += '<div class="card' + (m.await ? ' hot' : '') + '"><div class="b">' + who(m) + '</div><div class="small muted">Бади: ' + (m.buddies ? esc(m.buddies) : 'нет') + '</div>';
+        if (m.await && d.can_leave) h += '<div class="small">Его бади покинул проект. Что с этим участником?</div><div class="row"><button class="sm" data-a="stay" data-id="' + m.user_id + '" data-x="1">Оставить в проекте</button><button class="ghost sm" data-a="stay" data-id="' + m.user_id + '" data-x="0">Уходит тоже</button></div>';
+        if (r === 'curator' && !m.await) {
+          var rec = null, opts = '', seen = {}; bl.forEach(function (x) { if (x.user_id === m.user_id) rec = x; });
+          if (rec && rec.buddy_id) h += '<button class="ghost sm" data-a="breakB" data-id="' + m.user_id + '">Разорвать связку</button>';
+          else if (rec) {
+            bl.forEach(function (x) { if (x.user_id !== m.user_id && !x.buddy_id) opts += '<option value="' + x.user_id + '">' + esc(x.name) + '</option>'; });
+            bl.forEach(function (x) { if (!x.buddy_id || seen[x.buddy_id]) return; var g = bl.filter(function (y) { return y.buddy_id === x.buddy_id; }); seen[x.buddy_id] = 1; if (g.length === 2) opts += '<option value="' + x.user_id + '">третьим к: ' + esc(g[0].name) + ' и ' + esc(g[1].name) + '</option>'; });
+            if (opts) h += '<div class="row"><select id="bl_' + m.user_id + '">' + opts + '</select><button class="sm" style="flex:none" data-a="linkB" data-id="' + m.user_id + '">Связать</button></div>';
+          }
+        }
+        h += '<div class="row"><button class="ghost sm" data-a="openMember" data-id="' + m.user_id + '">Задания</button><button class="ghost sm" data-a="resetPin" data-id="' + m.user_id + '">Сбросить код</button></div>' +
+          (d.can_leave && !m.await ? '<button class="ghost sm" style="color:#FFB4A8;border-color:#5A2A24" data-a="leave" data-id="' + m.user_id + '">Покинул проект</button>' : '') + '</div>';
+      });
+    }
+    if (Array.isArray(S.dropped) && S.dropped.length) {
+      h += '<h2>Выбыли без бади</h2>';
+      S.dropped.forEach(function (x) { h += '<div class="card"><div class="b">' + esc(x.name) + '</div><div class="small muted">Не нашёл бади за сутки. Покинул проект ' + dt(x.left_at) + '</div></div>'; });
+    }
+    if (S.tg && S.tg.bot) {
+      h += '<h2>Telegram</h2><div class="card"><div class="kv"><span>Группа тренировок</span><span class="b">' + (S.tg.tr ? 'привязан' : 'не привязан') + '</span></div>' +
+        '<div class="small">' + (S.tg.tr ? 'Чтобы привязать другую группу' : 'Чтобы привязать группу') + ', добавьте в неё бота @' + esc(S.tg.bot) + ' администратором и отправьте в группу сообщение:</div><div class="b" style="font-size:18px;letter-spacing:1px;user-select:all">ТРЕН ' + esc(S.tg.code) + '</div><div class="xs muted">Бот ответит «Готово». После этого фото и видео тренировок будут приходить в эту группу.</div></div><div class="card"><div class="kv"><span>Группа «ЦС»</span><span class="b">' + (S.tg.cs ? 'привязана' : 'не привязана') + '</span></div><div class="small">Добавьте в группу бота @' + esc(S.tg.bot) + ' администратором и отправьте в группу сообщение:</div><div class="b" style="font-size:18px;letter-spacing:1px;user-select:all">ЦС ' + esc(S.tg.code) + '</div><div class="xs muted">После привязки сайт начнёт требовать видео по каждой новой «Цене слова». Участники отправляют видео боту, бот выкладывает их в эту группу.</div></div>';
+    }
+    if (d.payments) {
+      h += '<h2>Оплаты</h2>';
+      if (!d.payments.length) h += '<p class="muted small">Оплат пока нет.</p>';
+      d.payments.forEach(function (a) { h += '<div class="card"><div class="between"><div class="b">' + who(a) + '</div><div style="flex:none">' + money(a.amount) + '</div></div><div class="xs muted">' + (a.repeat ? 'повторно, скидка 50% · ' : 'первый раз · ') + (a.status === 'approved' ? 'заявка одобрена' : 'заявка ждёт') + '</div>' + payLine(a) + '</div>'; });
+    }
+    if (d.staff) {
+      h += '<h2>Старшие этой КП</h2>';
+      d.staff.forEach(function (s) { h += '<div class="card"><div class="between"><div><div>' + who(s) + '</div><div class="small muted">' + ROLE[s.role] + '</div></div>' + (r !== 'capcap' && s.user_id !== S.me.id ? '<button class="ghost sm" style="flex:none" data-a="delStaff" data-id="' + s.user_id + '">Убрать</button>' : '') + '</div></div>'; });
+      if (r !== 'capcap') h += '<div class="card"><div class="b">Добавить старшего</div>' + inp('stel', 'Номер телефона', '', 'tel', '+7 ___ ___ __ __') + '<div class="col"><label for="srole">Роль</label><select id="srole"><option value="curator">Куратор</option><option value="organizer">Организатор</option><option value="capcap">Капитан капитанов</option><option value="assistant">Ассистент</option></select></div><button data-a="addStaff"' + dis() + '>Добавить</button></div>';
+    }
+    return h + back();
+  },
+  buddy: function () {
+    var b = S.b, h = nav();
+    if (b.start_at && !b.started) h += '<div class="card hot" style="align-items:center"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt)">До старта КП</div><div class="timer" id="timer" data-t="' + esc(b.start_at) + '"></div><div class="small muted">Старт: ' + dt(b.start_at) + '</div></div>';
+    h += '<h1>' + (b.single ? 'Выбери бади' : 'Мои бади') + '</h1>';
+    if (b.single && !b.started) h += '<p class="muted small">До старта нужно выбрать бади.</p>';
+    b.buddies.forEach(function (x) { h += '<div class="card"><div class="between"><div><div class="b">' + esc(x.name) + '</div><div class="small muted">' + phone(x.phone) + '</div></div><a class="btn line sm" style="flex:none" href="tel:+' + esc(x.phone) + '">Позвонить</a></div></div>'; });
+    if (b.incoming.length) {
+      h += '<h2>Тебе предложили</h2>';
+      b.incoming.forEach(function (q) {
+        h += '<div class="card"><div class="b">' + esc(q.from) + '</div><div class="small muted">' + (q.kind === 'trio' ? 'Тройка бади. Третий: ' + esc(q.third) : 'Предлагает стать бади') + '</div>' + (q.message ? '<div class="small pre">' + esc(q.message) + '</div>' : '') +
+          '<div class="row"><button class="sm" data-a="answer" data-id="' + q.id + '" data-x="1">Принять</button><button class="ghost sm" data-a="answer" data-id="' + q.id + '" data-x="0">Отклонить</button></div></div>';
+      });
+    }
+    var sent = {}; b.outgoing.forEach(function (o) { sent[o.to_user || o.group_id] = 1; });
+    if (b.single && !b.await) {
+      h += area('bmsg', 'Сообщение к предложению', '', 2) + '<h2>Участники КП</h2>';
+      if (!b.members.length) h += '<p class="muted small">Пока вы один.</p>';
+      b.members.forEach(function (m) {
+        h += '<div class="card"><div class="between"><div class="b">' + esc(m.name) + '</div>' + (!m.single ? '<span class="xs muted" style="flex:none">уже бади</span>' : sent[m.user_id] ? '<span class="xs" style="flex:none;color:var(--goldt)">Предложение отправлено</span>' : '<button class="line sm" style="flex:none" data-a="propose" data-id="' + m.user_id + '">Предложить бади</button>') + '</div></div>';
+      });
+      if (b.can_join && b.pairs.length) {
+        h += '<h2>Стать третьим</h2><p class="muted small">Все остальные уже в парах. Должны согласиться оба.</p>';
+        b.pairs.forEach(function (g) { h += '<div class="card"><div class="b">' + esc(g.names) + '</div>' + (sent[g.group_id] ? '<span class="xs" style="color:var(--goldt)">Предложение отправлено</span>' : '<button class="line sm" data-a="trio" data-id="' + g.group_id + '">Попроситься третьим</button>') + '</div>'; });
+      }
+    } else if (b.can_invite) {
+      h += '<h2>Без бади</h2><div class="card"><div class="b">' + esc(b.can_invite.name) + '</div>' + (b.outgoing.length ? '<span class="xs" style="color:var(--goldt)">Предложение отправлено</span>' : '<button class="line sm" data-a="trio" data-id="" data-x="' + b.can_invite.user_id + '">Позвать третьим</button>') + '</div>';
+    }
+    if (b.notices.length) { h += '<h2>Сообщения</h2>'; b.notices.forEach(function (n) { h += '<div class="card"><div class="small">' + esc(n.body) + '</div><div class="xs muted">' + dt(n.at) + '</div></div>'; }); }
+    return h + back();
+  },
+  dz: function () {
+    var d = S.dz, h = nav() + '<h1>Домашнее задание</h1>';
+    if (!d.is_staff && !d.started) return h + '<div class="card muted small">ДЗ откроется после старта КП.</div>' + back();
+    if (!d.is_staff) h += '<div class="card small muted">Анкету, фото и видео увидят все участники вашей КП.</div>';
+    d.tasks.forEach(function (t, i) {
+      h += '<div class="card"><div class="b">' + (i + 1) + '. ' + esc(t.title) + '</div>' + (t.deadline ? '<div class="small muted">Сдать до: ' + dt(t.deadline) + '</div>' : '') +
+        (d.is_staff ? (t.body ? '<div class="small pre muted">' + esc(t.body) + '</div>' : '') + (t.attach || []).map(fileView).join('') + (t.is_base ? '<div class="xs muted">базовое задание</div>' : '<div class="row"><button class="ghost sm" data-a="editTask" data-id="' + t.id + '">Изменить</button><button class="ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать</button></div>')
+          : (t.my ? '<div class="small muted">Отправлено: ' + dt(t.my.submitted_at) + '</div>' : '') + '<button class="line sm" data-a="openTask" data-id="' + t.id + '">Открыть</button>') + '</div>';
+    });
+    if (d.is_staff) h += '<h2>Новое задание</h2><div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) +
+      '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label><div class="xs muted">Файл не больше 50 МБ</div>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>';
+    return h + back();
+  },
+  tedit: function () {
+    var t = S.task; if (!t) return V.dz();
+    return nav() + '<h1>Изменить задание</h1>' + inp('et_title', 'Название', t.title) + area('et_body', 'Текст задания', t.body, 4) + inp('et_dl', 'Срок (время Астаны)', toInput(t.deadline), 'datetime-local') +
+      '<button data-a="saveTask"' + dis() + '>Сохранить</button><button class="ghost sm" data-a="tab" data-id="dz">← К заданиям</button>';
+  },
+  task: function () {
+    var t = S.task; if (!t) return V.dz();
+    var my = t.my || { data: {}, files: [] }, d = my.data || {}, h = nav() + '<h1>' + esc(t.title) + '</h1>';
+    if (t.body) h += '<p class="pre">' + esc(t.body) + '</p>';
+    h += (t.attach || []).map(fileView).join('');
+    if (t.deadline) h += '<p class="small muted">Сдать до: ' + dt(t.deadline) + '</p>';
+    if (my.submitted_at) h += '<p class="small muted">Отправлено: ' + dt(my.submitted_at) + '</p>';
+    function fin(i, label, accept) { return '<div class="col">' + fileView((my.files || [])[i]) + '<label class="file"><input id="f' + i + '" data-f="' + label + '" type="file" accept="' + accept + '"><span>' + label + '</span></label>' + (accept ? '' : '<div class="xs muted">Файл не больше 50 МБ</div>') + '</div>'; }
+    if (t.kind === 'anketa') {
+      ANK.forEach(function (a) { h += inp('a_' + a[0], a[1], d[a[0]], a[0] === 'birth' ? 'date' : a[0] === 'phones' ? 'tel' : 'text'); });
+      h += '<div class="card hot"><div class="logo" style="font-size:18px">Экстренный контакт</div>' + inp('a_em_name', 'Имя', d.em_name) + inp('a_em_rel', 'Кем приходится', d.em_rel) + inp('a_em_phone', 'Телефон', d.em_phone, 'tel') + '</div>';
+    } else if (t.kind === 'photos3') {
+      h += fin(0, 'Фас — прямо', 'image/*') + fin(1, 'Левый профиль', 'image/*') + fin(2, 'Правый профиль', 'image/*');
+    } else if (t.kind === 'video') {
+      h += '<div class="card small muted"><div class="b" style="color:var(--text)">Снимайте в качестве 480p — так видео загрузится быстро. Если в камере нет 480p, пересохраните видео в 480p через приложение для монтажа.</div><div>iPhone: Настройки → Камера → Запись видео.</div><div>Android: Камера → значок настроек → Разрешение видео.</div><div class="b" style="color:var(--text)">Видео не больше 50 МБ.</div></div>' + fin(0, 'Загрузить видео', 'video/*');
+    } else if (t.kind === 'photo') { h += fin(0, 'Прикрепить фото', 'image/*'); }
+    else h += area('t_text', 'Ответ', d.text, 6) + fin(0, 'Прикрепить файл, фото или видео', '');
+    return h + '<button data-a="sendTask" data-busy' + dis() + '>Отправить</button><button class="ghost sm" data-a="tab" data-id="dz">← К заданиям</button>';
+  },
+  rit: function () {
+    var r = S.r, m = S.rk === 'morning', d = (r.my && r.my.data) || {}, h = nav();
+    if (r.is_member && r.week) h += '<div class="tag" style="border:1px solid var(--gold);background:var(--hot);color:var(--goldt)">Неделя ' + r.week + ' · ' + SCOPE[r.scope] + '</div>';
+    h += '<h1>' + (m ? 'Утренний ритуал' : 'Вечерний ритуал') + '</h1><p class="muted small">' + (m ? 'Созвонись со своим бади с 06:00 до 08:59 по времени Астаны и отправь отчёт.' : 'Отчёт за день. Отправь с 20:00 до 22:59 по времени Астаны.') + '</p>';
+    if (r.is_member && !r.started) h += '<div class="card muted small">Ритуалы начнутся после старта КП.</div>';
+    else if (r.is_member) {
+      if (m) r.buddies.forEach(function (x) { h += '<div class="card"><div class="between"><div><div class="xs muted">Твой бади</div><div class="b">' + esc(x.name) + '</div><div class="small muted">' + phone(x.phone) + '</div></div><a class="btn line sm" style="flex:none" href="tel:+' + esc(x.phone) + '">Позвонить</a></div></div>'; });
+      if (r.my) h += '<p class="small muted">Отправлено в ' + tm(r.my.submitted_at) + '</p>';
+      if (m) h += '<label class="chk"><input id="r_called" type="checkbox"' + (d.called ? ' checked' : '') + '> Созвонился с бади</label>' + area('r_text', 'Отчёт', d.text, 3);
+      else h += EVE.map(function (e) { return area('r_' + e[0], e[1], d[e[0]], e[2]); }).join('') + '<label class="chk"><input id="r_match" type="checkbox"' + (d.match ? ' checked' : '') + '> Сжигание спички</label>';
+      h += '<button data-a="sendRit" data-busy' + dis() + '>Отправить отчёт</button>';
+    }
+    h += '<h2>Сегодня</h2>';
+    if (!r.today.length) h += '<p class="muted small">Пока никого.</p>';
+    r.today.forEach(function (x) { h += '<div class="card"><div class="between"><button class="ghost sm" style="flex:1;justify-content:flex-start" data-a="openMember" data-id="' + x.user_id + '">' + esc(x.name) + '</button><div style="flex:none;min-width:52px;text-align:right">' + tm(x.at) + '</div></div></div>'; });
+    return h + back();
+  },
+  groups: function () {
+    var g = S.g, h = nav() + '<h1>Малые группы</h1>';
+    if (!g.is_staff && !g.enabled) return h + back();
+    if (g.enabled && g.deadline) h += '<p class="small muted">Сформироваться до: ' + dt(g.deadline) + '</p>';
+    if (g.is_staff) h += '<div class="card hot">' + (g.enabled ? '<div class="small">Малые группы введены. Участники видят этот раздел. Без группы: ' + g.no_group + '</div>' : '<div class="small muted">Пока кнопка не нажата, участники этот раздел не видят. Группы можно собрать заранее.</div>') +
+      inp('g_dl', 'Срок формирования (время Астаны)', toInput(g.deadline), 'datetime-local') + '<button data-a="gEnable"' + dis() + '>' + (g.enabled ? 'Изменить срок' : 'Ввести малые группы') + '</button></div>';
+    if (!g.groups.length) h += '<p class="muted small">Групп пока нет.</p>';
+    g.groups.forEach(function (x) {
+      var mine = g.my_group === x.id;
+      h += '<div class="card' + (mine ? ' hot' : '') + '"><div class="between"><div class="logo" style="font-size:19px;letter-spacing:1px">' + esc(x.title) + '</div><div class="small muted" style="flex:none">' + x.count + (x.capacity ? ' из ' + x.capacity : '') + ' чел.</div></div>';
+      x.staff.forEach(function (s) { h += '<div class="kv"><span>' + (ROLE[s.role] || 'Старший') + '</span><span>' + esc(s.name) + (g.can_assign ? ' <a href="#" data-a="gStaffOff" data-id="' + x.id + '" data-x="' + s.user_id + '">убрать</a>' : '') + '</span></div>'; });
+      h += '<div class="small muted">' + (x.members.length ? 'Участники: ' + x.members.map(esc).join(', ') : 'Участников пока нет') + '</div>';
+      if (g.can_assign && g.staff_options.length) h += '<div class="row"><select id="gs_' + x.id + '">' + g.staff_options.map(function (o) { return '<option value="' + o.user_id + '">' + esc(o.name) + ' — ' + ROLE[o.role].toLowerCase() + '</option>'; }).join('') + '</select><button class="ghost sm" style="flex:none" data-a="gStaff" data-id="' + x.id + '">Назначить</button></div>';
+      x.requests.forEach(function (q) { h += '<div class="card"><div class="b">' + esc(q.name) + '</div><div class="row"><button class="sm" data-a="gAns" data-id="' + q.id + '" data-x="1">Принять</button><button class="ghost sm" data-a="gAns" data-id="' + q.id + '" data-x="0">Отклонить</button></div></div>'; });
+      if (!g.is_staff) h += mine ? '<div class="small" style="color:var(--goldt)">Ваша группа</div>' : g.my_group ? '' : g.my_request === x.id ? '<div class="small" style="color:var(--goldt)">Заявка отправлена</div>' : g.my_request ? '' : '<button class="line sm" data-a="gReq" data-id="' + x.id + '">Подать заявку</button>';
+      h += '</div>';
+    });
+    if (g.is_staff) h += '<h2>Новая группа</h2><div class="card">' + inp('ng_title', 'Название', '') + inp('ng_cap', 'Сколько человек в группе (можно пусто)', '', 'number') + '<button data-a="saveGroup"' + dis() + '>Создать группу</button></div>';
+    return h + back();
+  },
+  people: function () {
+    var h = nav() + '<h1>Участники КП</h1>';
+    if (!S.people.length) h += '<p class="muted small">Пока никого.</p>';
+    S.people.forEach(function (x) { h += '<div class="card"><div class="b">' + esc(x.name) + '</div><div class="small muted">Бади: ' + (x.buddies ? esc(x.buddies) : 'нет') + '</div><button class="line sm" data-a="openMember" data-id="' + x.user_id + '">Открыть задания</button></div>'; });
+    return h + back();
+  },
+  member: function () {
+    var m = S.m, h = nav() + '<h1>' + esc(m.name) + '</h1><p class="small muted">' + phone(m.phone) + '</p>';
+    m.tasks.forEach(function (t) {
+      h += '<div class="card"><div class="b">' + esc(t.title) + '</div>';
+      if (!t.submitted_at) { h += '<div class="small muted">—</div></div>'; return; }
+      h += '<div class="small muted">' + dt(t.submitted_at) + (t.late ? ' · <span style="color:#FFB4A8">после срока</span>' : '') + (t.edits ? ' · <span style="color:#FFB4A8">заменено после срока: ' + t.edits + '</span>' : '') + '</div>';
+      var d = t.data || {};
+      if (t.kind === 'anketa') { ANK.forEach(function (a) { h += '<div class="kv"><span>' + a[1] + '</span><span>' + esc(d[a[0]]) + '</span></div>'; }); h += '<div class="kv"><span>Экстренный контакт</span><span>' + esc(d.em_name) + ', ' + esc(d.em_rel) + ', ' + esc(d.em_phone) + '</span></div>'; }
+      if (d.text) h += '<div class="pre small">' + esc(d.text) + '</div>';
+      (t.files || []).forEach(function (f) { h += fileView(f); });
+      h += '</div>';
+    });
+    if (m.rituals.length) { h += '<h2>Ритуалы</h2>'; m.rituals.forEach(function (r) { h += '<div class="card"><div class="between"><div class="b">' + (r.kind === 'morning' ? 'Утренний' : 'Вечерний') + ' · ' + day(r.day) + '</div><div style="flex:none">' + tm(r.submitted_at) + '</div></div>' + (r.edits ? '<div class="xs" style="color:#FFB4A8">заменено после окна: ' + r.edits + '</div>' : '') + ritData(r.kind, r.data) + '</div>'; }); }
+    return h + '<button class="ghost sm" data-a="backTo">← Назад</button>';
+  },
+  tr: function () {
+    var d = S.tr, CAT = { solo: 'Личная', joint: 'Совместная', team: 'Общекомандная' }, h = nav() + '<h1>Тренировки</h1>';
+    if (d.is_member) {
+      h += '<div class="card"><div class="kv"><span>Всего</span><span class="b">' + d.me.total + ' из ' + d.norm.total + '</span></div><div class="kv"><span>Совместных</span><span class="b">' + d.me.joint + ' из ' + d.norm.joint + '</span></div><div class="kv"><span>Общекомандных</span><span class="b">' + d.me.team + ' из ' + d.norm.team + '</span></div></div>';
+      if (!d.started) h += '<p class="muted small">Откроется после старта КП.</p>';
+      else if (!d.tg) h += '<p class="muted small">Канал тренировок в Telegram ещё не подключён. Напишите куратору.</p>';
+      else h += '<h2>Отметить тренировку</h2><div class="card"><div class="col"><label for="tr_cat">Категория</label><select id="tr_cat"><option value="solo">Личная</option><option value="joint">Совместная (с участником КП)</option><option value="team">Общекомандная</option></select></div>' +
+        inp('tr_at', 'Когда была тренировка', toInput(new Date().toISOString()), 'datetime-local') + inp('tr_note', 'Комментарий', '') + '<button data-a="trLink"' + dis() + '>Отправить фото или видео через Telegram</button>' +
+        '<div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте фото или видео одним сообщением. Без фото или видео тренировка не засчитается. Размер не ограничен. Видео снимайте в качестве 480p: весит меньше и отправляется быстрее. После отправки вернитесь сюда и обновите страницу.</div></div>';
+    }
+    if (d.warn && d.warn.length) h += '<div class="note"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Проверьте тренировки</div>' + d.warn.map(function (w) { return '<div class="small">' + esc(w.name) + ': ' + w.cnt + ' за ' + (w.days === 1 ? '1 день (' + day(w.from) + ')' : w.days + ' дн. (' + day(w.from) + ' – ' + day(w.to) + ')') + '</div>'; }).join('') + '<div class="xs muted">Отмечено больше тренировок, чем дней в этом отрезке. Лишнее можно снять в ленте ниже.</div></div>';
+    h += '<h2>Лента</h2>';
+    if (!d.feed.length) h += '<p class="muted small">Пока пусто.</p>';
+    d.feed.forEach(function (x) {
+      h += '<div class="card"><div class="between"><div class="b">' + esc(x.name) + '</div><div class="xs muted" style="flex:none">' + dt(x.at) + '</div></div><div class="xs" style="color:var(--goldt)">' + CAT[x.cat] + (x.tg ? ' · отправлено в Telegram' : '') + '</div>' + (x.note ? '<div class="small">' + esc(x.note) + '</div>' : '') + fileView(x.path) +
+        (d.is_staff ? '<button class="ghost sm" data-a="cancelTr" data-id="' + x.id + '"' + dis() + '>Снять</button>' : '') + '</div>';
+    });
+    return h + back();
+  },
+  rating: function () {
+    var d = S.rt, h = nav() + '<h1>Рейтинг</h1>', sg = function (n) { return (n > 0 ? '+' : '') + n; };
+    if (!d.rows.length) h += '<p class="muted small">Пока пусто.</p>';
+    if (d.rows.length) {
+      var inv = 0; d.rows.forEach(function (x) { inv += x.involved || 0; });
+      var dl = d.days_left, fin = dl == null ? '' : dl > 0 ? 'До финала осталось ' + dl + ' ' + plural(dl, 'день', 'дня', 'дней') : dl === 0 ? 'Финал сегодня' : 'Финал прошёл';
+      var goal = d.involve_goal, left = goal == null ? null : Math.max(0, goal - inv), pct = goal ? Math.min(100, Math.round(inv / goal * 100)) : 0;
+      if (dl != null && dl < 0 && dl >= -3) fin = 'Идёт тренинг: день ' + (1 - dl) + ' из 4'; else if (dl != null && dl < -3) fin = 'Тренинг завершён';
+      h += '<div style="display:flex;flex-direction:column;gap:8px">' + (fin ? '<div style="background:var(--gold);color:#0B0B0C;border-radius:12px;padding:12px 14px;text-align:center"><div style="font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:1px;text-transform:uppercase">' + fin + '</div><div style="font-size:13px;font-weight:600">Тренинг: ' + day(d.final_date) + ' – ' + day(d.final_end) + '</div></div>' : '') +
+        '<div style="background:var(--hot);border:1px solid var(--gold);border-radius:12px;padding:10px 14px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="small" style="color:var(--goldt);letter-spacing:1px;text-transform:uppercase">Вовлечение' + (goal == null ? ' всего' : '') + '</div><div class="logo" style="font-size:26px">' + inv + (goal == null ? '' : ' <span style="font-size:16px;color:var(--muted)">из ' + goal + '</span>') + '</div></div>' +
+        (goal ? '<div style="height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin:6px 0 4px"><div style="height:100%;width:' + pct + '%;background:var(--gold)"></div></div><div class="xs muted">' + (left > 0 ? 'До цели осталось: ' + left : 'Цель по вовлечению выполнена') + '</div>' : '') + '</div></div>';
+      var az = d.rows.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }), cell = 'style="padding:6px 0;text-align:center;border-left:1px solid var(--line);min-width:34px"';
+      h += '<h2>Тренировки и вовлечение</h2><div class="card" style="padding:0;overflow-x:auto;display:block"><table style="border-collapse:collapse;font-size:14px"><tr><td style="position:sticky;left:0;background:var(--card);min-width:96px"></td>' +
+        az.map(function (x) { return '<td data-a="openPoints" data-id="' + x.user_id + '" style="border-left:1px solid var(--line);vertical-align:bottom;padding:8px 0;min-width:34px;cursor:pointer"><div style="writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;max-height:130px;overflow:hidden;text-overflow:ellipsis;margin:0 auto;font-weight:600;font-size:13px">' + esc(x.name) + '</div></td>'; }).join('') + '</tr>' +
+        '<tr style="border-top:1px solid var(--line2)"><td style="position:sticky;left:0;background:var(--card);padding:6px 10px;font-weight:600">Тренировка</td>' + az.map(function (x) { return '<td ' + cell + '>' + (x.trainings ? '<b>' + x.trainings + '</b>' : '') + '</td>'; }).join('') + '</tr>' +
+        '<tr style="border-top:1px solid var(--line)"><td style="position:sticky;left:0;background:var(--card);padding:6px 10px;font-weight:600">Вовлечение</td>' + az.map(function (x) { return '<td ' + cell + '>' + (x.involved ? '<b>' + x.involved + '</b>' : '') + '</td>'; }).join('') + '</tr></table></div><h2>Топчики</h2>';
+      var top = d.rows.slice(0, 3), ord = top.length === 3 ? [1, 0, 2] : top.length === 2 ? [1, 0] : [0], PH = [96, 68, 46], PB = ['var(--gold)', '#8F7A33', '#4A4226'], PC = ['#0B0B0C', '#0B0B0C', 'var(--text)'];
+      h += '<div style="display:flex;align-items:flex-end;gap:8px;padding:8px 4px 0;border-bottom:1px solid var(--line2)">' + ord.map(function (k) {
+        var x = top[k];
+        return '<div data-a="openPoints" data-id="' + x.user_id + '" style="flex:1;min-width:0;text-align:center;cursor:pointer">' + (k === 0 ? '<div style="color:var(--goldt);font-size:20px;line-height:1">★</div>' : '') +
+          '<div class="small b" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name) + '</div><div class="logo" style="font-size:' + (k === 0 ? 26 : 20) + 'px">' + x.total + '</div>' +
+          '<div style="height:' + PH[k] + 'px;margin-top:6px;border-radius:10px 10px 0 0;background:' + PB[k] + ';color:' + PC[k] + ';display:flex;align-items:center;justify-content:center;font-weight:700;font-size:' + (k === 0 ? 30 : 22) + 'px">' + (k + 1) + '</div></div>';
+      }).join('') + '</div>';
+      var mp = 0, mn = 0; d.rows.forEach(function (x) { if (x.total > mp) mp = x.total; if (-x.total > mn) mn = -x.total; });
+      var span = (mp + mn) || 1, nw = Math.round(mn / span * 100), pw = 100 - nw;
+      h += '<div class="card" style="gap:14px">';
+      d.rows.forEach(function (x, i) {
+        var w = Math.max(x.total === 0 ? 0 : 2, Math.round(Math.abs(x.total) / span * 100));
+        h += '<div data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><div class="between"><div class="small b" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (i + 1) + '. ' + esc(x.name) + '</div><div class="b" style="flex:none;color:' + (x.total < 0 ? '#FFB4A8' : 'var(--goldt)') + '">' + x.total + '</div></div>' +
+          '<div style="display:flex;height:12px;margin:6px 0 4px;background:var(--bg);border-radius:6px;overflow:hidden">' +
+          '<div style="width:' + nw + '%;display:flex;justify-content:flex-end">' + (x.total < 0 ? '<div style="width:' + Math.min(100, Math.round(w / (nw || 1) * 100)) + '%;background:#C9564A;border-radius:6px 0 0 6px"></div>' : '') + '</div>' +
+          '<div style="width:' + pw + '%">' + (x.total > 0 ? '<div style="height:100%;width:' + Math.min(100, Math.round(w / (pw || 1) * 100)) + '%;background:var(--gold);border-radius:0 6px 6px 0"></div>' : '') + '</div></div>' +
+          '<div class="xs muted">Тренировок: ' + x.trainings + '/30 · совместных: ' + (x.joint || 0) + '/10 · общекомандных: ' + (x.team || 0) + '/4 · Вовлечение: ' + x.involved + '</div></div>';
+      });
+      h += '</div><div class="xs muted">Золотая полоса: плюс, красная: минус. Нажмите на участника, чтобы увидеть его историю.</div>';
+    }
+    if (d.is_staff && d.rows.length) {
+      var ak = d.kinds.filter(function (k) { return k.who === 'staff' && k.points > 0; }), gs = d.groups || [], mine = gs.filter(function (g) { return g.mine; })[0];
+      if (S.attG == null) S.attG = mine ? mine.id : '';
+      var list = d.rows.filter(function (x) { return !S.attG || x.group_id === S.attG; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+      if (ak.length) h += '<h2>Отметить присутствие</h2><div class="card"><div class="col"><label for="at_k">Событие</label><select id="at_k">' + ak.map(function (k) { return '<option value="' + k.id + '">' + esc(k.title) + ' (' + sg(k.points) + ')</option>'; }).join('') + '</select></div>' +
+        inp('at_d', 'Дата', d.today, 'date') + (gs.length ? '<div class="col"><label for="at_g">Малая группа</label><select id="at_g"><option value="">Все участники</option>' + gs.map(function (g) { return '<option value="' + g.id + '"' + (S.attG === g.id ? ' selected' : '') + '>' + esc(g.title) + (g.mine ? ' (моя)' : '') + '</option>'; }).join('') + '</select></div>' : '') +
+        '<div class="xs muted">Отметьте тех, кто был.</div>' + (list.length ? list.map(function (x) { return '<label class="chk"><input id="at_' + x.user_id + '" data-att="' + x.user_id + '" type="checkbox"> ' + esc(x.name) + '</label>'; }).join('') : '<div class="small muted">В этой группе пока никого.</div>') +
+        '<div class="row"><button class="ghost sm" data-a="attAll">Отметить всех</button></div>' + inp('at_n', 'Комментарий', '') + '<button data-a="attSend"' + dis() + '>Начислить отмеченным</button><div class="xs muted">Одному участнику это событие начисляется один раз за день.</div></div>';
+    }
+    if (d.kinds.length) {
+      h += '<h2>Внести баллы</h2><div class="card">';
+      if (d.is_staff) h += '<div class="col"><label for="pu">Участник</label><select id="pu">' + d.rows.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).map(function (x) { return '<option value="' + x.user_id + '">' + esc(x.name) + '</option>'; }).join('') + '</select></div>';
+      h += '<div class="col"><label for="pk">Событие</label><select id="pk">' + d.kinds.map(function (k) { return '<option value="' + k.id + '">' + esc(k.title) + ' (' + sg(k.points) + ')</option>'; }).join('') + '</select></div>' +
+        inp('pd', 'Дата', d.today, 'date') + inp('pn', 'Комментарий', '') + '<div class="xs muted">Тренировки отмечаются в разделе «Трен.».</div><button data-a="addPoint"' + dis() + '>Внести</button></div>';
+    }
+    if (d.price && d.price.length) {
+      var WHO = { auto: 'Сайт начисляет сам', self: 'Участник вносит сам', staff: 'Ставят старшие' };
+      h += '<h2>Как считаются баллы</h2>';
+      ['auto', 'self', 'staff'].forEach(function (w) {
+        var l = d.price.filter(function (k) { return k.who === w; }); if (!l.length) return;
+        h += '<div class="card"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt)">' + WHO[w] + '</div>' + l.map(function (k) { return '<div class="kv"><span>' + esc(k.title) + (/^training/.test(k.code || '') ? ' <span class="xs muted">(раздел «Трен.»)</span>' : '') + '</span><span class="b" style="flex:none;color:' + (k.points < 0 ? '#FFB4A8' : 'var(--goldt)') + '">' + sg(k.points) + '</span></div>'; }).join('') + '</div>';
+      });
+      h += '<div class="xs muted">Тренировка: личная 5; совместная 5 + 2 = 7; общекомандная 5 + 2 + 2 = 9. Менять баллы могут только куратор и организатор.</div>';
+    }
+    if (d.can_setup) h += '<button class="ghost sm" data-a="openKinds">Настроить баллы</button>';
+    return h + back();
+  },
+  points: function () {
+    var d = S.ph, st = S.rt && S.rt.is_staff, h = nav() + '<h1>' + esc(d.name) + '</h1><div class="logo" style="font-size:30px">' + d.total + ' <span class="small muted" style="font-family:Inter,sans-serif;letter-spacing:0">баллов</span></div>';
+    if (!d.items.length) h += '<p class="muted small">Начислений пока нет.</p>';
+    d.items.forEach(function (x) {
+      h += '<div class="card"' + (x.cancelled ? ' style="opacity:.5"' : '') + '><div class="between"><div class="b">' + esc(x.title) + '</div><div class="b" style="flex:none;color:' + (x.points < 0 ? '#FFB4A8' : 'var(--goldt)') + '">' + (x.points > 0 ? '+' : '') + x.points + '</div></div>' +
+        '<div class="xs muted">' + day(x.day) + (x.source === 'auto' ? ' · сайт' : x.source === 'self' ? ' · внёс сам' : ' · внёс ' + esc(x.by || 'старший')) + (x.cancelled ? ' · снято' : '') + '</div>' +
+        (x.note ? '<div class="small">' + esc(x.note) + '</div>' : '') + (st && !x.cancelled ? '<button class="ghost sm" data-a="cancelPoint" data-id="' + x.id + '">Снять</button>' : '') + '</div>';
+    });
+    return h + '<button class="ghost sm" data-a="tab" data-id="rating">← Рейтинг</button>';
+  },
+  pkinds: function () {
+    var W = { auto: 'начисляет сайт', self: 'вносит участник', staff: 'вносят старшие' }, h = nav() + '<h1>Баллы</h1><p class="small muted">Новая цена действует на будущие начисления, прежние не пересчитываются.</p>';
+    S.pkinds.forEach(function (k) {
+      h += '<div class="card"' + (k.active ? '' : ' style="opacity:.55"') + '><div class="b">' + esc(k.title) + '</div><div class="xs muted">' + W[k.who] + (k.active ? '' : ' · отключено') + '</div>' +
+        '<div class="row"><input id="kp_' + k.id + '" type="number" value="' + k.points + '" style="flex:1"><button class="sm" style="flex:none" data-a="saveKind" data-id="' + k.id + '">Сохранить</button></div>' +
+        '<button class="ghost sm" data-a="saveKind" data-id="' + k.id + '" data-x="' + (k.active ? '0' : '1') + '">' + (k.active ? 'Отключить' : 'Включить') + '</button></div>';
+    });
+    h += '<h2>Новое событие</h2><div class="card">' + inp('nk_title', 'Название', '') + inp('nk_points', 'Баллы (штраф со знаком минус)', '', 'number') +
+      '<div class="col"><label for="nk_who">Кто вносит</label><select id="nk_who"><option value="self">Участник сам</option><option value="staff">Только старшие</option></select></div><button data-a="addKind"' + dis() + '>Добавить</button></div>';
+    return h + '<button class="ghost sm" data-a="tab" data-id="rating">← Рейтинг</button>';
+  },
+  rep: function () {
+    var d = S.rep, h = nav() + '<h1>Цена слова</h1><p class="small muted">Цена слова: 100 берпи и 2 минуты с кирпичом, каждый выполняет лично.</p>';
+    var ST = { submitted: 'Отправлено', accepted: 'Принято', redo: 'Есть нарушения. Переделайте и загрузите заново', closed: 'Есть нарушения' };
+    if (!d.mine.length) h += '<p class="muted small">Пусто.</p>';
+    d.mine.forEach(function (q) {
+      h += '<div class="card' + (q.status === 'due' || q.status === 'redo' ? ' hot' : '') + '"><div class="logo" style="font-size:20px">Цена слова №' + q.num + '</div>';
+      if (ST[q.status]) h += '<div class="small">' + ST[q.status] + (q.submitted_at ? ' · ' + dt(q.submitted_at) : '') + '</div>';
+      if (q.brick) h += '<div class="xs muted">С кирпичом</div>' + fileView(q.brick);
+      if (q.burpee) h += '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
+      if (q.can && q.tg) h += '<button data-a="tgLink" data-id="' + q.id + '" data-x="brick"' + dis() + '>' + (q.brick ? 'Заменить видео с кирпичом' : 'Отправить видео с кирпичом, 2 минуты') + '</button><button data-a="tgLink" data-id="' + q.id + '" data-x="burpee"' + dis() + '>' + (q.burpee ? 'Заменить видео берпи' : 'Отправить видео: 100 берпи') + '</button><div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте видео одним сообщением. Одно непрерывное видео: без монтажа, склеек, обрезок и выхода из кадра. Размер не ограничен. Снимайте в качестве 480p: видео весит меньше и отправляется быстрее. Отправлять нужно оба видео, каждое своей кнопкой. После отправки вернитесь сюда и обновите страницу.</div>';
+      else if (q.can) h += '<label class="file"><input id="rb_' + q.id + '" data-f="Видео с кирпичом, 2 минуты" type="file" accept="video/*"><span>Видео с кирпичом, 2 минуты</span></label><div class="xs muted">Одно непрерывное видео: без монтажа, склеек и обрезок.</div><label class="file"><input id="rp_' + q.id + '" data-f="Видео: 100 берпи" type="file" accept="video/*"><span>Видео: 100 берпи</span></label><div class="xs muted">Одно непрерывное видео от первого берпи до последнего: без монтажа, склеек, обрезок и выхода из кадра.</div><div class="xs muted">Каждое видео не больше 50 МБ</div><button data-a="sendRep" data-id="' + q.id + '"' + dis() + '>Отправить</button>';
+      h += '</div>';
+    });
+    if (d.all.length) {
+      h += '<h2>Цена слова участников</h2>';
+      d.all.forEach(function (q) { h += '<div class="card"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">цена слова №' + q.num + '</div></div><div class="xs muted">' + dt(q.submitted_at) + '</div>' + fileView(q.brick) + fileView(q.burpee) + '</div>'; });
+    }
+    return h + back();
+  },
+  fails: function () {
+    var f = S.f, h = nav() + '<div class="between"><h1>Цена слова</h1>' + (f.new ? '<span class="tag" style="background:var(--gold);color:#111;font-weight:600;align-self:center">' + f.new + ' новых</span>' : '') + '</div>';
+    if (!f.fails.length) h += '<p class="muted small">Пока пусто.</p>';
+    f.fails.forEach(function (x) {
+      var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : x.kind === 'leave' ? 'Участник выбыл' : x.kind === 'report' ? '«Цена слова» не сдана' : x.kind === 'violation' ? 'Нарушения в «Цене слова»' : 'ДЗ · ' + esc(x.task);
+      var RS = { due: 'не сдал', submitted: 'ждёт проверки', accepted: 'принят', redo: 'есть нарушения, пересдаёт', closed: 'есть нарушения' }, reps = '';
+      (x.reports || []).forEach(function (q) {
+        reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · по ней новая «Цена слова»' : '') + '</div></div>';
+        if (q.submitted_at) reps += '<div class="xs muted">Отправлено: ' + dt(q.submitted_at) + '</div><div class="xs muted">С кирпичом</div>' + fileView(q.brick) + '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
+        if (q.status === 'submitted') reps += '<div class="row"><button class="sm" data-a="chk" data-id="' + q.id + '" data-x="1">Принял</button><button class="ghost sm" data-a="chk" data-id="' + q.id + '" data-x="0">Есть нарушения</button></div>';
+        reps += '</div>';
+      });
+      h += '<div class="card' + (x.mine ? '' : ' hot') + '">' + (x.num ? '<div class="logo" style="font-size:20px">Цена слова №' + x.num + '</div>' : '') + '<div class="xs muted">' + what + (x.day ? ' · ' + day(x.day) : '') + ' · неделя ' + x.week + '</div><div class="kv"><span>У кого</span><span class="b">' + esc(x.whose) + '</span></div><div class="xs muted" style="margin-top:4px">Из-за кого</div>' + (x.culprits || []).map(function (c) { return '<div class="between"><div class="b">' + esc(c.name) + '</div><div class="small muted" style="text-align:right">' + esc(c.detail || '') + '</div></div>'; }).join('') +
+        (x.mine ? '' : '<button class="sm" data-a="ack" data-id="' + x.id + '">Принял</button>') + (x.acks ? '<div class="xs ok">Приняли: ' + esc(x.acks) + '</div>' : '') + (x.due && (x.reports || []).length ? '<div class="kv"><span>Видео сдать до</span><span class="b">' + dt(new Date(Date.parse(x.due) - 60000).toISOString()) + '</span></div>' : '') + (reps ? '<div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt);margin-top:6px">Видео участников</div>' + reps : '') + '</div>';
+    });
+    return h + back();
+  }
+};
+
+function updAmount() { var p = prog(), e = document.getElementById('amt'); if (!p || !e) return; e.textContent = money(p.repeat_auto || checked('repeat') ? Math.round(p.price * 50) / 100 : p.price); }
+function tick() {
+  function z(n) { return (n < 10 ? '0' : '') + n; }
+  var cds = document.querySelectorAll('.cd'), i, c, left;
+  for (i = 0; i < cds.length; i++) { c = cds[i]; left = Math.floor((Date.parse(c.getAttribute('data-t')) - Date.now()) / 1000); c.textContent = left <= 0 ? 'время вышло' : z(Math.floor(left / 3600)) + ':' + z(Math.floor(left % 3600 / 60)) + ':' + z(left % 60); }
+  var e = document.getElementById('timer'); if (!e) return;
+  var ms = Date.parse(e.getAttribute('data-t')) - Date.now();
+  if (ms <= 0) { if (!S.busy) go('buddy'); return; }
+  var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  e.innerHTML = '<div><b>' + z(d) + '</b><i>дней</i></div><div><b>' + z(h) + '</b><i>часов</i></div><div><b>' + z(m) + '</b><i>минут</i></div><div><b>' + z(ss) + '</b><i>секунд</i></div>';
+}
+function render() {
+  var keep = {}, keepChk = {};
+  if (S.err) {
+    Array.prototype.forEach.call(document.querySelectorAll('#app input[id], #app textarea[id], #app select[id]'), function (e) {
+      if (e.type === 'file' || e.type === 'password') return;
+      if (e.type === 'checkbox') keepChk[e.id] = e.checked; else keep[e.id] = e.value;
+    });
+  }
+  document.getElementById('app').innerHTML = (V[S.view] || V.login)();
+  for (var k in keep) { var e = document.getElementById(k); if (e) e.value = keep[k]; }
+  for (var c in keepChk) { var x = document.getElementById(c); if (x) x.checked = keepChk[c]; }
+  updAmount(); tick();
+}
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-a]'); if (!b || b.disabled) return;
+  if (b.tagName === 'A') ev.preventDefault();
+  var f = A[b.getAttribute('data-a')]; if (f) f(b.getAttribute('data-id'), b.getAttribute('data-x'));
+});
+var SW = null;
+document.addEventListener('touchstart', function (ev) {
+  var t = ev.touches[0], el = ev.target;
+  SW = (ev.touches.length === 1 && !(el.closest && el.closest('input,textarea,select,video'))) ? { x: t.clientX, y: t.clientY } : null;
+}, { passive: true });
+document.addEventListener('touchend', function (ev) {
+  if (!SW || !document.querySelector('.mbtn')) { SW = null; return; }
+  var t = ev.changedTouches[0], dx = t.clientX - SW.x, dy = t.clientY - SW.y; SW = null;
+  if (Math.abs(dx) < 70 || Math.abs(dy) > 50) return;
+  if (dx > 0 && !S.menu) { S.menu = true; render(); }
+  else if (dx < 0 && S.menu) { S.menu = false; render(); }
+}, { passive: true });
+document.addEventListener('change', function (ev) {
+  var t = ev.target;
+  if (t.id === 'repeat') updAmount();
+  if (t.id === 'at_g') { S.attG = t.value; render(); }
+  if (t.type === 'file') { var f = t.files[0], n = t.parentNode.querySelector('span'); if (n) n.textContent = t.files.length > 1 ? 'Выбрано файлов: ' + t.files.length : f ? 'Выбрано: ' + f.name : t.getAttribute('data-f'); }
+});
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
+setInterval(tick, 1000);
+
+(async function () {
+  S.token = load('kap_token');
+  if (S.token) { try { await refresh(); S.view = start(); } catch (e) { S.token = null; S.view = 'login'; } }
+  render();
+})();
+</script>
+</body>
+</html>
