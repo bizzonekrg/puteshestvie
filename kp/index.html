@@ -554,9 +554,9 @@ var V = {
   },
   groups: function () {
     var g = S.g, h = nav() + '<h1>Малые группы</h1>';
-    if (!g.is_staff && !g.enabled) return h + back();
+    if (!g.is_staff && !g.enabled && !g.my_group) return h + back();
     if (g.enabled && g.deadline) h += '<p class="small muted">Сформироваться до: ' + dt(g.deadline) + '</p>';
-    if (g.is_staff) h += '<div class="card hot">' + (g.enabled ? '<div class="small">Малые группы введены. Участники видят этот раздел. Без группы: ' + g.no_group + '</div>' : '<div class="small muted">Пока кнопка не нажата, участники этот раздел не видят. Группы можно собрать заранее.</div>') +
+    if (g.is_staff) h += '<div class="card hot">' + (g.enabled ? '<div class="small">Малые группы введены. Участники видят этот раздел. Без группы: ' + g.no_group + '</div>' : '<div class="small muted">Пока кнопка не нажата, раздел видят только те, кого вы сами назначили в группу. Кнопка открывает участникам подачу заявок и ставит срок.</div>') +
       inp('g_dl', 'Срок формирования (время Астаны)', toInput(g.deadline), 'datetime-local') + '<button data-a="gEnable"' + dis() + '>' + (g.enabled ? 'Изменить срок' : 'Ввести малые группы') + '</button></div>';
     if (!g.groups.length) h += '<p class="muted small">Групп пока нет.</p>';
     g.groups.forEach(function (x) {
@@ -566,7 +566,7 @@ var V = {
       h += '<div class="small muted">' + (x.members.length ? 'Участники: ' + x.members.map(esc).join(', ') : 'Участников пока нет') + '</div>';
       if (g.can_assign && g.staff_options.length) h += '<div class="row"><select id="gs_' + x.id + '">' + g.staff_options.map(function (o) { return '<option value="' + o.user_id + '">' + esc(o.name) + ' — ' + ROLE[o.role].toLowerCase() + '</option>'; }).join('') + '</select><button class="ghost sm" style="flex:none" data-a="gStaff" data-id="' + x.id + '">Назначить</button></div>';
       x.requests.forEach(function (q) { h += '<div class="card"><div class="b">' + esc(q.name) + '</div><div class="row"><button class="sm" data-a="gAns" data-id="' + q.id + '" data-x="1">Принять</button><button class="ghost sm" data-a="gAns" data-id="' + q.id + '" data-x="0">Отклонить</button></div></div>'; });
-      if (!g.is_staff) h += mine ? '<div class="small" style="color:var(--goldt)">Ваша группа</div>' : g.my_group ? '' : g.my_request === x.id ? '<div class="small" style="color:var(--goldt)">Заявка отправлена</div>' : g.my_request ? '' : '<button class="line sm" data-a="gReq" data-id="' + x.id + '">Подать заявку</button>';
+      if (!g.is_staff) h += mine ? '<div class="small" style="color:var(--goldt)">Ваша группа</div>' : (g.my_group || !g.enabled) ? '' : g.my_request === x.id ? '<div class="small" style="color:var(--goldt)">Заявка отправлена</div>' : g.my_request ? '' : '<button class="line sm" data-a="gReq" data-id="' + x.id + '">Подать заявку</button>';
       h += '</div>';
     });
     if (g.is_staff) h += '<h2>Новая группа</h2><div class="card">' + inp('ng_title', 'Название', '') + inp('ng_cap', 'Сколько человек в группе (можно пусто)', '', 'number') + '<button data-a="saveGroup"' + dis() + '>Создать группу</button></div>';
@@ -1162,6 +1162,21 @@ V.profile = function () {
       vsection('История баллов', '<div class="card v3">' + (items.map(function (x) { return vitem(x.points > 0 ? 'check' : 'shield', esc(x.title), day(x.day) + (x.note ? ' · ' + esc(x.note) : ''), (x.cancelled ? tag('Снято', 'red') + ' ' : '') + '<span class="num ' + (x.cancelled ? 'muted' : x.points > 0 ? 'pos' : 'neg') + '">' + sgn(x.points) + '</span>', x.points > 0 && !x.cancelled); }).join('') || '<div class="empty">Начислений пока нет</div>') + '</div>')
       : vsection('Разделы', '<div class="card v3">' + vitem('settings', 'Управление', 'Заявки, оплаты, бади, настройки КП', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="admin"')) + vitem('book', 'Регламент', 'Справочник баллов', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="rules"')) + '</div>'));
 };
+/* ---- малые группы: состав и названия ведут старшие ---- */
+var V_groups0 = V.groups;
+V.groups = function () {
+  var g = S.g, h = V_groups0(); if (!g || !g.can_move) return h;
+  var nm = {}; (g.groups || []).forEach(function (x) { nm[x.id] = x.title; });
+  var b = '';
+  if ((g.groups || []).length) {
+    b += '<h2>Состав групп</h2><div class="card">' + ((g.people || []).length ? '<div class="col"><label for="gm_u">Участник</label><select id="gm_u">' + g.people.map(function (m) { return '<option value="' + m.user_id + '">' + esc(m.name) + ' · ' + esc(m.group_id ? nm[m.group_id] || '' : 'без группы') + '</option>'; }).join('') + '</select></div><div class="col"><label for="gm_g">В какую группу</label><select id="gm_g">' + g.groups.map(function (x) { return '<option value="' + x.id + '">' + esc(x.title) + '</option>'; }).join('') + '<option value="">Без группы</option></select></div><button data-a="gMove" data-busy' + dis() + '>Переместить</button>' : '<div class="small muted">Участников в КП пока нет.</div>') + '</div>';
+    b += '<h2>Переименовать группу</h2><div class="card"><div class="col"><label for="gr_g">Группа</label><select id="gr_g">' + g.groups.map(function (x) { return '<option value="' + x.id + '">' + esc(x.title) + '</option>'; }).join('') + '</select></div>' + inp('gr_t', 'Новое название', '') + '<button class="ghost" data-a="gRename"' + dis() + '>Переименовать</button></div>';
+  }
+  return h + b;
+};
+A.gMove = function () { return run(async function () { await rpc('kap_group_member_set', P({ p_user: val('gm_u'), p_group: val('gm_g') || null })); await L.groups(); S.info = 'Сохранено'; }); };
+A.gRename = function () { return run(async function () { var id = val('gr_g'), cap = null; (S.g.groups || []).forEach(function (x) { if (x.id === id) cap = x.capacity; }); await rpc('kap_group_save', P({ p_group: id, p_title: val('gr_t'), p_capacity: cap })); await L.groups(); S.info = 'Группа переименована'; }); };
+
 /* заголовки старых экранов в стиле V3 */
 ['rit', 'task', 'tedit', 'tr', 'rep', 'fails', 'groups', 'buddy', 'people', 'member', 'points', 'pkinds', 'panel'].forEach(function (k) {
   var f = V[k]; if (!f) return;
