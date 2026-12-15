@@ -849,7 +849,7 @@ function ritHintLine(k) {
   else if (!m.no.length && !m.late.length) t = tag('все сдали вовремя', 'green');
   else t = tag((r.w_closed ? 'не сдали: ' : 'ещё не сдали: ') + m.no.length + ' из ' + m.all, m.no.length ? (r.w_closed ? 'red' : 'amber') : 'green');
   var sub = !r.started || !r.w_open ? '' : (m.no.length ? '<div class="small" style="margin-top:4px">' + (r.w_closed ? 'Не сдали: ' : 'Ждём: ') + ritNames(m.no) + '</div>' : '') + (m.late.length ? '<div class="small" style="margin-top:4px">После окна: ' + ritNames(m.late) + '</div>' : '');
-  return '<div class="item wrap"><div class="iwrap">' + I(k === 'morning' ? 'sun' : 'moon') + '</div><div class="spacer"><h3>' + ttl + ' · ' + (k === 'morning' ? '06:00 – 08:59' : '20:00 – 22:59') + '</h3>' + sub + '</div>' + t + '</div>';
+  return '<div class="item wrap"><div class="iwrap">' + I(k === 'morning' ? 'sun' : 'moon') + '</div><div class="spacer"><h3>' + ttl + ' · ' + (k === 'morning' ? '06:00 – 08:59' : '20:00 – 22:59') + '</h3><div style="margin-top:6px">' + t + '</div>' + sub + '</div></div>';
 }
 function ritOffCard() {
   var r = S.rs && S.rs.morning; if (!r || !r.started) return '';
