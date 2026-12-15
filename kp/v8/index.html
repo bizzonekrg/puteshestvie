@@ -116,6 +116,12 @@ tr.me .ratebar i{background:#51c995}
 .card.obd .ring{width:86px;height:86px;flex:none}
 .card.obd .ring b{font-size:18px}
 .vtabs .tab[disabled]{opacity:.6}
+.viewsw{display:flex;gap:4px;margin:10px 16px 0;padding:4px;background:#171a20;border:1px solid var(--line);border-radius:14px;max-width:420px}
+.viewsw button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px 10px;border-radius:11px;background:transparent;color:var(--muted);font-weight:700;font-size:13px;transition:background .25s,color .25s}
+.viewsw button svg{width:16px;height:16px}
+.viewsw button.on{background:var(--accent);color:#fff}
+.pvnote{margin:8px 16px 0;padding:8px 12px;border-radius:11px;background:#2a2320;color:#f1bd73;font-size:12px;max-width:640px}
+@media(min-width:900px){.viewsw,.pvnote{margin-left:28px}}
 </style>
 </head>
 <body>
@@ -1552,8 +1558,8 @@ function taskCard(t) {
 }
 function nextEv(kind) { var r = null, now = Date.parse(S.pl.now); S.pl.events.forEach(function (e) { if (e.kind === kind && e.starts_at && Date.parse(e.starts_at) >= now - 86400000 && !r) r = e; }); return r; }
 function evTop(title, e, fixed) {
-  var when = fixed || (e && e.starts_at ? dt(e.starts_at) : null), days = e && e.starts_at ? Math.ceil((Date.parse(e.starts_at) - Date.parse(S.pl.now)) / 86400000) : null;
-  return '<div class="card v3 metric"><div class="iwrap">' + I('calendar') + '</div><div><span class="small">' + title + '</span><div class="b" style="margin-top:4px">' + (when ? esc(when) : 'Дата уточняется') + '</div><div class="small">' + (e && e.prelim ? 'Предварительно' : when ? 'Подтверждено' : 'В КП не задана') + (days != null && days >= 0 ? ' · через ' + days + ' ' + plural(days, 'день', 'дня', 'дней') : '') + '</div></div></div>';
+  var when = fixed || (e && e.starts_at ? dtd(e.starts_at) + (e.ends_at ? ' – ' + dtd(e.ends_at) : '') : null), days = e && e.starts_at ? Math.ceil((Date.parse(e.starts_at) - Date.parse(S.pl.now)) / 86400000) : null;
+  return '<div class="card v3 metric"><div class="iwrap">' + I('calendar') + '</div><div><span class="small">' + title + '</span><div class="b" style="margin-top:4px">' + (when || 'Дата уточняется') + '</div><div class="small">' + (e && e.prelim ? 'Предварительно' : when ? 'Подтверждено' : 'В КП не задана') + (days != null && days >= 0 ? ' · через ' + days + ' ' + plural(days, 'день', 'дня', 'дней') : '') + '</div></div></div>';
 }
 V.plan = function () {
   var p = S.pl; if (!p) return vhead('План', 'Не удалось загрузить данные. Обновите страницу.');
@@ -1574,7 +1580,7 @@ V.plan = function () {
   p.events.forEach(function (e) { ev.push({ at: e.starts_at, end: e.ends_at, t: e.title, k: EK[e.kind], pre: e.prelim, note: e.note, id: e.id }); });
   ev.sort(function (a, b2) { return (a.at ? Date.parse(a.at) : 9e15) - (b2.at ? Date.parse(b2.at) : 9e15); });
   var now = Date.parse(p.now), up = ev.filter(function (e) { return !e.at || Date.parse(e.end || e.at) >= now - 86400000; }), past = ev.filter(function (e) { return e.at && Date.parse(e.end || e.at) < now - 86400000; });
-  function row(e) { return '<div class="item wrap"><div class="iwrap">' + I('calendar') + '</div><div class="spacer"><h3>' + esc(e.t) + '</h3><div class="small">' + (e.at ? (e.d ? day(String(e.at).slice(0, 10)) : dt(e.at)) + (e.end ? ' – ' + dt(e.end) : '') : 'Дата уточняется') + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + tag(esc(e.k)) + (e.pre ? tag('Предварительно') : '') + (e.id && p.can_event ? vbtn('Убрать', 'evDel', 'ghost sm', '', ' data-id="' + e.id + '"') : '') + (e.task ? vbtn('Открыть', 'taskOpen', 'ghost sm', '', ' data-id="' + e.task + '"') : '') + '</div>'; }
+  function row(e) { return '<div class="item wrap"><div class="iwrap">' + I('calendar') + '</div><div class="spacer"><h3>' + esc(e.t) + '</h3><div class="small">' + (e.at ? (e.d ? day(String(e.at).slice(0, 10)) : e.id ? dtd(e.at) : dt(e.at)) + (e.end ? ' – ' + dtd(e.end) : '') : 'Дата уточняется') + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + tag(esc(e.k)) + (e.pre ? tag('Предварительно') : '') + (e.id && p.can_event ? vbtn('Убрать', 'evDel', 'ghost sm', '', ' data-id="' + e.id + '"') : '') + (e.task ? vbtn('Открыть', 'taskOpen', 'ghost sm', '', ' data-id="' + e.task + '"') : '') + '</div>'; }
   h += vsection('Предстоящее', '<div class="card v3">' + (up.map(row).join('') || '<div class="empty">Предстоящих событий нет</div>') + '</div>');
   if (past.length) h += vsection('Прошедшее', '<div class="card v3">' + past.reverse().map(row).join('') + '</div>');
   return h + '<p class="small muted" style="margin-top:14px">Сроки заданий и поручений подтягиваются сами. Мероприятия добавляют куратор и организатор. Время Астаны.</p>';
@@ -1612,6 +1618,76 @@ A.evNew = function () {
 };
 A.evSave = function () { return run(async function () { await rpc('kap_event_save', P({ p_event: null, p_title: val('ev_t'), p_kind: val('ev_k'), p_start: fromInput(val('ev_s')), p_end: fromInput(val('ev_e')), p_prelim: document.getElementById('ev_p').checked, p_note: val('ev_n'), p_cancel: false })); S.modal = null; await L.plan(); S.info = 'Событие добавлено'; }); };
 A.evDel = function (id) { if (!confirm('Убрать событие из календаря?')) return; return run(async function () { await rpc('kap_event_save', P({ p_event: id, p_title: null, p_kind: null, p_start: null, p_end: null, p_prelim: null, p_note: null, p_cancel: true })); await L.plan(); S.info = 'Событие убрано'; }); };
+
+/* ===== V8.1: переключатель «Наш кабинет / Участник» (только вид, без записи) ===== */
+var isStaff0 = isStaff;
+isStaff = function () { return !S.pv && isStaff0(); };
+function canLead() { var p = prog(); return isStaff0() && !!p && p.my_role !== 'assistant'; }
+var PV_READ = /(_state|_list|_view|_history|_status|_timers|_board)$|^kap_(home|rating|me|people)$/;
+function pvWeek(today) { var d = new Date(today + 'T00:00:00Z'), wd = (d.getUTCDay() + 6) % 7, a = [], i, x; for (i = 0; i < 7; i++) { x = new Date(d.getTime() + (i - wd) * 86400000).toISOString().slice(0, 10); a.push({ day: x, m: i < wd, e: i < wd }); } return a; }
+function pvShape(fn, r) {
+  if (!r || typeof r !== 'object' || Array.isArray(r)) return r;
+  var k; for (k in r) if (k.indexOf('can_') === 0) r[k] = false;
+  if ('is_staff' in r) r.is_staff = false;
+  if ('is_member' in r) r.is_member = true;
+  if (fn === 'kap_home') {
+    var t = r.today || new Date().toISOString().slice(0, 10), wk = pvWeek(t), tm0 = r.team || {};
+    r.is_member = true; r.name = 'Участник Пример';
+    r.points = { total: 48, week: 21, rank: 4, rank_prev: 6, by_day: wk.map(function (x, i) { return { day: x.day, sum: x.m ? [11, 6, 4, 0, 0, 0, 0][i] || 3 : 0 }; }) };
+    r.discipline = { pct: 83, due: 6, done: 5 }; r.streak = 2;
+    r.metrics = { trainings: 2, goals_done: 0, goals_all: 1, tasks_done: 2, tasks_all: 3, involve: 0 };
+    r.rituals = { morning: null, evening: null }; r.week = wk; r.cs = [];
+    r.tasks = [{ id: 'pv', title: 'Пример: задание с ближайшим сроком', deadline: null, late: false }];
+    r.team = tm0; if (r.team.involve == null) r.team.involve = 0;
+  }
+  if (fn === 'kap_ritual_state') { r.is_member = true; r.my = null; r.buddies = [{ name: 'Бади Пример', phone: '70000000000' }]; if (!r.scope) r.scope = 'self'; if (!r.week) r.week = 1; }
+  if (fn === 'kap_goals_state') { r.mine = []; r.queue = []; }
+  if (fn === 'kap_involves_state') { r.is_member = true; r.mine = []; r.queue = []; r.done = []; }
+  if (fn === 'kap_obd_state') { r.is_member = true; r.can_add = true; (r.entries || []).forEach(function (e, i) { e.name = 'Участник ' + (i + 1); e.mine = false; }); }
+  if (fn === 'kap_rating') { r.me = null; (r.rows || []).forEach(function (x, i) { x.name = 'Участник ' + (i + 1); }); }
+  if (fn === 'kap_groups_state') { r.people = []; r.buddy_clash = []; }
+  return r;
+}
+var PV_NAMES = {}, PV_N = 0, PV_KEYS = { name: 1, by: 1, author: 1, decided_by: 1, full_name: 1, phone: 1 };
+function pvName(v) { if (!PV_NAMES[v]) PV_NAMES[v] = 'Участник ' + (++PV_N); return PV_NAMES[v]; }
+function pvAnon(o, key) {
+  if (Array.isArray(o)) return o.map(function (x) { return typeof x === 'string' && key === 'members' ? pvName(x) : pvAnon(x, key); });
+  if (o && typeof o === 'object') { for (var k in o) { if (typeof o[k] === 'string' && PV_KEYS[k]) o[k] = k === 'phone' ? '70000000000' : pvName(o[k]); else if (o[k] && typeof o[k] === 'object') o[k] = pvAnon(o[k], k); } }
+  return o;
+}
+var rpc0 = rpc;
+rpc = async function (fn, args) {
+  if (!S.pv) return rpc0(fn, args);
+  if (!PV_READ.test(fn) || fn === 'kap_member_view') throw new Error('preview');
+  if (fn === 'kap_single_timers') return [];
+  return pvShape(fn, pvAnon(await rpc0(fn, args)));
+};
+ERR.preview = 'Режим просмотра: это вид участника, данные не отправляются и не сохраняются';
+A.pview = function (mode) {
+  if (!canLead()) return;
+  var to = mode === 'member';
+  if (to === !!S.pv) return;
+  S.modal = null; S.err = ''; S.info = '';
+  if (to) { S.pvBack = { page: curPage(), view: S.view }; S.pv = true; return A.page('home'); }
+  S.pv = false; var b = S.pvBack || {}; S.pvBack = null;
+  return b.view === 'plan' || b.view === 'review' || b.view === 'obd' ? A.tab(b.view) : A.page(b.page || 'home');
+};
+var A_home81 = A.home; A.home = function () { S.pv = false; return A_home81(); };
+var A_logout81 = A.logout; A.logout = function () { S.pv = false; return A_logout81(); };
+var A_openKp81 = A.openKp; A.openKp = function (id) { S.pv = false; return A_openKp81(id); };
+var A_openPanel81 = A.openPanel; A.openPanel = function (id) { if (S.pv) { S.err = ERR.preview; render(); return; } return A_openPanel81(id); };
+var shell81 = shell;
+shell = function (html) {
+  var out = shell81(html);
+  if (!canLead()) return out;
+  var pv = !!S.pv, sw = '<div class="viewsw" role="group" aria-label="Вид кабинета"><button class="' + (pv ? '' : 'on') + '" data-a="pview" data-id="lead"' + (pv ? '' : ' aria-pressed="true"') + '>' + I('shield') + 'Наш кабинет</button><button class="' + (pv ? 'on' : '') + '" data-a="pview" data-id="member"' + (pv ? ' aria-pressed="true"' : '') + '>' + I('user') + 'Участник</button></div>' +
+    (pv ? '<div class="pvnote">Вы смотрите сайт глазами участника. Личные цифры и имена — пример, отправка отключена.</div>' : '');
+  return out.replace('</header>', '</header>' + sw);
+};
+Object.keys(V).forEach(function (k) { var f = V[k]; V[k] = function () { if (!S.pv) return f(); try { return f(); } catch (e) { return vhead('Просмотр недоступен', 'Этот экран в режиме просмотра пока не открывается.') + '<div class="card v3 empty">Вернитесь в «Наш кабинет» или откройте другой раздел.</div>'; } }; });
+
+/* даты без времени показываем только днём */
+function dtd(iso) { if (!iso) return ''; var s = toInput(iso); return s.slice(11) === '00:00' ? day(s.slice(0, 10)) : dt(iso); }
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
