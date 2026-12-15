@@ -609,7 +609,7 @@ var V = {
   member: function () {
     var m = S.m, h = nav() + '<h1>' + esc(m.name) + '</h1><p class="small muted">' + phone(m.phone) + '</p>';
     m.tasks.forEach(function (t) {
-      h += '<div class="card"><div class="b">' + esc(t.title) + '</div>';
+      h += '<div class="card"><div class="b">' + (t.book ? 'Книга: ' : '') + esc(t.title) + '</div>';
       if (!t.submitted_at) { h += '<div class="small muted">—</div></div>'; return; }
       h += '<div class="small muted">' + dt(t.submitted_at) + (t.late ? ' · <span style="color:#FFB4A8">после срока</span>' : '') + (t.edits ? ' · <span style="color:#FFB4A8">заменено после срока: ' + t.edits + '</span>' : '') + '</div>';
       var d = t.data || {};
@@ -987,6 +987,30 @@ A.addTask = function () { return run(async function () {
   await rpc('kap_task_put2', P({ p_title: val('nt_title'), p_body: val('nt_body'), p_deadline: fromInput(val('nt_dl')), p_files: files, p_faculty: fid }));
   await L.dz(); S.info = fid ? 'Факультетное задание добавлено' : 'Задание добавлено';
 }); };
+A.addBook = function () { return run(async function () {
+  await rpc('kap_book_put', P({ p_title: val('nb_title'), p_link: val('nb_link'), p_body: val('nb_body'), p_group: val('nb_group') || null, p_deadline: fromInput(val('nb_dl')) }));
+  await L.dz(); S.info = 'Книга открыта';
+}); };
+var V_task0 = V.task;
+V.task = function () {
+  var t = S.task; if (!t || !t.book) return V_task0();
+  var my = t.my || { data: {} }, d = my.data || {}, pts = (S.dz && S.dz.pts) || {}, h = nav() + '<h1>' + esc(t.title) + '</h1>';
+  h += '<p class="small muted">Книга · ' + (t.group ? esc(t.group) : 'всем участникам') + ' · ' + sgn(pts.book || 0) + ' за отзыв</p>';
+  if (t.body) h += '<p class="pre">' + esc(t.body) + '</p>';
+  if (t.link) h += '<p><a class="btn secondary sm" style="text-decoration:none;color:inherit;display:inline-flex" href="' + esc(t.link) + '" target="_blank" rel="noopener">Открыть книгу</a></p>';
+  if (t.deadline) h += '<p class="small muted">Сдать до: ' + dt(t.deadline) + '</p>';
+  if (my.submitted_at) h += '<p class="small muted">Отзыв отправлен: ' + dt(my.submitted_at) + '</p>';
+  h += area('t_text', 'Отзыв по книге (не короче 300 знаков)', d.text, 10) + '<div class="xs muted">Баллы начисляются сразу после отправки, один раз за книгу. Отзыв можно дополнить позже.</div>';
+  return h + '<button data-a="sendBook" data-busy' + dis() + '>' + (my.submitted_at ? 'Сохранить отзыв' : 'Отправить отзыв') + '</button><button class="ghost sm" data-a="tab" data-id="dz">← К заданиям</button>';
+};
+A.sendBook = function () { return run(async function () {
+  var t = S.task, tx = val('t_text').trim();
+  if (tx.length < 300) throw new Error('short_review');
+  var had = !!t.my;
+  await rpc('kap_task_submit', T({ p_task: t.id, p_data: { text: tx }, p_files: [] }));
+  await L.dz(); A.pickTask(t.id); S.info = had ? 'Отзыв сохранён' : 'Отзыв отправлен, баллы начислены';
+}); };
+ERR.short_review = 'Отзыв слишком короткий: нужно не меньше 300 знаков'; ERR.not_your_book = 'Эта книга открыта другой малой группе'; ERR.bad_link = 'Ссылка должна начинаться с https://'; ERR.no_group = 'Такой малой группы нет';
 A.facChoose = function (id, title) { if (!confirm('Выбрать факультет «' + title + '»? Изменить выбор сможет только куратор или организатор.')) return; return run(async function () { await rpc('kap_fac_choose', T({ p_faculty: id })); await L.dz(); S.info = 'Факультет выбран'; }); };
 A.facEnable = function () { if (!confirm('Ввести факультеты в этой КП? Участники смогут выбрать факультет, а в заданиях появится галочка «Факультетное задание».')) return; return run(async function () { await rpc('kap_fac_enable', P()); await L.panel(); S.info = 'Факультеты введены. Добавьте названия'; }); };
 A.facAdd = function () { return run(async function () { await rpc('kap_fac_save', P({ p_id: null, p_title: val('fc_t') })); await L.panel(); S.info = 'Факультет добавлен'; }); };
@@ -1141,11 +1165,11 @@ V.rits = function () {
 };
 V.dz = function () {
   var d = S.dz, st = d.is_staff, f = S.ttab || 'Все';
-  var h = vhead('Задания', st ? 'Задания КП: сроки, тексты и вложения.' : 'Все задания КП, сроки и статус.') + vtabs(['Все', 'Общие', 'Специализированные', 'Факультативные', 'Выполненные'], f, 'ttab');
+  var h = vhead('Задания', st ? 'Задания КП: сроки, тексты и вложения.' : 'Все задания КП, сроки и статус.') + vtabs(['Все', 'Общие', 'Специализированные', 'Факультативные', 'Книги', 'Выполненные'], f, 'ttab');
   if (!st && !d.started) return h + '<div class="card v3 empty">Задания откроются после старта КП</div>';
   var pts = d.pts || {}, fc = S.fac || { list: [] };
-  function ty(t) { return !t.faculty_id ? 'common' : st ? 'spec' : t.ftype; }
-  var list = d.tasks.filter(function (t) { return f === 'Все' || (f === 'Общие' && ty(t) === 'common') || (f === 'Специализированные' && ty(t) === 'spec') || (f === 'Факультативные' && ty(t) === 'fac') || (f === 'Выполненные' && t.my); });
+  function ty(t) { return t.book ? 'book' : !t.faculty_id ? 'common' : st ? 'spec' : t.ftype; }
+  var list = d.tasks.filter(function (t) { return f === 'Все' || (f === 'Общие' && ty(t) === 'common') || (f === 'Специализированные' && ty(t) === 'spec') || (f === 'Факультативные' && ty(t) === 'fac') || (f === 'Книги' && ty(t) === 'book') || (f === 'Выполненные' && t.my); });
   if (!st && d.fac_enabled) {
     var mf = null; fc.list.forEach(function (x) { if (x.id === d.my_faculty) mf = x; });
     if (mf) h += '<div class="card v3 row" style="margin-bottom:14px"><div class="iwrap">' + I('book') + '</div><div class="spacer"><h3>Твой факультет: ' + esc(mf.title) + '</h3><div class="small">Задания своего факультета: ' + sgn(pts.task_spec || 0) + '. Задания других факультетов по желанию: ' + sgn(pts.task_fac || 0) + '.</div></div></div>';
@@ -1153,10 +1177,11 @@ V.dz = function () {
   }
   h += '<div class="grid g2">' + (list.map(function (t) {
     var sent = !!t.my, late = t.deadline && Date.parse(t.deadline) < Date.now();
-    return '<div class="card v3 taskcard"><div class="row">' + (t.faculty_id ? tag(esc(t.faculty || 'Факультет'), ty(t) === 'spec' && !st ? 'green' : '') + (st ? '' : tag(ty(t) === 'spec' ? 'Свой факультет' : 'По желанию')) : tag('Общее')) + (t.is_base ? tag('Базовое') : '') + '<span class="spacer"></span>' + (st ? '' : tag(sent ? 'Сдано' : late ? 'Срок прошёл' : 'В работе', sent ? 'green' : late ? 'red' : '')) + '</div><div class="desc"><h2>' + esc(t.title) + '</h2>' + (st && t.body ? '<p class="pre">' + esc(t.body) + '</p>' : '') + (st ? (t.attach || []).map(fileView).join('') : '') + '</div><div class="row small">' + I('calendar') + (t.deadline ? 'До ' + dt(t.deadline) : 'Без срока') + '<span class="spacer"></span><span class="pos num">' + sgn((ty(t) === 'common' ? pts.task_done : ty(t) === 'spec' && !st ? pts.task_spec : st ? pts.task_spec : pts.task_fac) || 0) + (st && t.faculty_id ? ' / ' + sgn(pts.task_fac || 0) : '') + ' баллов</span></div><div class="foot"><span class="small">' + (st ? (t.is_base ? 'Базовое задание' : t.faculty_id ? 'Своему факультету / остальным по желанию. Без штрафа' : 'Задание добавлено старшими') : sent ? 'Отправлено: ' + dt(t.my.submitted_at) : 'Early Bird: +3 за сдачу в первые 2 дня') + '</span>' +
-      (st ? (t.is_base ? '' : '<span class="row"><button class="btn secondary sm" data-a="editTask" data-id="' + t.id + '">Изменить</button><button class="btn ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать</button></span>') : vbtn(sent ? 'Открыть' : 'Сдать отчёт', 'openTask', sent ? 'secondary sm' : '', sent ? '' : 'upload', ' data-id="' + t.id + '"')) + '</div></div>';
+    return '<div class="card v3 taskcard"><div class="row">' + (t.book ? tag('Книга') + tag(t.group ? esc(t.group) : 'Всем') : t.faculty_id ? tag(esc(t.faculty || 'Факультет'), ty(t) === 'spec' && !st ? 'green' : '') + (st ? '' : tag(ty(t) === 'spec' ? 'Свой факультет' : 'По желанию')) : tag('Общее')) + (t.is_base ? tag('Базовое') : '') + '<span class="spacer"></span>' + (st ? '' : tag(sent ? 'Сдано' : late ? 'Срок прошёл' : 'В работе', sent ? 'green' : late ? 'red' : '')) + '</div><div class="desc"><h2>' + esc(t.title) + '</h2>' + (st && t.body ? '<p class="pre">' + esc(t.body) + '</p>' : '') + (st && t.link ? '<p class="small"><a href="' + esc(t.link) + '" target="_blank" rel="noopener">Открыть книгу</a></p>' : '') + (st ? (t.attach || []).map(fileView).join('') : '') + '</div><div class="row small">' + I('calendar') + (t.deadline ? 'До ' + dt(t.deadline) : 'Без срока') + '<span class="spacer"></span><span class="pos num">' + sgn((t.book ? pts.book : ty(t) === 'common' ? pts.task_done : ty(t) === 'spec' && !st ? pts.task_spec : st ? pts.task_spec : pts.task_fac) || 0) + (st && t.faculty_id ? ' / ' + sgn(pts.task_fac || 0) : '') + ' баллов</span></div><div class="foot"><span class="small">' + (st ? (t.book ? 'Отзыв от 300 знаков, баллы сразу. Без штрафа' : t.is_base ? 'Базовое задание' : t.faculty_id ? 'Своему факультету / остальным по желанию. Без штрафа' : 'Задание добавлено старшими') : sent ? 'Отправлено: ' + dt(t.my.submitted_at) : t.book ? 'Отзыв от 300 знаков. По желанию, без штрафа' : 'Early Bird: +3 за сдачу в первые 2 дня') + '</span>' +
+      (st ? (t.is_base ? '' : '<span class="row"><button class="btn secondary sm" data-a="editTask" data-id="' + t.id + '">Изменить</button><button class="btn ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать</button></span>') : vbtn(sent ? 'Открыть' : t.book ? 'Написать отзыв' : 'Сдать отчёт', 'openTask', sent ? 'secondary sm' : '', sent ? '' : 'upload', ' data-id="' + t.id + '"')) + '</div></div>';
   }).join('') || '<div class="card v3 empty">' + ((f === 'Специализированные' || f === 'Факультативные') && !d.fac_enabled ? 'Факультеты пока не введены' : f === 'Факультативные' && st ? 'Задания факультетов собраны во вкладке «Специализированные»' : 'Нет заданий в этой категории') + '</div>') + '</div>';
   if (st) h += vsection('Новое задание', '<div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) + '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label><div class="xs muted">Файл не больше 50 МБ</div>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + (d.fac_enabled && fc.list.length ? '<label class="row" style="gap:10px;margin:12px 0;align-items:center"><input id="nt_fac" type="checkbox" style="width:22px;height:22px;flex:none"><span>Факультетное задание</span></label><div class="col"><label for="nt_facid">Какому факультету (если стоит галочка)</label><select id="nt_facid">' + fc.list.map(function (x) { return '<option value="' + x.id + '">' + esc(x.title) + '</option>'; }).join('') + '</select></div><div class="xs muted">Свой факультет получает ' + sgn(pts.task_spec || 0) + ', остальные по желанию ' + sgn(pts.task_fac || 0) + '. Штрафа за несдачу нет.</div>' : '') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>');
+  if (st) h += vsection('Новая книга', '<div class="card"><div class="xs muted" style="margin-bottom:10px">Участник читает книгу и пишет отзыв не короче 300 знаков. ' + sgn(pts.book || 0) + ' начисляются сразу после отправки, один раз. Штрафа за несдачу нет.</div>' + inp('nb_title', 'Название книги', '') + inp('nb_link', 'Ссылка на книгу (необязательно)', '', 'url', 'https://') + area('nb_body', 'Комментарий (необязательно)', '', 2) + '<div class="col"><label for="nb_group">Кому открыть</label><select id="nb_group"><option value="">Всем участникам</option>' + (d.groups || []).map(function (g) { return '<option value="' + g.id + '">' + esc(g.title) + '</option>'; }).join('') + '</select></div>' + inp('nb_dl', 'Срок (необязательно, время Астаны)', '', 'datetime-local') + '<button data-a="addBook" data-busy' + dis() + '>Открыть книгу</button></div>');
   return h;
 };
 V.goals = function () {
