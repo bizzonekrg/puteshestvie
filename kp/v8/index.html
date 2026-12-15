@@ -1124,7 +1124,7 @@ A.notif = function () {
   S.modal = { title: 'Уведомления', body: h || '<div class="empty">Новых уведомлений нет</div>' }; render();
 };
 function notifCount() { var d = S.day; if (!d || !d.is_member) return 0; return (d.rituals.morning ? 0 : 1) + (d.rituals.evening ? 0 : 1) + (d.tasks || []).length + (d.cs || []).length; }
-A.settings = function () { S.modal = { title: 'Настройки профиля', body: '<div class="kv"><span>Имя</span><span>' + esc(S.me.full_name || '') + '</span></div><div class="kv"><span>Телефон</span><span>' + phone(S.me.phone) + '</span></div><div class="divider"></div><div class="list"><button class="btn secondary" data-a="editName">Изменить имя</button><button class="btn secondary" data-a="home">К списку КП</button><button class="btn ghost" data-a="logout">Выйти</button></div><p class="small" style="margin-top:12px">Роль и доступы меняет только администратор или старшие КП.</p>' }; render(); };
+A.settings = function () { S.modal = { title: 'Настройки профиля', body: '<div class="kv"><span>Имя</span><span>' + esc(S.me.full_name || '') + '</span></div><div class="kv"><span>Телефон</span><span>' + phone(S.me.phone) + '</span></div><div class="divider"></div><div class="list"><button class="btn secondary" data-a="editName">Изменить имя</button><button class="btn secondary" data-a="home">К списку КП</button><button class="btn secondary" data-a="appUpdate">Обновить приложение</button><button class="btn ghost" data-a="logout">Выйти</button></div><p class="small" style="margin-top:12px">Роль и доступы меняет только администратор или старшие КП.</p><p class="small muted" style="margin-top:6px">Версия: ' + esc(BUILD.indexOf('__') === 0 ? 'локальная' : BUILD) + '</p>' }; render(); };
 var A_editName0 = A.editName; A.editName = function () { S.modal = null; S.pid = null; return A_editName0(); };
 var A_logout0 = A.logout; A.logout = function () { S.modal = null; S.pid = null; save('kap_pid', null); return A_logout0(); };
 var A_home0 = A.home; A.home = function () { S.modal = null; save('kap_pid', null); return A_home0(); };
@@ -1497,6 +1497,63 @@ async function v3boot() {
   if (!p) return;
   S.pid = id; if (!PAGES.some(function (x) { return x[0] === pg; })) pg = 'home';
   await A.page(pg);
+}
+
+/* ---- обновление установленного приложения: сверка версии с сервером ---- */
+var BUILD = 'v8-20261215-090031', UPD = { latest: null, at: 0, timer: null };
+function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
+function updBusy() {
+  if (S.busy || S.modal) return true;
+  var els = document.querySelectorAll('#app input, #app textarea'), i, e;
+  for (i = 0; i < els.length; i++) {
+    e = els[i];
+    if (e.type === 'file') { if (e.files && e.files.length) return true; }
+    else if (e.type === 'checkbox' || e.type === 'radio') { if (e.checked !== e.defaultChecked) return true; }
+    else if (e.value !== e.defaultValue) return true;
+  }
+  var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+}
+async function updClean() {
+  try { if (window.caches && caches.keys) { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } } catch (e) {}
+  try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) { var rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(function (r) { return r.update(); })); } } catch (e) {}
+}
+async function updApply(manual) {
+  if (!UPD.latest && !manual) return;
+  if (!manual) {
+    if (updBusy()) return;
+    var tried = null; try { tried = sessionStorage.getItem('kap_upd'); } catch (e) {}
+    if (tried === UPD.latest) return;
+  }
+  var v = UPD.latest || String(Date.now());
+  try { sessionStorage.setItem('kap_upd', v); } catch (e) {}
+  await updClean();
+  location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash);
+}
+async function updCheck(force) {
+  if (!updOn()) return false;
+  var now = Date.now(); if (!force && now - UPD.at < 60000) { if (UPD.latest) updApply(false); return !!UPD.latest; }
+  UPD.at = now;
+  try {
+    var r = await fetch('version.json?t=' + now, { cache: 'no-store' }); if (!r.ok) return false;
+    var j = await r.json();
+    if (j && j.build && j.build !== BUILD) { UPD.latest = j.build; if (!UPD.timer) UPD.timer = setInterval(function () { updApply(false); }, 20000); updApply(false); return true; }
+    UPD.latest = null; return false;
+  } catch (e) { return false; }
+}
+A.appUpdate = function () { return run(async function () {
+  if (!updOn()) { S.modal = null; S.info = 'Это локальная копия, обновлять нечего'; return; }
+  var has = await updCheck(true);
+  if (!has) { S.modal = null; S.info = 'У вас актуальная версия'; UPD.latest = null; await updClean(); return; }
+  await updApply(true);
+}); };
+if (updOn()) {
+  try { if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') updCheck(false); });
+  window.addEventListener('pageshow', function (ev) { updCheck(!!ev.persisted); });
+  window.addEventListener('focus', function () { updCheck(false); });
+  window.addEventListener('online', function () { updCheck(true); });
+  setInterval(function () { if (document.visibilityState === 'visible') updCheck(false); }, 300000);
+  setTimeout(function () { updCheck(true); }, 1500);
 }
 
 /* ===== V8, этап 1: кабинет старших (Обзор / План / Проверка / Команда / Профиль) ===== */
