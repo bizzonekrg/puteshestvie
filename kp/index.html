@@ -12,6 +12,12 @@
 <meta property="og:image" content="https://bizzonekrg.github.io/puteshestvie/kp/og.png">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SPARTA PRO">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -279,6 +285,7 @@ button.plan7-event,button.plan7-task,button.plan7-stat{color:var(--text);font:in
 .card.v3.journey{display:flex;flex-direction:column;justify-content:center;gap:6px}
 .pvnote{display:none}
 button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer;background:transparent}
+
 </style>
 </head>
 <body>
@@ -1500,7 +1507,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-105855', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-162330', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2007,6 +2014,70 @@ A.waTest = function () { return run(async function () { await rpc('kap_wa_test',
 A.waApiKey = function () { if (S.wa && S.wa.has_api_key && !confirm('Создать новый ключ? Старый перестанет работать, боту нужно будет дать новый.')) return; return run(async function () { var r = await rpc('kap_wa_api_key_new', T()); S.waKey = r.key; await loadWa(); S.info = 'Ключ создан'; }); };
 A.waRefresh = function () { return run(async function () { await loadWa(); }); };
 ERR.need_key = 'Сначала сохраните ключ вебхука'; ERR.bad_key = ERR.bad_key || 'Ключ не похож на настоящий: проверьте, что вставили его целиком';
+
+/* ---- Push-уведомления: подписка устройства, проверка, бейдж на иконке ---- */
+var PUSH_OK = ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+function pushIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function pushApp() { try { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) { return false; } }
+function pushKey(s) { var p = '===='.slice(0, (4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+function pushBadge(n) { try { if (n > 0 && navigator.setAppBadge) navigator.setAppBadge(n); else if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) {} }
+async function pushSubNow() { if (!PUSH_OK) return null; try { var r = await navigator.serviceWorker.getRegistration('./'); return r ? await r.pushManager.getSubscription() : null; } catch (e) { return null; } }
+async function pushSend(sub) { var j = sub.toJSON(); await rpc('kap_push_sub', T({ p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_ua: navigator.userAgent })); }
+async function pushLoad() {
+  var sub = await pushSubNow(), st = await rpc('kap_push_state', T({ p_endpoint: sub ? sub.endpoint : null }));
+  if (sub && !st.on && Notification.permission === 'granted') { try { await pushSend(sub); st.on = true; } catch (e) {} }
+  st.sub = !!sub; S.push = st; pushBadge(st.badge); return st;
+}
+function pushRow(k, title, desc) { var on = S.push.prefs[k]; return vitem('bell', title, desc, '<button class="btn ' + (on ? '' : 'secondary ') + 'sm" data-a="pushPref" data-id="' + k + '"' + dis() + '>' + (on ? 'Включено' : 'Выключено') + '</button>'); }
+function pushBody() {
+  var st = S.push || {}, h = '';
+  if (!PUSH_OK) {
+    h += pushIOS() && !pushApp()
+      ? '<p>Для уведомлений на iPhone нажмите «Поделиться» → «На экран „Домой“», затем откройте приложение с иконки и включите уведомления здесь. Нужен iOS 16.4 или новее.</p>'
+      : '<p>Этот браузер не поддерживает уведомления. Откройте сайт в Chrome на Android или добавьте его на экран «Домой» на iPhone.</p>';
+    return h;
+  }
+  var den = Notification.permission === 'denied';
+  h += '<div class="kv"><span>Это устройство</span><span>' + tag(st.on ? 'Включено на этом устройстве' : 'Отключено', st.on ? 'green' : 'amber') + '</span></div>';
+  if (den) h += '<p class="small" style="margin-top:10px">Уведомления запрещены в настройках телефона для этого приложения. Разрешите их в настройках и откройте это окно снова.</p>';
+  h += '<div class="list" style="margin-top:12px">';
+  if (!st.on) h += '<button class="btn" data-a="pushOn"' + (den ? ' disabled' : dis()) + '>Включить Push-уведомления</button>';
+  else h += '<button class="btn" data-a="pushTest"' + dis() + '>Проверить уведомление</button><button class="btn ghost" data-a="pushOff"' + dis() + '>Отключить на этом устройстве</button>';
+  h += '</div>';
+  if (st.on) {
+    h += '<div class="divider"></div>';
+    if (st.lead) h += pushRow('review', 'Очередь проверки', 'Новая работа на проверку') + pushRow('plan', 'Поручения в Плане', 'Новое поручение на мне') + pushRow('overdue', 'Просрочки', 'Срок поручения прошёл. Ночью, с 23:00 до 07:00, не беспокоим');
+    h += pushRow('member', 'Мои задания', 'Задание приняли или вернули на доработку');
+  }
+  if (pushIOS() && !pushApp()) h += '<p class="small" style="margin-top:10px">На iPhone уведомления работают только в приложении с экрана «Домой».</p>';
+  return h;
+}
+function pushModal() { S.modal = { title: 'Уведомления', body: pushBody() }; }
+A.pushOpen = function () { return run(async function () { await pushLoad(); pushModal(); }); };
+A.pushOn = function () {
+  var ask; try { ask = Notification.requestPermission(); } catch (e) { ask = Promise.resolve('denied'); }
+  return run(async function () {
+    var perm = await ask; if (perm !== 'granted') { pushModal(); throw new Error('push_denied'); }
+    if (!S.push || !S.push.pub) throw new Error('push_wait');
+    var reg = await navigator.serviceWorker.register('sw.js', { scope: './' }); await navigator.serviceWorker.ready;
+    var sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKey(S.push.pub) });
+    await pushSend(sub); await pushLoad(); pushModal(); S.info = 'Уведомления включены. Нажмите «Проверить уведомление»';
+  });
+};
+A.pushOff = function () { return run(async function () { var sub = await pushSubNow(); if (sub) { try { await rpc('kap_push_unsub', T({ p_endpoint: sub.endpoint })); } catch (e) {} try { await sub.unsubscribe(); } catch (e) {} } await pushLoad(); pushModal(); S.info = 'Уведомления на этом устройстве отключены'; }); };
+A.pushTest = function () { return run(async function () { var sub = await pushSubNow(); if (!sub) throw new Error('no_push'); await rpc('kap_push_test', T({ p_endpoint: sub.endpoint })); pushModal(); S.info = 'Отправлено. Уведомление придёт в течение минуты'; }); };
+A.pushPref = function (k) { return run(async function () { var p = {}, o = S.push.prefs; for (var x in o) p[x] = o[x]; p[k] = !p[k]; await rpc('kap_push_prefs_set', T({ p_prefs: p })); await pushLoad(); pushModal(); }); };
+ERR.push_denied = 'Уведомления не разрешены. Разрешите их в настройках телефона для этого приложения'; ERR.push_wait = 'Подождите минуту и попробуйте ещё раз'; ERR.no_push = 'На этом устройстве уведомления не включены'; ERR.bad_push = 'Не получилось включить уведомления на этом устройстве';
+var A_settings_push = A.settings;
+A.settings = function () { A_settings_push(); if (S.modal && S.modal.body) { S.modal.body = S.modal.body.replace('<button class="btn secondary" data-a="appUpdate">', '<button class="btn secondary" data-a="pushOpen">Уведомления</button><button class="btn secondary" data-a="appUpdate">'); render(); } };
+var A_logout_push = A.logout;
+A.logout = function () { var go = function () { return A_logout_push(); }; if (!PUSH_OK || !S.token) return go(); return pushSubNow().then(function (sub) { return sub ? rpc('kap_push_unsub', T({ p_endpoint: sub.endpoint })).catch(function () {}) : null; }).catch(function () {}).then(go); };
+var pushSeen = 0;
+function pushSync() { if (!S.token || S.busy || Date.now() - pushSeen < 60000) return; if (!PUSH_OK && !navigator.setAppBadge) return; pushSeen = Date.now(); pushLoad().catch(function () {}); }
+setTimeout(pushSync, 4000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) pushSync(); });
+if (PUSH_OK) navigator.serviceWorker.addEventListener('message', function (ev) { var d = ev.data || {}; if (d.kapGo && S.token && S.pid && A.page) { try { A.page(String(d.kapGo).replace('#', '')); } catch (e) {} } });
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
