@@ -1465,8 +1465,8 @@ function ratePodium() { return ''; }
 function rname(n) { var w = String(n || '').trim().split(/\s+/); if (w.length < 2 || /^\d+$/.test(w[1])) return w.join(' '); var f = first(n); return f && f !== w[0] ? f + ' ' + w[0].charAt(0).toUpperCase() + '.' : w.slice(0, 2).join(' '); }
 var V_rating0 = V.rating;
 V.rating = function () {
-  var d = S.rt, f = S.rtab || 'Общий', key = f === 'Общий' ? 'total' : f === 'Тренировки' ? 'trainings' : 'involved', rows = d.rows.slice().sort(function (a, b) { return (b[key] - a[key]) || (a.name < b.name ? -1 : 1); }), place = {}, me = null, prev = null, n = 0;
-  rows.forEach(function (x, i) { if (prev === null || x[key] !== prev) n = i + 1; prev = x[key]; place[x.user_id] = n; if (x.user_id === d.me) me = x; });
+  var d = S.rt, f = S.rtab || 'Общий', key = f === 'Общий' ? 'total' : f === 'Тренировки' ? 'trainings' : 'involved', atk = key === 'total' ? 'at' : key === 'trainings' ? 'at_tr' : 'at_inv', atv = function (x) { return x[atk] == null ? Infinity : +x[atk]; }, rows = d.rows.slice().sort(function (a, b) { return (b[key] - a[key]) || (atv(a) - atv(b)) || (a.name < b.name ? -1 : 1); }), place = {}, me = null, prev = null, prevAt = null, n = 0;
+  rows.forEach(function (x, i) { if (prev === null || x[key] !== prev || atv(x) !== prevAt) n = i + 1; prev = x[key]; prevAt = atv(x); place[x.user_id] = n; if (x.user_id === d.me) me = x; });
   var dy = S.day && S.day.points, dyn = f === 'Общий' && me && dy && dy.rank_prev ? dy.rank_prev - place[me.user_id] : null;
   var h = vhead('Рейтинг', 'Личный вклад, динамика и командная мотивация.') + vtabs(['Общий', 'Тренировки', 'Вовлечения'], f, 'rtab');
   if (me) h += '<div class="grid g3">' + vmetric('Твоё место', place[me.user_id], 'trophy', 'red') + vmetric(f === 'Общий' ? 'Твои баллы' : f, me[key], 'chart', 'green') + vmetric('Динамика за 7 дней', dyn == null ? '—' : dyn > 0 ? '↑ ' + dyn : dyn < 0 ? '↓ ' + (-dyn) : '0', 'activity') + '</div>';
@@ -1531,7 +1531,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-170302', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-171440', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
