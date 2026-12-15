@@ -302,6 +302,11 @@ button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor
 .pod.p1 .pod-step{height:82px}.pod.p3 .pod-step{height:36px}
 .pod.p1{--pc:#E6B94A}.pod.p2{--pc:#C9CED6}.pod.p3{--pc:#C98B5B}
 
+/* рейтинг: имена без переноса посреди слова */
+.ranking td:nth-child(2){overflow-wrap:break-word}
+.ranking td:nth-child(2) .row b{font-size:15px;line-height:1.3;overflow-wrap:break-word;word-break:normal}
+.pod b{overflow-wrap:break-word}
+
 </style>
 </head>
 <body>
@@ -1457,6 +1462,7 @@ V.team = function () {
 };
 function rateBar() { return ''; }
 function ratePodium() { return ''; }
+function rname(n) { return String(n || '').trim().split(/\s+/).slice(0, 2).join(' '); }
 var V_rating0 = V.rating;
 V.rating = function () {
   var d = S.rt, f = S.rtab || 'Общий', key = f === 'Общий' ? 'total' : f === 'Тренировки' ? 'trainings' : 'involved', rows = d.rows.slice().sort(function (a, b) { return (b[key] - a[key]) || (a.name < b.name ? -1 : 1); }), place = {}, me = null, prev = null, n = 0;
@@ -1464,7 +1470,7 @@ V.rating = function () {
   var dy = S.day && S.day.points, dyn = f === 'Общий' && me && dy && dy.rank_prev ? dy.rank_prev - place[me.user_id] : null;
   var h = vhead('Рейтинг', 'Личный вклад, динамика и командная мотивация.') + vtabs(['Общий', 'Тренировки', 'Вовлечения'], f, 'rtab');
   if (me) h += '<div class="grid g3">' + vmetric('Твоё место', place[me.user_id], 'trophy', 'red') + vmetric(f === 'Общий' ? 'Твои баллы' : f, me[key], 'chart', 'green') + vmetric('Динамика за 7 дней', dyn == null ? '—' : dyn > 0 ? '↑ ' + dyn : dyn < 0 ? '↓ ' + (-dyn) : '0', 'activity') + '</div>';
-  h += vsection(f === 'Общий' ? 'Общий рейтинг' : f, (rows.length >= 3 ? ratePodium(rows, place, key, d) : '') + '<div class="card v3" style="overflow:auto">' + (rows.length ? '<table class="ranking"><thead><tr><th>Место</th><th>Участник</th><th>' + (f === 'Общий' ? 'Баллы' : f) + '</th></tr></thead><tbody>' + rows.map(function (x) { var pl = place[x.user_id]; return '<tr class="' + (x.user_id === d.me ? 'me' : '') + '" data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><td><span class="rank ' + (pl <= 3 ? 'top3' : '') + '">' + pl + '</span></td><td><div class="row"><div class="avatar">' + ini(x.name) + '</div><b>' + esc(x.name) + (x.user_id === d.me ? ' <span class="small">· ты</span>' : '') + '</b></div>' + rateBar(x[key], rows.length ? rows[0][key] : 0) + '</td><td class="num ' + (x[key] < 0 ? 'neg' : '') + '">' + x[key] + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="empty">В рейтинге пока никого нет</div>') + '</div>');
+  h += vsection(f === 'Общий' ? 'Общий рейтинг' : f, (rows.length >= 3 ? ratePodium(rows, place, key, d) : '') + '<div class="card v3" style="overflow:auto">' + (rows.length ? '<table class="ranking"><thead><tr><th>Место</th><th>Участник</th><th>' + (f === 'Общий' ? 'Баллы' : f) + '</th></tr></thead><tbody>' + rows.map(function (x) { var pl = place[x.user_id]; return '<tr class="' + (x.user_id === d.me ? 'me' : '') + '" data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><td><span class="rank ' + (pl <= 3 ? 'top3' : '') + '">' + pl + '</span></td><td><div class="row"><div class="avatar">' + ini(x.name) + '</div><b>' + esc(rname(x.name)) + (x.user_id === d.me ? ' <span class="small">· ты</span>' : '') + '</b></div>' + rateBar(x[key], rows.length ? rows[0][key] : 0) + '</td><td class="num ' + (x[key] < 0 ? 'neg' : '') + '">' + x[key] + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="empty">В рейтинге пока никого нет</div>') + '</div>');
   var old = V_rating0(), a = old.indexOf('<h2>Топчики</h2>'), b = old.indexOf('Нажмите на участника, чтобы увидеть его историю.</div>');
   if (a >= 0 && b > a) old = old.slice(0, a) + old.slice(b + 'Нажмите на участника, чтобы увидеть его историю.</div>'.length);
   old = old.replace('<h1>Рейтинг</h1>', '').replace(/<h2>Как считаются баллы<\/h2>[\s\S]*?(?=<button class="ghost sm" data-a="openKinds"|$)/, '');
@@ -1525,7 +1531,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-165804', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-165948', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1718,7 +1724,7 @@ V.plan = function () {
 ratePodium = function (rows, place, key, d) {
   var t = rows.slice(0, 3), ord = [t[1], t[0], t[2]], cls = ['p2', 'p1', 'p3'];
   return '<div class="podium">' + ord.map(function (x, i) { var w = String(x.name || '').trim().split(/\s+/);
-    return '<div class="pod ' + cls[i] + (x.user_id === d.me ? ' me' : '') + '" role="button" tabindex="0" data-a="openPoints" data-id="' + x.user_id + '"><div class="pod-av">' + ini(x.name) + '<span class="pod-n">' + place[x.user_id] + '</span></div><b>' + esc(first(x.name)) + '<br>' + esc(w[0] || '') + '</b><div class="pod-pts ' + (x[key] < 0 ? 'neg' : '') + '">' + x[key] + '</div><div class="pod-step"></div></div>'; }).join('') + '</div>';
+    return '<div class="pod p' + Math.min(3, Math.max(1, place[x.user_id] || (i === 1 ? 1 : i === 0 ? 2 : 3))) + (x.user_id === d.me ? ' me' : '') + '" role="button" tabindex="0" data-a="openPoints" data-id="' + x.user_id + '"><div class="pod-av">' + ini(x.name) + '<span class="pod-n">' + place[x.user_id] + '</span></div><b>' + esc(first(x.name)) + '<br>' + esc(w[0] || '') + '</b><div class="pod-pts ' + (x[key] < 0 ? 'neg' : '') + '">' + x[key] + '</div><div class="pod-step"></div></div>'; }).join('') + '</div>';
 };
 rateBar = function (v, max) { var pc = max > 0 && v > 0 ? Math.max(2, Math.round(v / max * 100)) : 0; return '<div class="ratebar" title="' + pc + '% от результата лидера"><i style="width:' + pc + '%"></i></div>'; };
 
