@@ -1500,7 +1500,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-092850', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-104007', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1981,6 +1981,32 @@ V.task = function () {
   if (my.status === 'accepted') h = h.replace(/<button data-a="sendTask"[^>]*>[^<]*<\/button>/, '').replace(/<button[^>]*data-a="tgLink"[^>]*>[^<]*<\/button>/g, '');
   return h;
 };
+
+/* ---- WhatsApp: подключение к боту (только владелец сайта) ---- */
+var WA_GET = 'https://puyrnyhpojwjtktoqmqc.supabase.co/functions/v1/kap-wa-status';
+async function loadWa() { S.wa = null; if (S.me && S.me.is_owner) { try { S.wa = await rpc('kap_wa_state', T()); } catch (e) {} } }
+var A_openAdmin_wa = A.openAdmin;
+A.openAdmin = function () { return Promise.resolve(A_openAdmin_wa()).then(function () { return loadWa(); }).then(function () { render(); }); };
+var V_admin_wa = V.admin;
+V.admin = function () {
+  var h = V_admin_wa(), w = S.wa; if (!w || !S.me || !S.me.is_owner) return h;
+  var WT = { morning_ritual: 'Утренний ритуал', evening_ritual: 'Вечерний ритуал', homework: 'Домашнее задание', training: 'Тренировка', cs_closed: 'Цена слова закрыта' };
+  var b = '<h2>WhatsApp-бот</h2><p class="small muted">Отчёты участников уходят на сервер бота: имя, телефон и дословный текст. Отчёт сначала сохраняется на сайте, отправка идёт отдельно и сайт не задерживает.</p>' +
+    '<div class="card"><div class="kv"><span>Отправка</span><span>' + (w.enabled ? 'Включена' : 'Выключена') + '</span></div><div class="kv"><span>Адрес бота</span><span style="overflow-wrap:anywhere">' + esc(w.url || '') + '</span></div><div class="kv"><span>Ключ вебхука</span><span>' + (w.has_key ? 'задан ' + dt(w.key_at) : 'не задан') + '</span></div><div class="kv"><span>В очереди / отправлено / не ушло</span><span>' + w.pending + ' / ' + w.sent + ' / ' + w.failed + '</span></div>' +
+    '<div class="col"><label for="wa_key">' + (w.has_key ? 'Заменить ключ вебхука' : 'Ключ вебхука (X-Webhook-Secret)') + '</label><input id="wa_key" type="password" autocomplete="off" placeholder="Вставьте ключ с сервера бота"></div><div class="xs muted">Ключ хранится в защищённом хранилище базы, с сайта его нельзя прочитать, только заменить.</div>' +
+    '<div class="row" style="flex-wrap:wrap;gap:8px"><button class="sm" data-a="waKey" data-busy' + dis() + '>Сохранить ключ</button><button class="ghost sm" data-a="waTest" data-busy' + dis() + '>Тестовая отправка</button><button class="' + (w.enabled ? 'ghost' : '') + ' sm" data-a="waOn" data-id="' + (w.enabled ? '0' : '1') + '" data-busy' + dis() + '>' + (w.enabled ? 'Выключить отправку' : 'Включить отправку') + '</button></div></div>';
+  b += '<div class="card"><div class="b">Какие КП отправляют</div>' + (w.courses.map(function (c) { return '<div class="kv"><span>' + esc(c.title) + '</span><span>' + (c.course ? esc(c.course) : 'не отправляет') + '</span></div>'; }).join('') || '<div class="small muted">КП нет</div>') + '<div class="xs muted">Код КП для бота задаётся при подключении. КП без кода в WhatsApp ничего не отправляет.</div></div>';
+  b += '<div class="card"><div class="b">Адрес статуса дедлайнов для бота</div><div class="small" style="overflow-wrap:anywhere">GET ' + WA_GET + '?type=morning_ritual&amp;date=2026-12-15&amp;course_id=kp12</div><div class="xs muted">Виды: morning_ritual, evening_ritual, homework, cs. Ключ передаётся в заголовке X-Api-Key. В ответе нет имён и телефонов.</div><div class="kv"><span>Ключ адреса</span><span>' + (w.has_api_key ? 'создан ' + dt(w.api_key_at) : 'не создан') + '</span></div>' + (S.waKey ? '<div class="card hot"><div class="small">Новый ключ, показывается один раз. Скопируйте и вставьте на сервере бота:</div><div class="b" style="overflow-wrap:anywhere;user-select:all">' + esc(S.waKey) + '</div></div>' : '') + '<button class="ghost sm" data-a="waApiKey" data-busy' + dis() + '>' + (w.has_api_key ? 'Создать новый ключ (старый перестанет работать)' : 'Создать ключ') + '</button></div>';
+  if (w.last.length) b += '<div class="card"><div class="b">Последние отправки</div>' + w.last.map(function (x) { return '<div class="small" style="padding:4px 0">' + dt(x.at) + ' · ' + (x.test ? 'тест' : WT[x.type] || esc(x.type)) + ' · ' + (x.sent_at ? 'ушло' : x.error ? 'ошибка: ' + esc(x.error) + ' (попыток: ' + x.attempts + ')' : 'в очереди') + '</div>'; }).join('') + '<button class="ghost sm" data-a="waRefresh" data-busy' + dis() + '>Обновить</button></div>';
+  var i = h.indexOf('<h2>Удалить КП</h2>');
+  return i >= 0 ? h.slice(0, i) + b + h.slice(i) : h + b;
+};
+A.waKey = function () { return run(async function () { await rpc('kap_wa_key_set', T({ p_value: val('wa_key') })); await loadWa(); S.info = 'Ключ сохранён'; }); };
+A.waOn = function (on) { if (on === '1' && !confirm('Включить отправку отчётов в WhatsApp? С этого момента каждый новый отчёт участника уйдёт на сервер бота.')) return; return run(async function () { await rpc('kap_wa_set', T({ p_on: on === '1', p_program: null, p_course: null })); await loadWa(); S.info = on === '1' ? 'Отправка включена' : 'Отправка выключена'; }); };
+A.waTest = function () { return run(async function () { await rpc('kap_wa_test', T()); await loadWa(); S.info = 'Тестовый отчёт поставлен в очередь. Через минуту нажмите «Обновить»'; }); };
+A.waApiKey = function () { if (S.wa && S.wa.has_api_key && !confirm('Создать новый ключ? Старый перестанет работать, боту нужно будет дать новый.')) return; return run(async function () { var r = await rpc('kap_wa_api_key_new', T()); S.waKey = r.key; await loadWa(); S.info = 'Ключ создан'; }); };
+A.waRefresh = function () { return run(async function () { await loadWa(); }); };
+ERR.need_key = 'Сначала сохраните ключ вебхука'; ERR.bad_key = ERR.bad_key || 'Ключ не похож на настоящий: проверьте, что вставили его целиком';
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
