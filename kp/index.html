@@ -1500,7 +1500,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-104007', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-105855', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1984,12 +1984,12 @@ V.task = function () {
 
 /* ---- WhatsApp: подключение к боту (только владелец сайта) ---- */
 var WA_GET = 'https://puyrnyhpojwjtktoqmqc.supabase.co/functions/v1/kap-wa-status';
-async function loadWa() { S.wa = null; if (S.me && S.me.is_owner) { try { S.wa = await rpc('kap_wa_state', T()); } catch (e) {} } }
+async function loadWa() { S.wa = null; try { S.wa = await rpc('kap_wa_state', T()); } catch (e) {} }
 var A_openAdmin_wa = A.openAdmin;
 A.openAdmin = function () { return Promise.resolve(A_openAdmin_wa()).then(function () { return loadWa(); }).then(function () { render(); }); };
 var V_admin_wa = V.admin;
 V.admin = function () {
-  var h = V_admin_wa(), w = S.wa; if (!w || !S.me || !S.me.is_owner) return h;
+  var h = V_admin_wa(), w = S.wa; if (!w || !S.me) return h;
   var WT = { morning_ritual: 'Утренний ритуал', evening_ritual: 'Вечерний ритуал', homework: 'Домашнее задание', training: 'Тренировка', cs_closed: 'Цена слова закрыта' };
   var b = '<h2>WhatsApp-бот</h2><p class="small muted">Отчёты участников уходят на сервер бота: имя, телефон и дословный текст. Отчёт сначала сохраняется на сайте, отправка идёт отдельно и сайт не задерживает.</p>' +
     '<div class="card"><div class="kv"><span>Отправка</span><span>' + (w.enabled ? 'Включена' : 'Выключена') + '</span></div><div class="kv"><span>Адрес бота</span><span style="overflow-wrap:anywhere">' + esc(w.url || '') + '</span></div><div class="kv"><span>Ключ вебхука</span><span>' + (w.has_key ? 'задан ' + dt(w.key_at) : 'не задан') + '</span></div><div class="kv"><span>В очереди / отправлено / не ушло</span><span>' + w.pending + ' / ' + w.sent + ' / ' + w.failed + '</span></div>' +
