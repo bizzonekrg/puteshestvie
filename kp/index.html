@@ -1507,7 +1507,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-163629', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-163651', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2028,7 +2028,7 @@ async function pushLoad() {
   if (sub && !st.on && Notification.permission === 'granted') { try { await pushSend(sub); st.on = true; } catch (e) {} }
   st.sub = !!sub; S.push = st; pushBadge(st.badge); return st;
 }
-function pushRow(k, title, desc) { var on = S.push.prefs[k]; return vitem('bell', title, desc, '<button class="btn ' + (on ? '' : 'secondary ') + 'sm" data-a="pushPref" data-id="' + k + '"'>' + (on ? 'Включено' : 'Выключено') + '</button>'); }
+function pushRow(k, title, desc) { var on = S.push.prefs[k]; return vitem('bell', title, desc, '<button class="btn ' + (on ? '' : 'secondary ') + 'sm" data-a="pushPref" data-id="' + k + '">' + (on ? 'Включено' : 'Выключено') + '</button>'); }
 function pushBody() {
   var st = S.push || {}, h = '';
   if (!PUSH_OK) {
@@ -2042,7 +2042,7 @@ function pushBody() {
   if (den) h += '<p class="small" style="margin-top:10px">Уведомления запрещены в настройках телефона для этого приложения. Разрешите их в настройках и откройте это окно снова.</p>';
   h += '<div class="list" style="margin-top:12px">';
   if (!st.on) h += '<button class="btn" data-a="pushOn"' + (den ? ' disabled' : '') + '>Включить Push-уведомления</button>';
-  else h += '<button class="btn" data-a="pushTest"'>Проверить уведомление</button><button class="btn ghost" data-a="pushOff"'>Отключить на этом устройстве</button>';
+  else h += '<button class="btn" data-a="pushTest">Проверить уведомление</button><button class="btn ghost" data-a="pushOff">Отключить на этом устройстве</button>';
   h += '</div>';
   if (st.on) {
     h += '<div class="divider"></div>';
