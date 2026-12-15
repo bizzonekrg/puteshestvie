@@ -1507,7 +1507,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-163651', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-164335', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2057,12 +2057,20 @@ A.pushOpen = function () { return run(async function () { await pushLoad(); push
 A.pushOn = function () {
   var ask; try { ask = Notification.requestPermission(); } catch (e) { ask = Promise.resolve('denied'); }
   return run(async function () {
-    var perm = await ask; if (perm !== 'granted') { pushModal(); throw new Error('push_denied'); }
-    if (!S.push || !S.push.pub) throw new Error('push_wait');
-    var reg = await navigator.serviceWorker.register('sw.js', { scope: './' }); await navigator.serviceWorker.ready;
-    var sub = await reg.pushManager.getSubscription();
-    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKey(S.push.pub) });
-    await pushSend(sub); await pushLoad(); pushModal(); S.info = 'Уведомления включены. Нажмите «Проверить уведомление»';
+    var step = 'разрешение';
+    try {
+      var perm = await ask; if (perm !== 'granted') { pushModal(); throw new Error('push_denied'); }
+      if (!S.push || !S.push.pub) throw new Error('push_wait');
+      step = 'служба'; var reg = await navigator.serviceWorker.register('sw.js', { scope: './' });
+      step = 'запуск службы'; await navigator.serviceWorker.ready;
+      step = 'подписка'; var sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKey(S.push.pub) });
+      step = 'сохранение'; await pushSend(sub);
+      step = 'проверка'; await pushLoad(); pushModal(); S.info = 'Уведомления включены. Нажмите «Проверить уведомление»';
+    } catch (e) {
+      if (e && ERR[e.message] && e.message !== 'unknown') throw e;
+      ERR.push_dbg = 'Не получилось включить уведомления (шаг «' + step + '»): ' + esc(String((e && e.name) || '') + ' ' + String((e && e.message) || e).slice(0, 160)); throw new Error('push_dbg');
+    }
   });
 };
 A.pushOff = function () { return run(async function () { var sub = await pushSubNow(); if (sub) { try { await rpc('kap_push_unsub', T({ p_endpoint: sub.endpoint })); } catch (e) {} try { await sub.unsubscribe(); } catch (e) {} } await pushLoad(); pushModal(); S.info = 'Уведомления на этом устройстве отключены'; }); };
