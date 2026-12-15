@@ -77,6 +77,208 @@ a{color:#f17a71}
 @media(max-width:760px){.legacy .row{flex-wrap:wrap}.head .btn{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.toast{animation:none!important}}
 .content>.card.hot,.content>.err{margin-bottom:16px}
+.quick-report .navicon{position:relative}
+.quick-report .qn{position:absolute;top:-6px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fff;color:#d94138;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #15181e}
+.quick-report.active{color:var(--accent)}
+.bcard{cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
+.bcard h3{margin-top:8px}
+.bcard .bbig{font-size:30px;font-weight:800;line-height:1.1}
+.bcard .bbig .small{font-size:14px;font-weight:600}
+.bcard .bfoot{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.bgrid{gap:12px}
+@media(max-width:720px){.bgrid{grid-template-columns:1fr 1fr}.bcard{padding:14px}.bcard .bbig{font-size:26px}}
+.bad{color:#ff8f85}.warm{color:#f1bd73}.accent{color:var(--accent);display:flex;align-items:center;gap:6px;font-weight:700}
+.accent svg{width:16px;height:16px}
+.hero .eyebrow{margin-bottom:8px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.btable{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+.btable th,.btable td{padding:10px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel)}
+.btable th button{background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:4px 2px;min-height:32px}
+.btable th.on button{color:var(--accent)}
+.btable td.pin,.btable th.pin{position:sticky;z-index:1}
+.btable .p0{left:0;width:38px;min-width:38px}
+.btable .p1{left:38px;text-align:left;min-width:150px;max-width:170px;white-space:normal;box-shadow:6px 0 8px -6px #000a}
+.btable tbody tr{cursor:pointer}
+.btable tfoot td{border-bottom:0;font-weight:700}
+.btable td.num{font-weight:800}
+.ratebar{height:6px;border-radius:3px;background:#242831;margin-top:8px;overflow:hidden}
+.ratebar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#d94138,#ee5145)}
+tr.me .ratebar i{background:#51c995}
+.ranking{table-layout:fixed}
+.ranking th:first-child,.ranking td:first-child{width:54px;padding-left:2px}
+.ranking th:last-child,.ranking td:last-child{width:76px;padding-right:8px;white-space:nowrap}
+.ranking th{letter-spacing:.4px;white-space:nowrap}
+.ranking td:nth-child(2){overflow-wrap:anywhere}
+.ranking td:nth-child(2) .row{align-items:center;min-width:0}
+.ranking td:nth-child(2) .row b{min-width:0}
+.ranking .avatar{flex:none}
+.card.obd{background:linear-gradient(135deg,#1c1f26,#231c1f)}
+.card.obd .ring{width:86px;height:86px;flex:none}
+.card.obd .ring b{font-size:18px}
+.vtabs .tab[disabled]{opacity:.6}
+
+.plan-month{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:8px;margin-bottom:16px}
+.plan-month .iconbtn{width:44px;height:44px;display:grid;place-items:center}
+.plan-month .prev svg{transform:rotate(180deg)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.calendar-grid .weekday{font-size:11px;color:var(--muted);padding-bottom:8px}
+.calendar-day{min-width:0;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;color:var(--text);border:1px solid transparent;border-radius:11px;font-weight:650;font-size:14px}
+.calendar-day.today{border-color:#a85b52}
+.calendar-day.selected{background:#362329;color:#ff8178;border-color:#a85b52}
+.calendar-day:active{transform:scale(.94)}
+.cal-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.cal-dot.blank{visibility:hidden}
+.plan-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.plan-row:last-child{border-bottom:0}
+.plan-date{min-width:62px;text-align:center;display:grid;gap:2px}
+.plan-date b{font-size:21px}
+.plan-date span{font-size:11px;color:var(--muted)}
+.plan-row .grow{min-width:0}
+.plan-row .grow h3{margin:0 0 3px}
+.plan-row .iwrap{flex-shrink:0}
+.plan-legend{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:14px}
+.plan-legend .cal-dot{flex:none}
+.plan-today{margin-top:12px}
+.plan-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.plan-layout{grid-template-columns:1fr}.calendar-grid{gap:3px}.calendar-day{min-height:43px}.plan-row{gap:9px}}
+.plan7-intro.hero{min-height:0;margin-bottom:14px}
+.plan7-intro .value{white-space:nowrap}
+.plan7-events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan7-event.hero{min-height:0;padding:16px;text-align:left;transition:transform .18s,border-color .18s}
+.plan7-event:hover{transform:translateY(-2px);border-color:#80504d}
+.plan7-event .row{justify-content:space-between;gap:5px;margin-bottom:13px}
+.plan7-event .value{font-size:25px;margin:7px 0;line-height:1.15}
+.plan7-event h3{font-size:13px}
+.plan7-event p{margin-top:4px}
+.plan7-event .iwrap{flex-shrink:0}
+.plan7-taskhead{gap:10px;flex-wrap:wrap}
+.plan7-taskhead .btn{min-height:44px}
+.plan7-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.plan7-stat{text-align:left;padding:14px}
+.plan7-stat .value{margin-top:6px}
+.plan7-task{width:100%;text-align:left;display:grid;gap:12px;transition:border-color .18s}
+.plan7-task:hover{border-color:#80504d}
+.plan7-task .row .grow{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+.plan7-task .plan7-foot .grow{display:block;flex:1}
+.plan7-task .plan7-foot>span{white-space:nowrap}
+.plan7-task> .row:first-child>.grow{flex:1}
+.plan7-task h2{font-size:18px}
+.plan7-excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.plan7-meta{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.plan7-meta svg{width:15px;height:15px}
+.plan7-danger{color:#ff8178!important}
+.plan7-fulltext{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+.plan7-inner{padding:13px}
+.plan7-members{display:grid;gap:6px}
+.plan7-member{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text)}
+.plan7-member input{width:20px!important;height:20px;accent-color:var(--accent);flex:none}
+.plan7-member small{display:block;color:var(--muted)}
+.plan7-comment{padding:12px;margin-bottom:8px}
+.plan7-comment .row{justify-content:space-between;flex-wrap:wrap}
+.plan7-task .progress{margin-top:0}
+.plan7-task .divider{margin:0}
+.plan7-intro .divider{margin:14px 0}
+.plan7-events .small{font-size:11px}
+@media(max-width:600px){.plan7-events{gap:7px}.plan7-event.hero{padding:10px;border-radius:14px}.plan7-event .row{align-items:flex-start;flex-direction:column;margin-bottom:9px}.plan7-event .iwrap{width:30px;height:30px}.plan7-event .value{font-size:18px;letter-spacing:-.5px}.plan7-event h3{font-size:12px;line-height:1.25}.plan7-events .small{font-size:10px}.plan7-stat{padding:12px}.plan7-taskhead .btn{padding:10px 12px}.plan7-task .row .tag{font-size:10px}.plan7-task h2{font-size:17px}.plan7-meta{gap:7px 12px}.plan7-task .card{min-width:0}}
+.stack{display:grid;gap:10px}
+.card.v3.plan7-task{display:grid;gap:12px}
+button.plan7-event,button.plan7-task,button.plan7-stat{color:var(--text);font:inherit;cursor:pointer}
+.plan7-comments{display:grid;gap:0}
+.app.vm .top{height:122px;flex-wrap:wrap;align-content:center;row-gap:8px}
+.viewmode{flex:0 0 100%;display:flex;align-items:center;gap:10px;min-width:0;padding-bottom:3px}
+.viewmode-label{font-size:11px;font-weight:650;color:var(--muted,#969daa);white-space:nowrap}
+.viewmode-control{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid #282d36;border-radius:11px;background:#171a20;max-width:320px;flex:1;min-width:0}
+.viewmode-control button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:36px;padding:5px 7px;font:inherit;font-size:12px;font-weight:650;white-space:nowrap;color:#969daa;border:1px solid transparent;background:transparent;border-radius:8px;cursor:pointer;transition:background .18s,color .18s}
+.viewmode-control button[aria-pressed=true]{background:#382529;border-color:#543337;color:#ff8178}
+.viewmode-control button:focus-visible{outline:2px solid #ee5145;outline-offset:2px}
+.viewmode-control svg{width:15px;height:15px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.app.vm .top{height:109px;row-gap:4px}.app.vm .mobile-sub{top:109px}.viewmode-control{max-width:none}.viewmode-label{font-size:10px}.viewmode{gap:7px}.viewmode-control button{min-height:34px;font-size:11px;gap:4px}}
+@media(max-width:350px){.viewmode-control button svg{display:none}}
+@media(prefers-reduced-motion:reduce){.viewmode-control button{transition:none}}
+.link{background:none;color:#f17a71;font-weight:650;padding:0;text-align:left}
+.pos{color:var(--green)}
+.neg{color:#f37b73}
+.clickcard{text-align:left;width:100%;color:var(--text);cursor:pointer}
+.clickcard:hover{border-color:#535660}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.filters input,.filters select{min-width:0;font-size:13px}
+.listline{display:flex;gap:10px;align-items:center;width:100%;background:transparent;text-align:left;color:var(--text);padding:12px 0;border-bottom:1px solid var(--line)}
+.listline:last-child{border:0}
+.listline .grow{flex:1;min-width:0}
+.listline .tag{white-space:normal;text-align:right}
+@media(max-width:760px){.filters{gap:6px}}
+.scopebar label{display:block;margin-bottom:5px}
+.scopebar>div{min-width:0}
+.hero .big .small,.denom{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.ring3{width:108px;height:108px}
+.ring3 b{font-size:25px}
+.ring3 .small{font-size:10px}
+.journey{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.journey-dates{display:flex;justify-content:space-between;gap:8px}
+.journey-dates b{display:block}
+.daily-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:16px;display:flex;flex-direction:column;gap:0;overflow:hidden}
+.kpi-open{width:100%;background:transparent;text-align:left;padding:0;display:block;min-width:0}
+.kpi-open>.row,.queue-card>.row{justify-content:space-between;color:var(--muted);margin-bottom:13px}
+.kpi h3{font-size:14px;line-height:1.3;margin-bottom:10px;min-height:34px}
+.kpi .value{font-size:31px;margin-bottom:6px}
+.kpi .small{font-size:11px;min-height:17px}
+.kpi .progress{height:6px;margin:11px 0 10px}
+.kpi-status{display:flex;flex-wrap:wrap;gap:4px 8px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.kpi-status button{background:transparent;color:var(--muted);font-size:11px;min-height:30px;padding:2px 0;white-space:nowrap}
+.kpi-status button span{font-weight:800;font-size:13px}
+.warm{color:#f1bd73}
+.secondary-kpi .kpi-status{margin-top:12px}
+.assignment .listline{padding:0;border:0}
+.assignment-stats .pos{color:var(--green)}
+.assignment-stats .warm{color:#f1bd73}
+.assignment-stats .neg{color:#f37b73}
+.card.kpi:has(.kpi-open:hover){border-color:#48424a}
+.kpi-open:active,.clickcard:active{transform:scale(.99)}
+.kpi-status button:hover,.assignment-stats button:hover{color:var(--text)}
+@media(max-width:1000px){.daily-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.leadership-hero .ring3{width:98px;height:98px}.daily-grid{gap:9px}.kpi{padding:13px}.kpi h3{font-size:13px;min-height:32px;margin-bottom:7px}.kpi .value{font-size:28px}.kpi .denom{font-size:13px}.kpi .iwrap{width:34px;height:34px}.kpi-open>.row,.queue-card>.row{margin-bottom:9px}.kpi .small{line-height:1.3;min-height:28px}.kpi-status{gap:3px 8px;padding-top:5px}.kpi-status button{min-height:28px;font-size:10px}.assignment .listline .iwrap{width:32px;height:32px}.ring3{width:95px;height:95px}}
+@media(max-width:350px){.kpi{padding:10px}.kpi h3{font-size:12px}.kpi .value{font-size:25px}.kpi-status{gap:2px 5px}.kpi-status button{font-size:10px}}
+.scopebar{margin-bottom:8px}
+@media(max-width:760px){.scopebar input,.scopebar select{padding:9px 10px}.kpi h3{min-height:23px}.kpi .small{min-height:17px}.kpi-status button{min-height:32px}}
+.v4-scope{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}
+.scope-date{padding:5px 0 5px 8px}
+.scope-date b{font-size:13px}
+.v4-hero{margin-bottom:12px}
+.v4-daily{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.v4-tile{width:100%;text-align:left;color:var(--text);min-height:178px;transition:border-color .2s,transform .2s}
+.v4-tile>.row{justify-content:space-between;margin-bottom:10px;color:var(--muted)}
+.v4-tile h3{min-height:0;margin:0 0 7px}
+.v4-tile .small{min-height:0}
+.v4-tile .value{font-size:clamp(23px,4vw,32px)}
+.v4-tile .progress{margin:9px 0}
+.v4-tile:hover{border-color:#65504e}
+.v4-tile:active{transform:scale(.98)}
+.v4-foot{font-size:11px;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:7px;margin-top:auto}
+.v4-obd{width:100%;text-align:left;color:var(--text);margin-top:12px;display:grid;gap:12px;min-height:0}
+.v4-obd .ring3{width:84px;height:84px}
+.v4-obd .value{font-size:clamp(26px,4vw,36px)}
+.v4-details{margin-top:12px}
+.v4-details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.v4-details[open] summary{margin-bottom:12px}
+.v4-table{overflow:auto;max-width:100%;isolation:isolate}
+.v4-table table{min-width:1000px;width:100%;table-layout:auto}
+.v4-table th,.v4-table td{white-space:nowrap;text-align:right;padding:12px 10px;min-width:56px}
+.v4-table th:first-child,.v4-table td:first-child{position:sticky;left:0;min-width:46px;width:46px;max-width:46px;z-index:2;background:var(--panel);text-align:center;padding:10px 5px}
+.v4-table th:nth-child(2),.v4-table td:nth-child(2){position:sticky;left:46px;min-width:128px;max-width:128px;z-index:2;background:var(--panel);box-shadow:5px 0 9px #0003;text-align:left;white-space:normal}
+.v4-table th{font-size:11px}
+.v4-table tfoot td{font-weight:800;border-top:1px solid var(--line);color:var(--text)}
+.v4-table tr:hover td:first-child,.v4-table tr:hover td:nth-child(2){background:var(--panel)}
+.v4-table .small{font-size:10px}
+.v4-table .ranking td{font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.v4-daily{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.v4-daily{gap:9px}.v4-tile{min-height:174px;padding:12px}.v4-tile h3{font-size:13px;min-height:30px}.v4-tile .value{font-size:27px}.v4-tile .denom{font-size:12px}.v4-tile .small{font-size:11px}.v4-foot{font-size:10px}.v4-hero .big{font-size:37px}.v4-hero .ring3{width:90px;height:90px}.v4-table td:nth-child(2),.v4-table th:nth-child(2){min-width:115px;max-width:115px}.v4-table td{font-size:12px}.v4-obd .ring3{width:75px;height:75px}.v4-obd .ring3 b{font-size:20px}.v4-obd .row{gap:7px}}
+@media(max-width:350px){.v4-tile{padding:10px}.v4-tile h3{font-size:12px}.v4-tile .value{font-size:24px}.v4-tile .denom{font-size:11px}.v4-tile .small{font-size:10px}.scope-date b{font-size:11px}}
+.card.v3.v4-tile,.card.v3.clickcard,.card.v3.v4-obd{width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.card.v3.v4-tile{display:flex;flex-direction:column}
+.card.v3.journey{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.pvnote{display:none}
+button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer;background:transparent}
 </style>
 </head>
 <body>
@@ -1298,7 +1500,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-090031', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-091138', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1353,6 +1555,383 @@ if (updOn()) {
   setInterval(function () { if (document.visibilityState === 'visible') updCheck(false); }, 300000);
   setTimeout(function () { updCheck(true); }, 1500);
 }
+
+/* ===== V8, этап 1: кабинет старших (Обзор / План / Проверка / Команда / Профиль) ===== */
+function lead() { return isStaff() && !asst(); }
+var G_MEMBER = GROUPS, G_LEAD = [['home', 'Обзор', 'home', ['home', 'rituals', 'tasks', 'cs']], ['plan', 'План', 'calendar', ['plan']], ['report', 'Проверка', 'check', ['review']], ['team', 'Команда', 'users', ['team', 'group', 'ranking']], ['profile', 'Профиль', 'user', ['profile', 'goals', 'activities', 'rules', 'admin']]];
+PAGES.push(['plan', 'План', 'calendar'], ['review', 'Проверка', 'check']);
+VIEW_PAGE.plan = 'plan'; VIEW_PAGE.review = 'review';
+SHELL.push('plan', 'review');
+var pageOk0 = pageOk;
+pageOk = function (id) { if (id === 'plan' || id === 'review') return lead(); return pageOk0(id); };
+function qCount() { var q = S.bd && S.bd.queue; return q ? (q.inv || 0) + (q.goals || 0) + (q.cs || 0) : 0; }
+async function loadBoard() { try { S.bd = await rpc('kap_staff_board', P({ p_group: S.bg || null })); } catch (e) { S.bd = null; } }
+
+var shell0 = shell;
+shell = function (html) {
+  var ld = lead();
+  GROUPS = ld ? G_LEAD : G_MEMBER; SUBT.home = ld ? 'Обзор' : 'Мой день';
+  var out = shell0(html);
+  if (ld) {
+    var n = qCount(), on = curPage() === 'review';
+    out = out.replace(/<button class="quick-report" data-a="sheet"[\s\S]*?<\/button>/, '<button class="quick-report' + (on ? ' active' : '') + '" data-a="page" data-id="review"' + (on ? ' aria-current="page"' : '') + ' aria-label="Проверка' + (n ? ': ' + n : '') + '"><span class="navicon">' + I('check') + (n ? '<b class="qn">' + n + '</b>' : '') + '</span><span>Проверка</span></button>');
+  }
+  return out;
+};
+
+var A_page8 = A.page;
+A.page = function (id) {
+  if ((id === 'plan' || id === 'review') && lead()) { S.modal = null; S.menu = false; return A.tab(id); }
+  return A_page8(id);
+};
+var L_day8 = L.day;
+L.day = async function () { await L_day8(); if (lead()) await loadBoard(); };
+L.rits = L.day;
+var L_team8 = L.team;
+L.team = async function () { await L_team8(); if (lead()) await loadBoard(); };
+L.plan = async function () { await loadBoard(); };
+L.review = async function () {
+  await loadBoard();
+  try { S.inv = await rpc('kap_involves_state', P()); } catch (e) { S.inv = null; }
+  try { S.gl = await rpc('kap_goals_state', P()); } catch (e) { S.gl = null; }
+};
+var L_inv8 = L.inv, L_goals8 = L.goals;
+L.inv = async function () { await L_inv8(); if (lead() && S.view === 'review') await loadBoard(); };
+L.goals = async function () { await L_goals8(); if (lead() && S.view === 'review') await loadBoard(); };
+
+A.bgrp = function (id) { S.bg = id || null; return run(async function () { await loadBoard(); }); };
+A.bsort = function (k) { if (S.bs === k) S.bsd = !S.bsd; else { S.bs = k; S.bsd = false; } render(); };
+
+function scopeName() { var b = S.bd, n = 'Весь КП'; ((b && b.groups) || []).forEach(function (g) { if (g.id === S.bg) n = g.title; }); return n; }
+/* обзор старших: разметка и классы из утверждённого прототипа leadership-v8.1 */
+function ring3(v, label) { var has = v != null; return '<div class="ring ring3"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44" fill="none"/><circle class="fill" cx="50" cy="50" r="44" fill="none" stroke-dashoffset="' + (276 * (1 - Math.max(0, Math.min(100, has ? v : 0)) / 100)) + '"/></svg><div class="center"><b>' + (has ? v + '%' : '—') + '</b><span class="small">' + label + '</span></div></div>'; }
+function pbar(a, b) { return '<div class="progress green"><i style="width:' + (b ? Math.min(100, a / b * 100) : 0) + '%"></i></div>'; }
+function ppct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+function tile4(t) { return '<button class="card kpi v4-tile" ' + t.action + '><div class="row"><div class="iwrap red">' + I(t.icon) + '</div><span class="spacer"></span>' + I('chevron') + '</div><h3>' + t.title + '</h3><div class="value">' + t.value + (t.den ? ' <span class="denom">' + t.den + '</span>' : '') + '</div><p class="small">' + t.sub + '</p>' + (t.progress == null ? '' : '<div class="progress green"><i style="width:' + Math.max(0, Math.min(100, t.progress)) + '%"></i></div>') + (t.foot ? '<div class="v4-foot">' + t.foot + '</div>' : '') + '</button>'; }
+function scopeOnly() {
+  var b = S.bd, g = (b && b.groups) || [];
+  return '<div class="filters scopebar v4-scope"><div><label class="small" for="groupInput">Малая группа</label><select id="groupInput"><option value=""' + (S.bg ? '' : ' selected') + '>Все группы</option>' + g.map(function (x) { return '<option value="' + x.id + '"' + (S.bg === x.id ? ' selected' : '') + '>' + esc(x.title) + '</option>'; }).join('') + '</select></div><div class="scope-date"><div class="small">Срез данных</div><b>' + (b ? pFmtNow(b.at) : '') + '</b><div class="small">Время Астаны</div></div></div>';
+}
+function pFmtNow(iso) { var s = toInput(iso); return Number(s.slice(8, 10)) + ' ' + PM[Number(s.slice(5, 7)) - 1] + ' · ' + s.slice(11); }
+document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'groupInput') A.bgrp(ev.target.value); });
+function grpTabs() { return scopeOnly(); }
+function ritTile(k) {
+  var b = S.bd, r = k === 'm' ? b.ur : b.vr, n = r.total, win = k === 'm' ? '06:00–08:59' : '20:00–22:59', t = { title: k === 'm' ? 'Утренний ритуал' : 'Вечерний ритуал', icon: k === 'm' ? 'sun' : 'moon', action: 'data-a="tab" data-id="rit" data-x="' + (k === 'm' ? 'morning' : 'evening') + '"' };
+  if (r.state === 'off') { t.value = '—'; t.sub = 'Ритуалы не идут'; t.progress = 0; t.foot = win; return t; }
+  if (r.state === 'before') { t.value = '—'; t.sub = 'Окно ещё не открыто'; t.progress = 0; t.foot = win + ' · ' + n + ' ожидается'; return t; }
+  t.value = r.ok; t.den = '/ ' + n; t.sub = 'Вовремя · ' + win; t.progress = ppct(r.ok, n);
+  t.foot = '<b class="neg">' + r.late + '</b> поздно · <b class="neg">' + r.none + '</b> ' + (r.state === 'open' ? 'ожидается' : 'нет') + (k === 'm' ? '<br><span>Бадди: ' + (r.buddy || 0) + '/' + n + ' отметили</span>' : '');
+  return t;
+}
+var V_day8 = V.day;
+V.day = function () {
+  var d = S.day, b = S.bd;
+  if (!lead() || !d || d.is_member || !b) return V_day8();
+  var c = b.course, s = b.scope, iv = b.inv, q = qCount(), o = S.obd, all = !S.bg;
+  var sub = ROLE[b.role] + (c.day ? ' · День ' + c.day + (c.total ? ' из ' + c.total : '') : ' · КП ещё не началась') + (c.left != null ? ' · До финала ' + c.left + ' ' + plural(c.left, 'день', 'дня', 'дней') : '');
+  var urp = b.ur.state === 'open' || b.ur.state === 'closed' ? ppct(b.ur.ok, b.ur.total) : null;
+  var tiles = [ritTile('m'), ritTile('e'),
+    { title: 'Домашние задания', icon: 'tasks', value: b.dz.done, den: '/ ' + b.dz.all, sub: 'Сданных работ · ' + b.dz.tasks + ' ' + plural(b.dz.tasks, 'задание', 'задания', 'заданий'), progress: ppct(b.dz.done, b.dz.all), action: 'data-a="page" data-id="tasks"', foot: '<b class="pos">' + b.dz.done + '</b> принято · <b class="' + (b.dz.miss ? 'neg' : 'warm') + '">' + b.dz.miss + '</b> не сдано к сроку' },
+    { title: 'Цена слова', icon: 'shield', value: b.cs.open, sub: 'Открытые обязательства', action: 'data-a="page" data-id="cs"', foot: '<b class="neg">' + b.cs.overdue + '</b> проср. · <b class="warm">' + b.cs.review + '</b> проверка' },
+    { title: 'Вовлечения', icon: 'users', value: iv.ok, den: all && iv.goal ? '/ ' + iv.goal : '', sub: 'Подтверждённые · ' + esc(scopeName()), progress: all && iv.goal ? ppct(iv.ok, iv.goal) : null, action: 'data-a="tab" data-id="inv"', foot: '<b class="warm">' + iv.pending + '</b> на подтверждении' },
+    { title: 'На проверке', icon: 'check', value: q, sub: 'Отчёты ждут решения', action: 'data-a="page" data-id="review"', foot: 'Все виды отчётов в одном месте' }];
+  var h = vhead(first(d.name) + ', команда на связи.', sub) + scopeOnly() +
+    '<div class="card v3 hero v4-hero"><div class="row"><div class="spacer"><div class="eyebrow">' + esc(scopeName().toUpperCase()) + ' · РЕЗУЛЬТАТ</div><div class="big">' + s.points + ' <span class="small">' + plural(s.points, 'балл', 'балла', 'баллов') + '</span></div><p class="small">' + s.members + ' ' + plural(s.members, 'участник', 'участника', 'участников') + ' · ' + s.attention + ' ' + plural(s.attention, 'требует', 'требуют', 'требуют') + ' внимания</p><div class="divider"></div><button class="link" data-a="page" data-id="team">' + I('trophy') + ' Статистика команды ' + I('chevron') + '</button></div>' + ring3(urp, 'УР вовремя') + '</div></div>';
+  if (o) { var has = o.target != null; h += '<button class="card v3 hero v4-obd" data-a="page" data-id="obd"><div class="row"><div class="iwrap red">' + I('target') + '</div><div class="spacer"><h3>ОБД' + (o.title ? ' · ' + esc(o.title) : '') + '</h3><p class="small">Общий проект всего КП · только просмотр</p></div>' + I('chevron') + '</div><div class="row"><div class="spacer"><div class="value">' + money(o.collected) + '</div><p class="small">' + (has ? 'из ' + money(o.target) + ' · по данным участников' : 'Цель сбора не задана') + '</p></div>' + ring3(has ? Math.min(100, Number(o.pct)) : null, 'собрано') + '</div>' + pbar(Number(o.collected), has ? Number(o.target) : 0) + '<div class="small">Этап: ' + (o.stage ? esc(o.stage) : 'не указан') + (has ? ' · Осталось ' + money(o.left) : '') + '</div></button>'; }
+  h += vsection('Что происходит сегодня', '<div class="grid daily-grid v4-daily">' + tiles.map(tile4).join('') + '</div>');
+  h += vsection('Требуют внимания · ' + b.attention.length, '<div class="card v3">' + (b.attention.map(function (a) { return '<button class="listline" data-a="openMember" data-id="' + a.user_id + '"><div class="avatar">' + ini(a.name) + '</div><div class="grow"><h3>' + esc(a.name) + '</h3><p class="small">' + esc(a.group || 'без группы') + ' · <span class="neg">' + a.reasons.map(esc).join(' · ') + '</span></p></div>' + I('chevron') + '</button>'; }).join('') || '<div class="empty">Нет открытых отклонений</div>') + '</div>');
+  if (b.groups.length) h += vsection('Малые группы', '<div class="stack">' + b.groups.filter(function (g) { return all || g.id === S.bg; }).map(function (g) { return '<button class="card v3 clickcard" data-a="bgrp" data-id="' + g.id + '"><div class="row"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(g.title) + '</h3><p class="small">' + g.count + ' ' + plural(g.count, 'участник', 'участника', 'участников') + ' · ' + g.points + ' ' + plural(g.points, 'балл', 'балла', 'баллов') + '</p></div><b>' + (g.dz_all ? Math.round(g.dz_done / g.dz_all * 100) + '%' : '—') + '</b>' + I('chevron') + '</div>' + pbar(g.dz_done, g.dz_all) + '<p class="small">ДЗ: ' + g.dz_done + ' из ' + g.dz_all + ' работ</p></button>'; }).join('') + '</div>');
+  if (c.day && c.total) h += vsection('Путь к финалу', '<div class="card v3 journey"><div class="row"><div class="spacer"><div class="value">' + c.day + ' <span class="small">/ ' + c.total + ' дней</span></div><p class="small">' + c.left + ' ' + plural(c.left, 'день', 'дня', 'дней') + ' до финала</p></div>' + tag(esc((prog() || {}).title || 'КП')) + '</div>' + pbar(c.day, c.total) + '<div class="journey-dates"><div><span class="small">Старт</span><b>' + pLabel(c.start) + '</b></div><div><span class="small">Финал</span><b>' + pLabel(c.final) + '</b></div></div></div>');
+  return h;
+};
+
+var COLS = [['rank', '№'], ['name', 'Участник'], ['points', 'Баллы'], ['viol', 'Наруш.'], ['cs', 'ЦС'], ['tr', 'Трен.'], ['inv', 'ВВ'], ['dz', 'ДЗ'], ['ur', 'УР'], ['vr', 'ВР'], ['goals', 'Цели'], ['books', 'Книги'], ['meets', 'Встречи']];
+function boardTable() {
+  var b = S.bd, k = S.bs || 'rank', desc = !!S.bsd, rows = b.rows.slice();
+  rows.sort(function (x, y) { var a = x[k], c = y[k], r = typeof a === 'string' ? a.localeCompare(c, 'ru') : (k === 'rank' ? a - c : c - a); if (!r) r = x.rank - y.rank || x.name.localeCompare(y.name, 'ru'); return desc ? -r : r; });
+  var sum = {}; COLS.slice(2).forEach(function (c) { sum[c[0]] = 0; rows.forEach(function (r) { sum[c[0]] += r[c[0]] || 0; }); });
+  return '<div class="tblwrap"><table class="btable"><thead><tr>' + COLS.map(function (c, i) { return '<th class="' + (i < 2 ? 'pin p' + i : '') + (k === c[0] ? ' on' : '') + '"><button data-a="bsort" data-id="' + c[0] + '">' + c[1] + (k === c[0] ? (desc ? ' ↑' : ' ↓') : '') + '</button></th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function (r) { return '<tr data-a="openMember" data-id="' + r.user_id + '" role="button" tabindex="0"><td class="pin p0">' + r.rank + '</td><td class="pin p1"><b>' + esc(r.name) + '</b><div class="small">' + esc(r.group || 'без группы') + '</div></td><td class="num">' + r.points + '</td><td class="' + (r.viol ? 'bad' : '') + '">' + r.viol + '</td><td class="' + (r.cs ? 'bad' : '') + '">' + r.cs + '</td><td>' + r.tr + '</td><td>' + r.inv + '</td><td>' + r.dz + '/' + b.dz_tasks + '</td><td>' + r.ur + '</td><td>' + r.vr + '</td><td>' + r.goals + '</td><td>' + r.books + '</td><td>' + r.meets + '</td></tr>'; }).join('') +
+    '</tbody><tfoot><tr><td class="pin p0"></td><td class="pin p1"><b>Итого</b></td>' + COLS.slice(2).map(function (c) { return '<td>' + (c[0] === 'dz' ? sum.dz + '/' + b.dz_tasks * rows.length : sum[c[0]]) + '</td>'; }).join('') + '</tr></tfoot></table></div>' +
+    '<p class="small muted" style="margin-top:8px">№ — место в общем рейтинге всей КП, от сортировки и фильтра группы не меняется. Наруш. — сколько раз участник стал причиной «Цены слова». ЦС — открытые обязательства. ВВ — подтверждённые вовлечения на «Спарту». ДЗ — сдано общих заданий. УР и ВР — ритуалы, сданные вовремя, за всю КП. Строка открывает карточку участника.</p>';
+}
+var V_team8 = V.team;
+V.team = function () {
+  var b = S.bd;
+  if (!lead() || !b) return V_team8();
+  var iv = b.inv, pc = iv.team_goal ? Math.round(iv.team_ok / iv.team_goal * 100) : null;
+  return vhead('Команда', 'Все показатели участников в одной таблице.') + grpTabs() +
+    '<div class="grid g3">' + vmetric('Участники', b.scope.members, 'users', '', 'data-a="tab" data-id="people"') + vmetric('Баллы · ' + esc(scopeName()), b.scope.points, 'trophy', 'red', 'data-a="page" data-id="ranking"') + vmetric('Командная планка', iv.team_ok + (iv.team_goal ? ' / ' + iv.team_goal : ''), 'target', '', 'data-a="tab" data-id="inv"') + '</div>' +
+    (pc == null ? '' : '<div class="card v3 section">' + vprog(pc) + '<p class="small">Вовлечения на «Спарту», вся КП: ' + pc + '% · осталось ' + Math.max(0, iv.team_goal - iv.team_ok) + '</p></div>') +
+    vsection('Участники · ' + esc(scopeName()), boardTable()) +
+    '<div class="row wrap section">' + vbtn('Рейтинг', 'page', 'secondary', 'trophy', ' data-id="ranking"') + vbtn('Малые группы', 'page', 'secondary', 'users', ' data-id="group"') + vbtn('Бади', 'tab', 'secondary', 'users', ' data-id="buddy"') + vbtn('Участники', 'tab', 'secondary', 'user', ' data-id="people"') + '</div>';
+};
+
+V.review = function () {
+  var b = S.bd || { queue: {} }, iv = S.inv || { queue: [] }, gl = S.gl || { queue: [] }, n = qCount();
+  var h = vhead('Проверка', n ? 'Отчёты, которые ждут решения: ' + n : 'Всё проверено, очередь пуста.');
+  var ivq = iv.can_check ? iv.queue : [];
+  h += vsection('Вовлечения', '<div class="card v3">' + (ivq.map(function (v) { return '<div class="item wrap"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(v.name) + '</h3><div class="small">' + DEST[v.dest] + '</div><div class="small">Вовлёк: ' + esc(v.by) + ' · ' + dt(v.at) + '</div><div class="row" style="margin-top:10px;gap:8px">' + vbtn('Принять', 'invOk', 'sm', '', ' data-id="' + v.id + '"') + vbtn('Отклонить', 'invNo', 'secondary sm', '', ' data-id="' + v.id + '"') + '</div></div></div>'; }).join('') || '<div class="empty">' + (iv.can_check ? 'Новых вовлечений на проверку нет' : 'Вовлечения проверяют куратор и ассистент') + '</div>') + '</div>', tag(String(ivq.length)));
+  var gq = (gl.is_staff && gl.queue) || [];
+  h += vsection('Цели', '<div class="card v3">' + (gq.map(function (g) { return '<div class="item wrap"><div class="iwrap">' + I('target') + '</div><div class="spacer"><h3>' + esc(g.title) + '</h3><div class="small">' + esc(g.name) + (g.target != null ? ' · ' + g.fact + ' / ' + g.target + ' ' + esc(g.unit || '') : '') + '</div>' + (g.criterion ? '<div class="small">Критерий: ' + esc(g.criterion) + '</div>' : '') + '<div class="pre" style="margin-top:6px">' + esc(g.proof || '') + '</div><div class="row" style="margin-top:10px;gap:8px">' + vbtn('Принять', 'goalOk', 'sm', '', ' data-id="' + g.id + '"') + vbtn('Отклонить', 'goalNo', 'secondary sm', '', ' data-id="' + g.id + '"') + '</div></div></div>'; }).join('') || '<div class="empty">Достижений на подтверждение нет</div>') + '</div>', tag(String(gq.length)));
+  h += vsection('Цена слова', '<div class="card v3">' + vitem('shield', 'Видео на проверке: ' + (b.queue.cs || 0), 'Видео с кирпичом и берпи смотрят и принимают в разделе «Цена слова»', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="cs"')) + '</div>', tag(String(b.queue.cs || 0)));
+  return h + '<p class="small muted" style="margin-top:14px">Домашние задания, книги, ритуалы и тренировки сюда не попадают: по действующим правилам они засчитываются сразу, без решения старшего.</p>';
+};
+
+V.plan = function () {
+  var b = S.bd, c = (b && b.course) || {}, p = prog() || {};
+  var ev = (c.start ? vitem('calendar', 'Старт КП', day(c.start), tag('Прошёл', 'green'), true) : '') + (c.final ? vitem('calendar', 'Финальный тренинг, первый день', day(c.final), tag(c.left != null ? 'через ' + c.left + ' ' + plural(c.left, 'день', 'дня', 'дней') : '')) : '');
+  return vhead('План', 'Поручения старших и календарь мероприятий.') +
+    '<div class="card v3"><h3>Раздел строится</h3><div class="small" style="margin-top:6px">Здесь будут поручения старших друг другу со сроками, комментариями и статусами и календарь интенсивов, уикендов и сроков. Это следующие этапы V8. Пока ниже только даты, которые уже заданы в КП.</div></div>' +
+    vsection('Заданные даты', '<div class="card v3">' + (ev || '<div class="empty">Даты старта и финала не заданы</div>') + '</div>');
+};
+
+/* рейтинг: полоса прогресса относительно лидера */
+rateBar = function (v, max) { var pc = max > 0 && v > 0 ? Math.max(2, Math.round(v / max * 100)) : 0; return '<div class="ratebar" title="' + pc + '% от результата лидера"><i style="width:' + pc + '%"></i></div>'; };
+
+/* ===== V8, этапы 2–4: ОБД, мои вовлечения, главная участника, План ===== */
+PAGES.push(['obd', 'ОБД', 'target']);
+VIEW_PAGE.obd = 'obd'; SHELL.push('obd');
+G_MEMBER[0][3].push('obd'); G_LEAD[0][3].push('obd');
+function money(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
+async function loadObd() { try { S.obd = await rpc('kap_obd_state', P()); } catch (e) { S.obd = null; } }
+var A_page8b = A.page;
+A.page = function (id) { if (id === 'obd') { S.modal = null; S.menu = false; return A.tab('obd'); } return A_page8b(id); };
+var L_day8b = L.day;
+L.day = async function () { await L_day8b(); await loadObd(); if (S.day && S.day.is_member) { try { S.inv = await rpc('kap_involves_state', P()); } catch (e) { S.inv = null; } } };
+L.rits = L.day;
+L.obd = loadObd;
+
+function obdCard(ro) {
+  var o = S.obd; if (!o) return '';
+  var has = o.target != null, pc = has ? Number(o.pct) : null;
+  return '<div class="card v3 obd section" role="button" tabindex="0" data-a="page" data-id="obd"><div class="row"><div class="iwrap">' + I('target') + '</div><div class="spacer"><h3>ОБД' + (o.title ? ' · ' + esc(o.title) : '') + '</h3><div class="small">Общий проект всей КП' + (ro ? ' · только просмотр' : '') + '</div></div>' + I('chevron') + '</div>' +
+    '<div class="row" style="margin-top:12px"><div class="spacer"><div class="value">' + money(o.collected) + '</div><div class="small">' + (has ? 'из ' + money(o.target) + ' · по записям участников' : 'Цель сбора не задана') + '</div></div>' + (has ? vring(Math.min(100, pc), 'собрано', 'Собрано ' + pc + '% от цели') : '') + '</div>' +
+    (has ? vprog(Math.min(100, pc), 'green') : '') + '<div class="small" style="margin-top:8px">' + (o.stage ? 'Этап: ' + esc(o.stage) : 'Этап не указан') + (has ? ' · ' + (Number(o.collected) > Number(o.target) ? 'Цель превышена на ' + money(o.collected - o.target) : 'Осталось ' + money(o.left)) : '') + '</div></div>';
+}
+function myInvCard() {
+  var d = S.inv; if (!d || !d.is_member) return '';
+  var ok = 0, pend = 0; (d.mine || []).forEach(function (v) { if (v.status === 'accepted' && v.dest === 'sparta') ok++; else if (v.status === 'pending') pend++; });
+  return '<div class="card v3 section" role="button" tabindex="0" data-a="tab" data-id="inv"><div class="row"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>Мои вовлечения</h3><div class="small">Подтверждённые на «Спарту»</div></div>' + I('chevron') + '</div><div class="value" style="margin-top:12px">' + ok + '</div><div class="small">Личная цель не установлена' + (pend ? ' · на подтверждении: ' + pend : '') + '</div></div>';
+}
+dayLayout = function (H, d) {
+  var mt = d.metrics;
+  return H.head + H.result + obdCard(false) + myInvCard() + '<div class="section">' + H.today + '</div>' +
+    vsection('Моя статистика', '<div class="grid g3">' + vmetric('Задания', mt.tasks_done + ' / ' + mt.tasks_all, 'tasks', '', 'data-a="page" data-id="tasks"') + vmetric('Тренировки', mt.trainings, 'dumbbell', '', 'data-a="tab" data-id="tr"') + vmetric('Цели', mt.goals_done + ' / ' + mt.goals_all, 'target', 'green', 'data-a="page" data-id="goals"') + '</div>') +
+    vsection('Движение к финалу', '<div class="grid dashgrid">' + H.path + H.week + '</div>') + '<div class="section">' + H.plank + '</div>';
+};
+A.sheet = function () {
+  var acts = [['sun', 'Ритуал', 'page', 'rituals'], ['tasks', 'Задание', 'page', 'tasks'], ['dumbbell', 'Тренировка', 'tab', 'tr'], ['shield', 'Цена слова', 'page', 'cs'], ['users', 'Вовлечение', 'tab', 'inv'], ['book', 'Книга', 'page', 'tasks'], ['calendar', 'Встреча', 'quick', 'zoom'], ['target', 'Цель', 'page', 'goals'], ['chart', 'ОБД', 'page', 'obd']];
+  S.modal = { sheet: true, title: 'Что хочешь добавить?', body: '<p class="quick-hint">Выбери действие, чтобы отправить отчёт или отметить выполнение.</p><div class="quick-grid">' + acts.map(function (a) { return '<button class="quick-tile" data-a="' + a[2] + '" data-id="' + a[3] + '">' + I(a[0]) + '<span>' + a[1] + '</span></button>'; }).join('') + '</div><button class="btn secondary quick-history" data-a="page" data-id="activities">' + I('clock') + ' История активностей</button>' };
+  S.err = ''; render();
+};
+
+V.obd = function () {
+  var o = S.obd; if (!o) return vhead('ОБД', 'Не удалось загрузить данные. Обновите страницу.');
+  var h = vhead('ОБД' + (o.title ? ' · ' + esc(o.title) : ''), o.is_member ? 'Общий проект всей КП. Записи ведут сами участники.' : 'Общий проект всей КП. Записи ведут участники, старшие только смотрят.', o.can_add ? vbtn('Добавить отчёт', 'obdNew', '', 'plus') : '');
+  h += obdCard(!o.is_member).replace(' role="button" tabindex="0" data-a="page" data-id="obd"', '').replace('obd section', 'obd');
+  h += vsection('Дневник действий', '<div class="card v3">' + (o.entries.map(function (e) { return '<div class="item wrap"><div class="iwrap">' + I(Number(e.amount) > 0 ? 'chart' : 'activity') + '</div><div class="spacer"><h3>' + esc(e.name) + (e.mine ? ' <span class="small">· ты</span>' : '') + '</h3><div class="small">' + day(e.day) + (e.stage ? ' · этап: ' + esc(e.stage) : '') + '</div><div class="pre" style="margin-top:6px">' + esc(e.body) + '</div>' + (e.next ? '<div class="small" style="margin-top:6px">Следующий шаг: ' + esc(e.next) + '</div>' : '') + '</div>' + (Number(e.amount) > 0 ? '<span class="pos num">+' + money(e.amount) + '</span>' : '') + '</div>'; }).join('') || '<div class="empty">Записей пока нет</div>') + '</div>', tag(String(o.count)));
+  if (o.can_setup) h += vsection('Настройка проекта', '<div class="card"><div class="xs muted" style="margin-bottom:10px">Название и цель сбора задают куратор и организатор. Записи и поступления вносят только участники.</div>' + inp('ob_t', 'Название проекта', o.title || '') + inp('ob_g', 'Цель сбора, ₸', o.target == null ? '' : String(Math.round(o.target)), 'number') + '<button data-a="obdSetup" data-busy' + dis() + '>Сохранить</button></div>');
+  return h + '<p class="small muted" style="margin-top:14px">ОБД не даёт баллов, не проверяется старшими и не создаёт «Цену слова».</p>';
+};
+A.obdNew = function () {
+  S.obdKey = String(Date.now()) + Math.random().toString(36).slice(2);
+  S.modal = { title: 'Отчёт по ОБД', body: '<div class="field"><label for="ob_b">Что сделали</label><textarea id="ob_b" rows="4" placeholder="Коротко: что сделано по проекту"></textarea></div><div class="field"><label for="ob_a">Новое поступление, ₸</label><input id="ob_a" type="number" inputmode="numeric" min="0" value="0"><div class="xs muted">Только новая сумма, не общий итог. Если денег не было, оставь 0.</div></div><div class="field"><label for="ob_s">Этап (если изменился)</label><input id="ob_s" type="text" placeholder="Например: Сбор средств"></div><div class="field"><label for="ob_n">Следующий шаг</label><input id="ob_n" type="text"></div><button class="btn" data-a="obdSave" data-busy' + dis() + '>Сохранить</button>' };
+  S.err = ''; render();
+};
+A.obdSave = function () { return run(async function () {
+  var a = val('ob_a').trim(), n = a === '' ? 0 : Number(a);
+  if (!val('ob_b').trim()) throw new Error('need_text');
+  if (!isFinite(n) || n < 0) throw new Error('bad_amount');
+  await rpc('kap_obd_add', P({ p_day: null, p_body: val('ob_b'), p_amount: n, p_stage: val('ob_s'), p_next: val('ob_n'), p_idem: S.obdKey }));
+  S.modal = null; await loadObd(); S.info = 'Запись добавлена';
+}); };
+A.obdSetup = function () { return run(async function () {
+  var g = val('ob_g').trim(), n = g === '' ? null : Number(g);
+  if (n !== null && (!isFinite(n) || n <= 0)) throw new Error('bad_amount');
+  await rpc('kap_obd_setup', P({ p_title: val('ob_t'), p_target: n })); await loadObd(); S.info = 'Сохранено';
+}); };
+ERR.need_text = 'Напишите текст'; ERR.bad_amount = 'Сумма указана неверно'; ERR.need_deadline = 'Укажите срок'; ERR.need_assignee = 'Выберите хотя бы одного исполнителя'; ERR.author_only = 'Менять текст и срок может только автор поручения'; ERR.not_assignee = 'Отметить можно только своё поручение'; ERR.bad_assignee = 'Поручение можно дать только старшему этой КП'; ERR.no_event = 'Такого события нет';
+
+/* ---- План КП: разметка и классы перенесены из утверждённого прототипа leadership.html ---- */
+var EK = { step: 'Первый шаг', sparta: 'СПАРТА ПРО', weekend: 'Уикенд', zoom: 'Zoom', meet: 'Встреча', other: 'Событие' }, EIC = { step: 'fire', sparta: 'shield', weekend: 'calendar', zoom: 'activity', meet: 'users', other: 'calendar' };
+var TS = { todo: 'Не выполнено', doing: 'В работе', done: 'Выполнено' }, TSL = { todo: 'ожидается', doing: 'в работе', done: 'выполнено' };
+var PM = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], PMN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+function pDay(iso) { return iso ? toInput(iso).slice(0, 10) : ''; }
+function pTime(iso) { var t = iso ? toInput(iso).slice(11) : ''; return t === '00:00' ? '' : t; }
+function pToday() { return pDay(S.pl.now); }
+function pLabel(d) { return Number(d.slice(8)) + ' ' + PM[Number(d.slice(5, 7)) - 1]; }
+function pFmt(iso) { if (!iso) return 'Не задано'; var t = pTime(iso); return pLabel(pDay(iso)) + (t ? ' · ' + t : ''); }
+function pDiff(d) { return Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(pToday() + 'T00:00:00Z')) / 86400000); }
+function pUntil(d) { if (!d) return 'Без даты'; var n = pDiff(d); return n < 0 ? 'Прошло' : n === 0 ? 'Сегодня' : 'Через ' + n + ' дн.'; }
+function pRange(a, b) { if (!b || b === a) return pLabel(a) + ' ' + a.slice(0, 4); return a.slice(0, 7) === b.slice(0, 7) ? Number(a.slice(8)) + '–' + Number(b.slice(8)) + ' ' + PM[Number(a.slice(5, 7)) - 1] + ' ' + a.slice(0, 4) : pLabel(a) + ' – ' + pLabel(b) + ' ' + b.slice(0, 4); }
+function pAdd(d, n) { return new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+L.plan = async function () { await loadBoard(); S.pl = await rpc('kap_plan_state', P()); if (!S.planDate) { S.planDate = pToday(); S.planMonth = S.planDate.slice(0, 7); } };
+A.ptab = function (t) { S.ptab = t; render(); };
+A.pfil = function (t) { S.pfil = t; render(); };
+A.planPick = function (d) { S.ptab = 'calendar'; if (d) { S.planDate = d; S.planMonth = d.slice(0, 7); } render(); };
+A.planMove = function (n) { var y = Number(S.planMonth.slice(0, 4)), m = Number(S.planMonth.slice(5)) - 1 + Number(n), d = new Date(Date.UTC(y, m, 1)); S.planMonth = d.toISOString().slice(0, 7); S.planDate = S.planMonth === pToday().slice(0, 7) ? pToday() : S.planMonth + '-01'; render(); };
+function taskById(id) { var r = null; ((S.pl && S.pl.tasks) || []).forEach(function (t) { if (t.id === id) r = t; }); return r; }
+function tDone(t) { return t.n_all > 0 && t.n_done === t.n_all; }
+function tOver(t) { return !tDone(t) && Date.parse(t.deadline) <= Date.parse(S.pl.now); }
+function tStatus(t) { return tDone(t) ? ['Выполнено', 'green'] : tOver(t) ? ['Просрочено', 'red'] : t.assignees.some(function (a) { return a.status !== 'todo'; }) ? ['В работе', 'amber'] : ['Ожидается', '']; }
+function ptabs(opts, a, act) { return '<div class="tabs">' + opts.map(function (o) { return '<button class="tab ' + (o[0] === a ? 'active' : '') + '" data-a="' + act + '" data-id="' + o[0] + '"' + (o[0] === a ? ' aria-pressed="true"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div>'; }
+function pprog(a, b) { return '<div class="progress green"><i style="width:' + (b ? 100 * a / b : 0) + '%"></i></div>'; }
+function planHero() {
+  var p = S.pl, today = pToday();
+  return '<div class="plan7-events">' + [['step', 'Первый шаг', 'fire'], ['sparta', 'СПАРТА ПРО', 'shield'], ['weekend', 'Уикенды', 'calendar']].map(function (k) {
+    var es = p.events.filter(function (e) { return e.kind === k[0]; }), e = es.filter(function (x) { return x.starts_at && pDay(x.ends_at || x.starts_at) >= today; })[0] || es.filter(function (x) { return !x.starts_at; })[0], d = e && e.starts_at ? pDay(e.starts_at) : '';
+    return '<button class="card v3 hero plan7-event" data-a="planPick" data-id="' + d + '"><div class="row"><div class="iwrap red">' + I(k[2]) + '</div><span class="small">' + (e && e.prelim ? 'Предварительно' : d ? 'Запланировано' : 'Уточнить') + '</span></div><h3>' + k[1] + '</h3><div class="value">' + (d ? pLabel(d) : 'Без даты') + '</div><p class="small">' + (d ? pUntil(d) : 'Ожидаем расписание') + '</p>' + (e && (k[0] === 'weekend' || d) ? '<p class="small">' + esc(e.title) + '</p>' : '') + '</button>';
+  }).join('') + '</div>';
+}
+function planTaskCard(t) {
+  var st = tStatus(t), late = tOver(t);
+  return '<button class="card v3 plan7-task" data-a="taskOpen" data-id="' + t.id + '"><div class="row"><div class="grow">' + tag(t.to_all ? 'Для всех старших' : 'Персональное') + tag(st[0], st[1]) + '</div>' + I('chevron') + '</div><h2>' + esc(t.title) + '</h2>' + (t.body ? '<p class="plan7-excerpt">' + esc(t.body) + '</p>' : '') + '<div class="plan7-meta"><span>' + I('user') + ' ' + esc(t.author) + '</span><span class="' + (late ? 'plan7-danger' : '') + '">' + I('clock') + ' ' + pFmt(t.deadline) + '</span></div><div class="divider"></div><div class="row plan7-foot"><div class="grow"><p class="small">' + (t.to_all ? 'Все старшие' : t.assignees.map(function (a) { return esc(a.name); }).join(', ')) + '</p><p class="small">' + t.n_done + ' из ' + t.n_all + ' выполнили' + (t.my ? ' · Мой статус: ' + TSL[t.my.status] : '') + '</p></div><span class="small">' + t.comments.length + ' комм.</span></div>' + pprog(t.n_done, t.n_all) + '</button>';
+}
+function planTaskList() {
+  var ts = S.pl.tasks, f = S.pfil || 'all';
+  function mine(t) { return !!t.my && t.my.status !== 'done'; }
+  var list = ts.filter(function (t) { return f === 'all' ? !tDone(t) : f === 'mine' ? mine(t) : f === 'created' ? t.mine_author : f === 'late' ? tOver(t) : tDone(t); });
+  list.sort(function (a, b) { return Number(tDone(a)) - Number(tDone(b)) || Date.parse(a.deadline) - Date.parse(b.deadline); });
+  var nl = ts.filter(tOver).length;
+  return '<div class="sectionhead plan7-taskhead"><div><h2>Поручения старших</h2><p class="small">Отдельно от ДЗ участников</p></div>' + vbtn('Создать задачу', 'taskNew', '', 'plus') + '</div><div class="grid plan7-metrics">' + [['mine', 'Мне', ts.filter(mine).length], ['late', 'Просрочено', nl], ['done', 'Выполнено', ts.filter(tDone).length]].map(function (m) { return '<button class="card v3 plan7-stat" data-a="pfil" data-id="' + m[0] + '"><div class="small">' + m[1] + '</div><div class="value ' + (m[0] === 'late' && m[2] ? 'plan7-danger' : '') + '">' + m[2] + '</div></button>'; }).join('') + '</div><div class="section">' + ptabs([['all', 'Активные'], ['mine', 'Мне'], ['created', 'От меня'], ['late', 'Просроченные'], ['done', 'Выполненные']], f, 'pfil') + '</div><div class="stack">' + (list.map(planTaskCard).join('') || '<div class="card v3 empty">Нет задач по этому фильтру</div>') + '</div>';
+}
+function planEvents() {
+  var p = S.pl, d = p.dates, ev = [], fin = d.final;
+  if (d.start) ev.push({ date: pDay(d.start), time: pTime(d.start), title: 'Старт ' + esc((prog() || {}).title || 'КП'), detail: 'Начало потока', icon: 'calendar' });
+  if (d.dz) ev.push({ date: pDay(d.dz), time: pTime(d.dz), title: 'Срок базовых заданий', detail: 'Дедлайн ДЗ', icon: 'tasks' });
+  d.tasks.forEach(function (x) { ev.push({ date: pDay(x.at), time: pTime(x.at), title: esc(x.title), detail: 'Дедлайн ДЗ', icon: 'tasks' }); });
+  p.tasks.forEach(function (t) { ev.push({ date: pDay(t.deadline), time: pTime(t.deadline), title: esc(t.title), detail: 'Срок поручения · ' + esc(t.author), icon: 'clock', taskId: t.id }); });
+  p.events.forEach(function (e) { var a = e.starts_at ? pDay(e.starts_at) : '', b = e.ends_at ? pDay(e.ends_at) : ''; ev.push({ id: e.id, date: a, time: pTime(e.starts_at), title: esc(e.title), detail: EK[e.kind] + (a ? ' · ' + pRange(a, b) : '') + (e.note ? ' · ' + esc(e.note) : ''), icon: EIC[e.kind], pre: e.prelim }); });
+  if (fin) ev.push({ date: fin, time: '', title: 'Финальный тренинг', detail: pRange(fin, pAdd(fin, 3)), icon: 'trophy' });
+  return ev;
+}
+function planEventRow(e, dated) {
+  return '<div class="plan-row">' + (dated ? '<div class="plan-date"><b>' + (e.date ? Number(e.date.slice(8)) : '—') + '</b><span>' + (e.date ? PM[Number(e.date.slice(5, 7)) - 1] : 'без даты') + '</span></div>' : '<div class="iwrap red">' + I(e.icon) + '</div>') + '<div class="grow"><h3>' + e.title + '</h3><p class="small">' + e.detail + '</p>' + (e.pre ? tag('Предварительно', 'amber') : '') + '</div>' + (e.taskId ? vbtn('Открыть', 'taskOpen', 'secondary sm', '', ' data-id="' + e.taskId + '"') : e.time ? '<span class="small">' + e.time + '</span>' : '') + (e.id && S.pl.can_event ? '<button class="iconbtn" aria-label="Изменить событие" data-a="evNew" data-id="' + e.id + '">' + I('settings') + '</button>' : '') + '</div>';
+}
+function planCalendar() {
+  var p = S.pl, y = Number(S.planMonth.slice(0, 4)), mo = Number(S.planMonth.slice(5)) - 1, first = (new Date(Date.UTC(y, mo, 1)).getUTCDay() + 6) % 7, last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(), ev = planEvents(), today = pToday(), i, days = '';
+  for (i = 0; i < first; i++) days += '<span></span>';
+  for (i = 1; i <= last; i++) { var d = S.planMonth + '-' + (i < 10 ? '0' : '') + i; days += '<button class="calendar-day ' + (d === S.planDate ? 'selected ' : '') + (d === today ? 'today' : '') + '" aria-label="' + pLabel(d) + ' ' + y + '" aria-pressed="' + (d === S.planDate) + '" data-a="planPick" data-id="' + d + '">' + i + '<span class="cal-dot ' + (ev.some(function (e) { return e.date === d; }) ? '' : 'blank') + '"></span></button>'; }
+  var sel = ev.filter(function (e) { return e.date === S.planDate; }), c = (S.bd && S.bd.course) || {}, inCourse = !!c.start && S.planDate >= c.start && (!c.final || S.planDate < c.final) && (!S.bd || S.bd.ur.state !== 'off' || S.planDate !== today);
+  var up = ev.filter(function (e) { return e.date && e.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || '').localeCompare(b.time || ''); }), und = ev.filter(function (e) { return !e.date; });
+  return '<div class="sectionhead"><h2>Календарь КП</h2>' + (p.can_event ? vbtn('Событие', 'evNew', '', 'plus') : '') + '</div><div class="plan-layout"><div class="card v3"><div class="plan-month"><button class="iconbtn prev" aria-label="Предыдущий месяц" data-a="planMove" data-id="-1">' + I('chevron') + '</button><h2>' + PMN[mo] + ' ' + y + '</h2><button class="iconbtn" aria-label="Следующий месяц" data-a="planMove" data-id="1">' + I('chevron') + '</button></div><div class="calendar-grid">' + WD.map(function (x) { return '<span class="weekday">' + x + '</span>'; }).join('') + days + '</div><div class="plan-legend"><span class="cal-dot"></span> Событие или дедлайн</div><div class="plan-today">' + vbtn('К текущему дню', 'planPick', 'secondary', '', ' data-id="' + today + '"') + '</div></div><div>' +
+    vsection('План на ' + pLabel(S.planDate), '<div class="card v3">' + ((inCourse ? planEventRow({ title: 'Утренний ритуал', detail: 'Включая созвон с бадди', time: '06:00–08:59', icon: 'sun' }) + planEventRow({ title: 'Вечерний ритуал', detail: 'Итоги дня', time: '20:00–22:59', icon: 'moon' }) : '') + sel.map(function (e) { return planEventRow(e); }).join('') || '<div class="empty">Нет запланированных событий</div>') + '</div>') + '</div></div>' +
+    vsection('Ближайшие события и сроки', '<div class="card v3">' + (up.map(function (e) { return planEventRow(e, true); }).join('') || '<div class="empty">Нет предстоящих событий</div>') + '</div>') + (und.length ? vsection('Даты уточняются', '<div class="card v3">' + und.map(function (e) { return planEventRow(e, true); }).join('') + '</div>') : '');
+}
+V.plan = function () {
+  var p = S.pl; if (!p) return vhead('План КП', 'Не удалось загрузить данные. Обновите страницу.');
+  var tab = S.ptab || 'tasks', c = (S.bd && S.bd.course) || {}, fin = p.dates.final;
+  return vhead('План КП', 'Календарь и рабочие поручения руководящего состава') +
+    '<div class="plan7-intro card v3 hero"><div class="row"><div class="grow"><div class="eyebrow">ПЛАНИРУЕМ ВМЕСТЕ</div><h2>' + esc(S.me.full_name) + '</h2><p class="small">' + ROLE[p.role] + ' · время Астаны</p></div><div class="iwrap red">' + I('calendar') + '</div></div><div class="divider"></div><div class="row"><div class="grow"><p class="small">Финальный тренинг КП</p><h3>' + (fin ? pRange(fin, pAdd(fin, 3)) : 'Дата уточняется') + '</h3></div>' + (fin && c.left != null ? '<div class="value">' + c.left + ' <span class="small">' + plural(c.left, 'день', 'дня', 'дней') + '</span></div>' : '') + '</div></div>' +
+    planHero() + '<div class="section">' + ptabs([['tasks', 'Поручения'], ['calendar', 'Календарь']], tab, 'ptab') + '</div>' + (tab === 'tasks' ? planTaskList() : planCalendar());
+};
+A.taskNew = function (id) {
+  var t = id ? taskById(id) : null, p = S.pl;
+  if (t && !t.mine_author) return;
+  S.modal = { title: t ? 'Редактировать свою задачу' : 'Новая задача', body: '<div class="field"><label for="pt_t">Название</label><input id="pt_t" type="text" maxlength="120" value="' + esc(t ? t.title : '') + '" placeholder="Что нужно сделать?"></div><div class="field"><label for="pt_b">Описание и ожидаемый результат</label><textarea id="pt_b" maxlength="3000" placeholder="Что, зачем и какой результат нужен?">' + esc(t && t.body ? t.body : '') + '</textarea></div><div class="field"><label for="pt_d">Дедлайн · время Астаны</label><input id="pt_d" type="datetime-local" value="' + (t ? toInput(t.deadline) : '') + '"></div>' +
+    (t ? '<p class="small">Исполнители и их отметки сохраняются. Изменение текста и срока будет отражено в истории.</p>' : '<div class="field"><label for="pt_aud">Кому поручение?</label><select id="pt_aud"><option value="personal">Конкретным людям</option><option value="all">Всем старшим КП</option></select></div><div class="plan7-members">' + p.staff.map(function (s, i) { return '<label class="plan7-member"><input id="pt_u' + i + '" type="checkbox"><span><b>' + esc(s.name) + '</b><small>' + ROLE[s.role] + '</small></span></label>'; }).join('') + '</div><p class="small" style="margin-top:8px">Если выбрано «Всем старшим КП», отметки в списке не учитываются.</p>') +
+    '<div class="section"><button class="btn" style="width:100%" data-a="taskSave" data-id="' + (t ? t.id : '') + '" data-busy' + dis() + '>' + (t ? 'Сохранить изменения' : 'Создать задачу') + '</button></div>' };
+  S.err = ''; render();
+};
+A.taskSave = function (id) { return run(async function () {
+  var users = null, i, e;
+  if (!id && val('pt_aud') !== 'all') { users = []; for (i = 0; i < S.pl.staff.length; i++) { e = document.getElementById('pt_u' + i); if (e && e.checked) users.push(S.pl.staff[i].user_id); } if (!users.length) throw new Error('need_assignee'); }
+  if (!val('pt_t').trim()) throw new Error('no_title');
+  if (!val('pt_d')) throw new Error('need_deadline');
+  await rpc('kap_plan_task_save', P({ p_task: id || null, p_title: val('pt_t'), p_body: val('pt_b'), p_deadline: fromInput(val('pt_d')), p_users: users }));
+  S.modal = null; S.ptab = 'tasks'; if (!id) S.pfil = 'all'; await L.plan(); S.info = id ? 'Задача изменена' : 'Задача создана'; if (id) A.taskOpen(id);
+}); };
+A.taskOpen = function (id) {
+  var t = taskById(id); if (!t) return;
+  var st = tStatus(t), FN = { title: 'Изменено название', body: 'Изменено описание', deadline: 'Изменён срок', status: 'Изменён статус' };
+  function hv(h, v) { return v == null ? '—' : h.field === 'status' ? TS[v] : h.field === 'deadline' ? pFmt(v) : esc(v); }
+  var b = '<div class="row" style="flex-wrap:wrap">' + tag(st[0], st[1]) + tag(t.to_all ? 'Для всех старших' : 'Персональное') + '</div><div class="section"><h2>' + esc(t.title) + '</h2>' + (t.body ? '<div class="plan7-fulltext">' + esc(t.body) + '</div>' : '') + '</div><div class="card v3 plan7-inner"><p class="small">Постановщик</p><h3>' + esc(t.author) + '</h3><p class="small">Срок: ' + pFmt(t.deadline) + '</p>' + (t.mine_author ? '<div class="section">' + vbtn('Изменить свою задачу', 'taskNew', 'secondary', 'settings', ' data-id="' + t.id + '"') + '</div>' : '<p class="small">Исходный текст может менять только автор.</p>') + '</div>';
+  b += vsection('Исполнители · ' + t.n_done + '/' + t.n_all, '<div class="card v3 plan7-inner">' + t.assignees.map(function (a) { return '<div class="plan-row"><div class="grow"><h3>' + esc(a.name) + (a.me ? ' · я' : '') + '</h3><p class="small">' + (a.done_at ? 'Выполнено ' + pFmt(a.done_at) + (a.late ? ' · с опозданием' : '') : a.expected_at ? 'Планирует: ' + pFmt(a.expected_at) : 'Срок не указан') + '</p></div>' + tag(TS[a.status], a.status === 'done' ? 'green' : a.status === 'doing' ? 'amber' : '') + '</div>'; }).join('') + '</div>');
+  if (t.my) b += vsection('Мой статус', '<div class="card v3 plan7-inner"><div class="field"><label for="pt_s">Статус</label><select id="pt_s">' + ['todo', 'doing', 'done'].map(function (s) { return '<option value="' + s + '"' + (t.my.status === s ? ' selected' : '') + '>' + TS[s] + '</option>'; }).join('') + '</select></div><div class="field"><label for="pt_e">Когда планируешь выполнить? (не меняет дедлайн)</label><input id="pt_e" type="datetime-local" value="' + toInput(t.my.expected_at) + '"></div>' + vbtn('Сохранить мой статус', 'taskStatus', '', 'check', ' data-id="' + t.id + '" data-busy' + dis()) + '</div>');
+  b += vsection('Обсуждение', '<div class="plan7-comments">' + (t.comments.map(function (c) { return '<div class="card v3 plan7-comment"><div class="row"><b>' + esc(c.name) + '</b><span class="small">' + pFmt(c.at) + '</span></div><div class="plan7-fulltext">' + esc(c.body) + '</div></div>'; }).join('') || '<p class="small">Комментариев пока нет</p>') + '</div><div class="field"><label for="pt_c">Комментарий</label><textarea id="pt_c" maxlength="2000" placeholder="Вопрос, уточнение или результат"></textarea></div>' + vbtn('Отправить комментарий', 'taskComment', 'secondary', '', ' data-id="' + t.id + '" data-busy' + dis()));
+  b += '<details class="section"><summary class="small">История изменений · ' + t.history.length + '</summary>' + (t.history.map(function (h) { return '<div class="plan-row"><div class="grow"><p>' + esc(h.name) + ' · ' + FN[h.field] + '</p><p class="small">' + pFmt(h.at) + '</p><p class="small">Было: ' + hv(h, h.old) + '</p><p class="small">Стало: ' + hv(h, h.new) + '</p></div></div>'; }).join('') || '<p class="small">Изменений пока нет</p>') + '</details>';
+  S.modal = { title: 'Карточка задачи', body: b }; S.err = ''; render();
+};
+A.taskStatus = function (id) { return run(async function () { var st = val('pt_s'); await rpc('kap_plan_task_status', T({ p_task: id, p_status: st, p_expected: st === 'done' ? null : fromInput(val('pt_e')) })); S.modal = null; await L.plan(); A.taskOpen(id); S.info = 'Статус сохранён'; }); };
+A.taskComment = function (id) { return run(async function () { if (!val('pt_c').trim()) throw new Error('need_text'); await rpc('kap_plan_task_comment', T({ p_task: id, p_body: val('pt_c') })); S.modal = null; await L.plan(); A.taskOpen(id); }); };
+A.evNew = function (id) {
+  var e = null; if (id) S.pl.events.forEach(function (x) { if (x.id === id) e = x; });
+  S.modal = { title: e ? 'Изменить событие' : 'Новое событие', body: '<div class="field"><label for="ev_t">Название</label><input id="ev_t" type="text" value="' + esc(e ? e.title : '') + '"></div><div class="field"><label for="ev_k">Вид</label><select id="ev_k">' + ['step', 'sparta', 'weekend', 'zoom', 'meet', 'other'].map(function (k) { return '<option value="' + k + '"' + (e && e.kind === k ? ' selected' : '') + '>' + EK[k] + '</option>'; }).join('') + '</select></div><div class="field"><label for="ev_s">Начало · время Астаны (пусто — дата уточняется)</label><input id="ev_s" type="datetime-local" value="' + (e ? toInput(e.starts_at) : '') + '"></div><div class="field"><label for="ev_e">Окончание (необязательно)</label><input id="ev_e" type="datetime-local" value="' + (e ? toInput(e.ends_at) : '') + '"></div><label class="plan7-member"><input id="ev_p" type="checkbox"' + (e && e.prelim ? ' checked' : '') + '><span><b>Дата предварительная</b></span></label><div class="field" style="margin-top:12px"><label for="ev_n">Примечание</label><input id="ev_n" type="text" value="' + esc(e && e.note ? e.note : '') + '"></div><div class="section"><button class="btn" style="width:100%" data-a="evSave" data-id="' + (e ? e.id : '') + '" data-busy' + dis() + '>' + (e ? 'Сохранить' : 'Добавить') + '</button></div>' + (e ? '<div class="section">' + vbtn('Убрать из календаря', 'evDel', 'secondary', '', ' data-id="' + e.id + '"') + '</div>' : '') };
+  S.err = ''; render();
+};
+A.evSave = function (id) { return run(async function () { await rpc('kap_event_save', P({ p_event: id || null, p_title: val('ev_t'), p_kind: val('ev_k'), p_start: fromInput(val('ev_s')), p_end: fromInput(val('ev_e')), p_prelim: document.getElementById('ev_p').checked, p_note: val('ev_n'), p_cancel: false })); S.modal = null; S.ptab = 'calendar'; await L.plan(); S.info = id ? 'Событие изменено' : 'Событие добавлено'; }); };
+A.evDel = function (id) { if (!confirm('Убрать событие из календаря?')) return; return run(async function () { await rpc('kap_event_save', P({ p_event: id, p_title: null, p_kind: null, p_start: null, p_end: null, p_prelim: null, p_note: null, p_cancel: true })); S.modal = null; await L.plan(); S.info = 'Событие убрано'; }); };
+
+/* ===== V8.1: переключатель «Наш кабинет / Участник» (только вид, без записи) ===== */
+var isStaff0 = isStaff;
+isStaff = function () { return !S.pv && isStaff0(); };
+function canLead() { var p = prog(); return isStaff0() && !!p && p.my_role !== 'assistant'; }
+var PV_READ = /(_state|_list|_view|_history|_status|_timers|_board)$|^kap_(home|rating|me|people)$/;
+function pvWeek(today) { var d = new Date(today + 'T00:00:00Z'), wd = (d.getUTCDay() + 6) % 7, a = [], i, x; for (i = 0; i < 7; i++) { x = new Date(d.getTime() + (i - wd) * 86400000).toISOString().slice(0, 10); a.push({ day: x, m: i < wd, e: i < wd }); } return a; }
+function pvShape(fn, r) {
+  if (!r || typeof r !== 'object' || Array.isArray(r)) return r;
+  var k; for (k in r) if (k.indexOf('can_') === 0) r[k] = false;
+  if ('is_staff' in r) r.is_staff = false;
+  if ('is_member' in r) r.is_member = true;
+  if (fn === 'kap_home') {
+    var t = r.today || new Date().toISOString().slice(0, 10), wk = pvWeek(t), tm0 = r.team || {};
+    r.is_member = true; r.name = 'Участник Пример';
+    r.points = { total: 48, week: 21, rank: 4, rank_prev: 6, by_day: wk.map(function (x, i) { return { day: x.day, sum: x.m ? [11, 6, 4, 0, 0, 0, 0][i] || 3 : 0 }; }) };
+    r.discipline = { pct: 83, due: 6, done: 5 }; r.streak = 2;
+    r.metrics = { trainings: 2, goals_done: 0, goals_all: 1, tasks_done: 2, tasks_all: 3, involve: 0 };
+    r.rituals = { morning: null, evening: null }; r.week = wk; r.cs = [];
+    r.tasks = [{ id: 'pv', title: 'Пример: задание с ближайшим сроком', deadline: null, late: false }];
+    r.team = tm0; if (r.team.involve == null) r.team.involve = 0;
+  }
+  if (fn === 'kap_ritual_state') { r.is_member = true; r.my = null; r.buddies = [{ name: 'Бади Пример', phone: '70000000000' }]; if (!r.scope) r.scope = 'self'; if (!r.week) r.week = 1; }
+  if (fn === 'kap_goals_state') { r.mine = []; r.queue = []; }
+  if (fn === 'kap_involves_state') { r.is_member = true; r.mine = []; r.queue = []; r.done = []; }
+  if (fn === 'kap_obd_state') { r.is_member = true; r.can_add = true; (r.entries || []).forEach(function (e, i) { e.name = 'Участник ' + (i + 1); e.mine = false; }); }
+  if (fn === 'kap_rating') { r.me = null; (r.rows || []).forEach(function (x, i) { x.name = 'Участник ' + (i + 1); }); }
+  if (fn === 'kap_groups_state') { r.people = []; r.buddy_clash = []; }
+  return r;
+}
+var PV_NAMES = {}, PV_N = 0, PV_KEYS = { name: 1, by: 1, author: 1, decided_by: 1, full_name: 1, phone: 1 };
+function pvName(v) { if (!PV_NAMES[v]) PV_NAMES[v] = 'Участник ' + (++PV_N); return PV_NAMES[v]; }
+function pvAnon(o, key) {
+  if (Array.isArray(o)) return o.map(function (x) { return typeof x === 'string' && key === 'members' ? pvName(x) : pvAnon(x, key); });
+  if (o && typeof o === 'object') { for (var k in o) { if (typeof o[k] === 'string' && PV_KEYS[k]) o[k] = k === 'phone' ? '70000000000' : pvName(o[k]); else if (o[k] && typeof o[k] === 'object') o[k] = pvAnon(o[k], k); } }
+  return o;
+}
+var rpc0 = rpc;
+rpc = async function (fn, args) {
+  if (!S.pv) return rpc0(fn, args);
+  if (!PV_READ.test(fn) || fn === 'kap_member_view') throw new Error('preview');
+  if (fn === 'kap_single_timers') return [];
+  return pvShape(fn, pvAnon(await rpc0(fn, args)));
+};
+ERR.preview = 'Режим просмотра: это вид участника, данные не отправляются и не сохраняются';
+A.pview = function (mode) {
+  if (!canLead()) return;
+  var to = mode === 'member';
+  if (to === !!S.pv) return;
+  S.modal = null; S.err = ''; S.info = '';
+  if (to) { S.pvBack = { page: curPage(), view: S.view }; S.pv = true; return A.page('home'); }
+  S.pv = false; var b = S.pvBack || {}; S.pvBack = null;
+  return b.view === 'plan' || b.view === 'review' || b.view === 'obd' ? A.tab(b.view) : A.page(b.page || 'home');
+};
+var A_home81 = A.home; A.home = function () { S.pv = false; return A_home81(); };
+var A_logout81 = A.logout; A.logout = function () { S.pv = false; return A_logout81(); };
+var A_openKp81 = A.openKp; A.openKp = function (id) { S.pv = false; return A_openKp81(id); };
+var A_openPanel81 = A.openPanel; A.openPanel = function (id) { if (S.pv) { S.err = ERR.preview; render(); return; } return A_openPanel81(id); };
+var shell81 = shell;
+shell = function (html) {
+  var out = shell81(html);
+  if (!canLead()) return out;
+  var pv = !!S.pv, sw = '<div class="viewmode" aria-label="Вид кабинета"><span class="viewmode-label">Вид кабинета</span><div class="viewmode-control" role="group" aria-label="Переключить вид"><button type="button" id="view-staff" aria-pressed="' + !pv + '" data-a="pview" data-id="lead" title="Вернуться в руководящий кабинет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8z"/></svg>Наш кабинет</button><button type="button" id="view-participant" aria-pressed="' + pv + '" data-a="pview" data-id="member" title="Предпросмотр участника без сохранения изменений"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Участник</button></div></div>';
+  if (!pv && ['home', 'rituals', 'tasks', 'cs', 'obd'].indexOf(curPage()) >= 0) out = out.replace(/<nav class="mobile-sub"[\s\S]*?<\/nav>/, '');
+  return out.replace('<div class="app">', '<div class="app vm">').replace('</header>', sw + '</header>');
+};
+Object.keys(V).forEach(function (k) { var f = V[k]; V[k] = function () { if (!S.pv) return f(); try { return f(); } catch (e) { return vhead('Просмотр недоступен', 'Этот экран в режиме просмотра пока не открывается.') + '<div class="card v3 empty">Вернитесь в «Наш кабинет» или откройте другой раздел.</div>'; } }; });
+
+/* даты без времени показываем только днём */
+function dtd(iso) { if (!iso) return ''; var s = toInput(iso); return s.slice(11) === '00:00' ? day(s.slice(0, 10)) : dt(iso); }
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
