@@ -286,6 +286,9 @@ button.plan7-event,button.plan7-task,button.plan7-stat{color:var(--text);font:in
 .pvnote{display:none}
 button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer;background:transparent}
 
+/* командная планка: компактная строка под «День … · До финала …» */
+.plankmini{margin-top:12px;max-width:440px;cursor:pointer}.plankmini .pm-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.plankmini .pm-val{font-weight:600;font-size:15px}.plankmini .progress{margin-top:6px;height:6px}
+
 </style>
 </head>
 <body>
@@ -1359,6 +1362,7 @@ V.day = function () {
   H.head = vhead(first(d.name) + ', твой ход.', sub, vbtn('Добавить отчёт', 'sheet', '', 'plus'), eye);
   H.result = '<div class="card v3 hero"><div class="row"><div class="spacer"><div class="small">ТВОЙ РЕЗУЛЬТАТ</div><div class="big" style="margin:10px 0">' + pt.total + ' <span style="font-size:16px;color:#b2a9ae;letter-spacing:0">' + plural(pt.total, 'балл', 'балла', 'баллов') + '</span></div><span class="' + (pt.week < 0 ? 'neg' : 'pos') + '">' + sgn(pt.week) + ' за неделю</span><div class="divider"></div><div class="row wrap"><span>' + I('trophy') + ' <b>' + (pt.rank || '—') + '</b> место</span><span>' + I('fire') + ' <b>' + d.streak + '</b> ' + plural(d.streak, 'день', 'дня', 'дней') + ' подряд</span></div></div>' + vring(ds.pct, 'дисциплина', ds.due ? 'Ритуалов в окно: ' + ds.done + ' из ' + ds.due : 'Пока нет завершённых дней') + '</div>' + (ds.due ? '<div class="small" style="position:relative;z-index:1;margin-top:8px">Дисциплина: ритуалов в окно ' + ds.done + ' из ' + ds.due + '</div>' : '') + '</div>';
   H.path = '<div class="card v3"><div class="sectionhead"><h2>Путь к финалу</h2>' + (c.day ? tag('День ' + c.day) : '') + '</div><div class="value">' + (c.day || '—') + ' <span class="small">' + (c.total ? '/ ' + c.total + ' ' + plural(c.total, 'день', 'дня', 'дней') : 'день КП') + '</span></div>' + (c.pct != null ? vprog(c.pct) : '') + vweek(d.week, t) + '<p class="small" style="margin-top:10px">' + (d.program.final ? 'Финал и тренинг · ' + day(d.program.final) + ' – ' + day(d.program.final_end) : 'Дата финала не задана') + '</p></div>';
+  H.plankMini = '<div class="plankmini" role="button" tabindex="0" data-a="page" data-id="team"><div class="pm-top"><span class="small">Командная планка</span><span class="pm-val">' + tm2.involve + (tm2.involve_goal ? ' / ' + tm2.involve_goal : '') + ' <span class="small">вовлечений' + (tm2.involve_goal ? '' : ' · цель не задана') + '</span></span></div>' + (tm2.involve_goal ? vprog(pc2) : '') + '</div>';
   H.stats = '<div class="grid g4 section">' + vmetric('Тренировки', mt.trainings, 'dumbbell') + vmetric('Цели', mt.goals_done + ' / ' + mt.goals_all, 'target', 'green') + vmetric('Задания', mt.tasks_done + ' / ' + mt.tasks_all, 'tasks') + vmetric('Вовлечения', mt.involve, 'users', 'red') + '</div>';
   H.today = '<div class="card v3"><div class="sectionhead"><h2>Сегодня</h2>' + tag(done + ' из ' + total, 'green') + '</div>' + items + '</div>';
   H.plank = '<div class="card v3"><div class="sectionhead"><h2>Командная планка</h2>' + vbtn('Команда', 'page', 'ghost sm', '', ' data-id="team"') + '</div><div class="value">' + tm2.involve + ' <span class="small">' + (tm2.involve_goal ? '/ ' + tm2.involve_goal + ' вовлечений' : 'вовлечений') + '</span></div>' + (tm2.involve_goal ? vprog(pc2) + '<p class="small">' + pc2 + '% · осталось ' + Math.max(0, tm2.involve_goal - tm2.involve) + '</p>' : '<p class="small" style="margin-top:8px">Цель команды пока не задана</p>') + '</div>';
@@ -1507,7 +1511,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-164552', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-165450', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1728,9 +1732,10 @@ function myInvCard() {
 }
 dayLayout = function (H, d) {
   var mt = d.metrics;
-  return H.head + H.result + obdCard(false) + myInvCard() + '<div class="section">' + H.today + '</div>' +
+  var hd = H.head, hi = hd.indexOf('</p></div>'); if (hi >= 0 && H.plankMini) hd = hd.slice(0, hi + 4) + H.plankMini + hd.slice(hi + 4);
+  return hd + H.result + obdCard(false) + myInvCard() + '<div class="section">' + H.today + '</div>' +
     vsection('Моя статистика', '<div class="grid g3">' + vmetric('Задания', mt.tasks_done + ' / ' + mt.tasks_all, 'tasks', '', 'data-a="page" data-id="tasks"') + vmetric('Тренировки', mt.trainings, 'dumbbell', '', 'data-a="tab" data-id="tr"') + vmetric('Цели', mt.goals_done + ' / ' + mt.goals_all, 'target', 'green', 'data-a="page" data-id="goals"') + '</div>') +
-    vsection('Движение к финалу', '<div class="grid dashgrid">' + H.path + H.week + '</div>') + '<div class="section">' + H.plank + '</div>';
+    vsection('Движение к финалу', '<div class="grid dashgrid">' + H.path + H.week + '</div>') + (hi >= 0 && H.plankMini ? '' : '<div class="section">' + H.plank + '</div>');
 };
 A.sheet = function () {
   var acts = [['sun', 'Ритуал', 'page', 'rituals'], ['tasks', 'Задание', 'page', 'tasks'], ['dumbbell', 'Тренировка', 'tab', 'tr'], ['shield', 'Цена слова', 'page', 'cs'], ['users', 'Вовлечение', 'tab', 'inv'], ['book', 'Книга', 'page', 'tasks'], ['calendar', 'Встреча', 'quick', 'zoom'], ['target', 'Цель', 'page', 'goals'], ['chart', 'ОБД', 'page', 'obd']];
