@@ -832,7 +832,7 @@ function vring(n, t, title) { var has = n != null; return '<div class="ring" tit
 function vtabs(opts, active, act) { return '<div class="vtabs">' + opts.map(function (t) { return '<button class="tab ' + (t === active ? 'active' : '') + '" data-a="' + act + '" data-id="' + t + '"' + (t === active ? ' aria-pressed="true"' : '') + '>' + t + '</button>'; }).join('') + '</div>'; }
 function sgn(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); }
 function ini(n) { n = String(n || '').trim(); return esc(n ? n.charAt(0).toUpperCase() : '?'); }
-function first(n) { n = String(n || '').trim().split(/\s+/); return esc(n[0] || ''); }
+function first(n) { n = String(n || '').trim().split(/\s+/); var i, pat = /(вич|вна|ична|ич|оглы|кызы|улы|уулу)$/i; for (i = 1; i < n.length; i++) if (pat.test(n[i])) return esc(n[i - 1]); return esc(n.length > 1 ? n[1] : n[0] || ''); }
 function dshort(d) { if (!d) return ''; var a = String(d).slice(0, 10).split('-'); return Number(a[2]) + ' ' + MON[Number(a[1]) - 1].toLowerCase().slice(0, 3) + '.'; }
 function vweek(w, today, mode) { return '<div class="week">' + (w || []).map(function (x, i) { var ok = x.m && x.e, half = (x.m || x.e) && !ok; return '<div class="day">' + WD[i] + '<b class="' + (ok ? 'ok ' : '') + (x.day === today ? 'today' : '') + '" title="' + (ok ? 'оба ритуала' : half ? 'один ритуал' : 'нет ритуалов') + '">' + Number(x.day.slice(8)) + (half ? '<span class="half" aria-label="один ритуал"></span>' : '') + '</b></div>'; }).join('') + '</div>'; }
 
