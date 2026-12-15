@@ -1500,7 +1500,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-091138', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-092026', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1637,7 +1637,7 @@ V.day = function () {
     { title: 'На проверке', icon: 'check', value: q, sub: 'Отчёты ждут решения', action: 'data-a="page" data-id="review"', foot: 'Все виды отчётов в одном месте' }];
   var h = vhead(first(d.name) + ', команда на связи.', sub) + scopeOnly() +
     '<div class="card v3 hero v4-hero"><div class="row"><div class="spacer"><div class="eyebrow">' + esc(scopeName().toUpperCase()) + ' · РЕЗУЛЬТАТ</div><div class="big">' + s.points + ' <span class="small">' + plural(s.points, 'балл', 'балла', 'баллов') + '</span></div><p class="small">' + s.members + ' ' + plural(s.members, 'участник', 'участника', 'участников') + ' · ' + s.attention + ' ' + plural(s.attention, 'требует', 'требуют', 'требуют') + ' внимания</p><div class="divider"></div><button class="link" data-a="page" data-id="team">' + I('trophy') + ' Статистика команды ' + I('chevron') + '</button></div>' + ring3(urp, 'УР вовремя') + '</div></div>';
-  if (o) { var has = o.target != null; h += '<button class="card v3 hero v4-obd" data-a="page" data-id="obd"><div class="row"><div class="iwrap red">' + I('target') + '</div><div class="spacer"><h3>ОБД' + (o.title ? ' · ' + esc(o.title) : '') + '</h3><p class="small">Общий проект всего КП · только просмотр</p></div>' + I('chevron') + '</div><div class="row"><div class="spacer"><div class="value">' + money(o.collected) + '</div><p class="small">' + (has ? 'из ' + money(o.target) + ' · по данным участников' : 'Цель сбора не задана') + '</p></div>' + ring3(has ? Math.min(100, Number(o.pct)) : null, 'собрано') + '</div>' + pbar(Number(o.collected), has ? Number(o.target) : 0) + '<div class="small">Этап: ' + (o.stage ? esc(o.stage) : 'не указан') + (has ? ' · Осталось ' + money(o.left) : '') + '</div></button>'; }
+  if (o) { var has = o.target != null; h += '<button class="card v3 hero v4-obd" data-a="page" data-id="obd"><div class="row"><div class="iwrap red">' + I('target') + '</div><div class="spacer"><h3>ОБД' + (o.title ? ' · ' + esc(o.title) : '') + '</h3><p class="small">Общий проект всего КП · только просмотр</p></div>' + I('chevron') + '</div><div class="row"><div class="spacer"><div class="value">' + money(o.collected) + '</div><p class="small">' + (has ? 'из ' + money(o.target) + ' · по данным участников' : 'Цель не установлена') + '</p></div>' + ring3(has ? Math.min(100, Number(o.pct)) : null, 'собрано') + '</div>' + pbar(Number(o.collected), has ? Number(o.target) : 0) + '<div class="small">Этап: ' + (o.stage ? esc(o.stage) : 'не указан') + (has ? ' · Осталось ' + money(o.left) : '') + (obdDays(o) ? ' · ' + obdDays(o) : '') + '</div></button>'; }
   h += vsection('Что происходит сегодня', '<div class="grid daily-grid v4-daily">' + tiles.map(tile4).join('') + '</div>');
   h += vsection('Требуют внимания · ' + b.attention.length, '<div class="card v3">' + (b.attention.map(function (a) { return '<button class="listline" data-a="openMember" data-id="' + a.user_id + '"><div class="avatar">' + ini(a.name) + '</div><div class="grow"><h3>' + esc(a.name) + '</h3><p class="small">' + esc(a.group || 'без группы') + ' · <span class="neg">' + a.reasons.map(esc).join(' · ') + '</span></p></div>' + I('chevron') + '</button>'; }).join('') || '<div class="empty">Нет открытых отклонений</div>') + '</div>');
   if (b.groups.length) h += vsection('Малые группы', '<div class="stack">' + b.groups.filter(function (g) { return all || g.id === S.bg; }).map(function (g) { return '<button class="card v3 clickcard" data-a="bgrp" data-id="' + g.id + '"><div class="row"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(g.title) + '</h3><p class="small">' + g.count + ' ' + plural(g.count, 'участник', 'участника', 'участников') + ' · ' + g.points + ' ' + plural(g.points, 'балл', 'балла', 'баллов') + '</p></div><b>' + (g.dz_all ? Math.round(g.dz_done / g.dz_all * 100) + '%' : '—') + '</b>' + I('chevron') + '</div>' + pbar(g.dz_done, g.dz_all) + '<p class="small">ДЗ: ' + g.dz_done + ' из ' + g.dz_all + ' работ</p></button>'; }).join('') + '</div>');
@@ -1702,12 +1702,14 @@ L.day = async function () { await L_day8b(); await loadObd(); if (S.day && S.day
 L.rits = L.day;
 L.obd = loadObd;
 
+function obdDays(o) { return o.due == null ? '' : o.days_left > 0 ? 'До завершения ' + o.days_left + ' ' + plural(o.days_left, 'день', 'дня', 'дней') : o.days_left === 0 ? 'Завершение сегодня' : 'Срок прошёл ' + day(o.due); }
 function obdCard(ro) {
   var o = S.obd; if (!o) return '';
-  var has = o.target != null, pc = has ? Number(o.pct) : null;
+  var has = o.target != null, pc = has ? Number(o.pct) : null, dd = obdDays(o);
   return '<div class="card v3 obd section" role="button" tabindex="0" data-a="page" data-id="obd"><div class="row"><div class="iwrap">' + I('target') + '</div><div class="spacer"><h3>ОБД' + (o.title ? ' · ' + esc(o.title) : '') + '</h3><div class="small">Общий проект всей КП' + (ro ? ' · только просмотр' : '') + '</div></div>' + I('chevron') + '</div>' +
-    '<div class="row" style="margin-top:12px"><div class="spacer"><div class="value">' + money(o.collected) + '</div><div class="small">' + (has ? 'из ' + money(o.target) + ' · по записям участников' : 'Цель сбора не задана') + '</div></div>' + (has ? vring(Math.min(100, pc), 'собрано', 'Собрано ' + pc + '% от цели') : '') + '</div>' +
-    (has ? vprog(Math.min(100, pc), 'green') : '') + '<div class="small" style="margin-top:8px">' + (o.stage ? 'Этап: ' + esc(o.stage) : 'Этап не указан') + (has ? ' · ' + (Number(o.collected) > Number(o.target) ? 'Цель превышена на ' + money(o.collected - o.target) : 'Осталось ' + money(o.left)) : '') + '</div></div>';
+    '<div class="row" style="margin-top:12px"><div class="spacer"><div class="value">' + money(o.collected) + '</div><div class="small">' + (has ? 'из ' + money(o.target) + ' · по записям участников' : 'Цель не установлена') + '</div></div>' + (has ? vring(Math.min(100, pc), 'собрано', 'Собрано ' + pc + '% от цели') : '') + '</div>' +
+    (has ? vprog(Math.min(100, pc), 'green') : '') + '<div class="small" style="margin-top:8px">' + (o.stage ? 'Этап: ' + esc(o.stage) : 'Этап не указан') + (has ? ' · ' + (Number(o.collected) > Number(o.target) ? 'Цель превышена на ' + money(o.collected - o.target) : 'Осталось ' + money(o.left)) : '') + (dd ? ' · ' + dd : '') + '</div>' +
+    (o.can_setup ? '<div style="margin-top:12px">' + vbtn('Настроить ОБД', 'obdCfg', 'secondary sm', 'settings') + '</div>' : '') + '</div>';
 }
 function myInvCard() {
   var d = S.inv; if (!d || !d.is_member) return '';
@@ -1728,15 +1730,32 @@ A.sheet = function () {
 
 V.obd = function () {
   var o = S.obd; if (!o) return vhead('ОБД', 'Не удалось загрузить данные. Обновите страницу.');
+  var FN = { title: 'Название', descr: 'Описание цели', target: 'Сумма цели', due: 'Дата завершения', stage: 'Этап' };
+  function hv(h, v) { return v == null ? '—' : h.field === 'target' ? money(v) : h.field === 'due' ? day(v) : esc(v); }
   var h = vhead('ОБД' + (o.title ? ' · ' + esc(o.title) : ''), o.is_member ? 'Общий проект всей КП. Записи ведут сами участники.' : 'Общий проект всей КП. Записи ведут участники, старшие только смотрят.', o.can_add ? vbtn('Добавить отчёт', 'obdNew', '', 'plus') : '');
   h += obdCard(!o.is_member).replace(' role="button" tabindex="0" data-a="page" data-id="obd"', '').replace('obd section', 'obd');
-  h += vsection('Дневник действий', '<div class="card v3">' + (o.entries.map(function (e) { return '<div class="item wrap"><div class="iwrap">' + I(Number(e.amount) > 0 ? 'chart' : 'activity') + '</div><div class="spacer"><h3>' + esc(e.name) + (e.mine ? ' <span class="small">· ты</span>' : '') + '</h3><div class="small">' + day(e.day) + (e.stage ? ' · этап: ' + esc(e.stage) : '') + '</div><div class="pre" style="margin-top:6px">' + esc(e.body) + '</div>' + (e.next ? '<div class="small" style="margin-top:6px">Следующий шаг: ' + esc(e.next) + '</div>' : '') + '</div>' + (Number(e.amount) > 0 ? '<span class="pos num">+' + money(e.amount) + '</span>' : '') + '</div>'; }).join('') || '<div class="empty">Записей пока нет</div>') + '</div>', tag(String(o.count)));
-  if (o.can_setup) h += vsection('Настройка проекта', '<div class="card"><div class="xs muted" style="margin-bottom:10px">Название и цель сбора задают куратор и организатор. Записи и поступления вносят только участники.</div>' + inp('ob_t', 'Название проекта', o.title || '') + inp('ob_g', 'Цель сбора, ₸', o.target == null ? '' : String(Math.round(o.target)), 'number') + '<button data-a="obdSetup" data-busy' + dis() + '>Сохранить</button></div>');
+  if (o.descr || o.due) h += '<div class="card v3 section"><h3>Конечная цель</h3>' + (o.descr ? '<div class="pre" style="margin-top:6px">' + esc(o.descr) + '</div>' : '') + (o.due ? '<div class="small" style="margin-top:8px">Дата завершения: ' + day(o.due) + ' · ' + obdDays(o) + '</div>' : '') + '</div>';
+  h += vsection('Дневник действий', '<div class="card v3">' + (o.entries.map(function (e) { return '<div class="item wrap"><div class="iwrap">' + I(Number(e.amount) > 0 ? 'chart' : 'activity') + '</div><div class="spacer"><h3>' + esc(e.name) + (e.mine ? ' <span class="small">· ты</span>' : '') + '</h3><div class="small">' + day(e.day) + (e.stage ? ' · этап: ' + esc(e.stage) : '') + '</div><div class="pre" style="margin-top:6px">' + esc(e.body) + '</div>' + (e.next ? '<div class="small" style="margin-top:6px">Следующие действия: ' + esc(e.next) + '</div>' : '') + '</div>' + (Number(e.amount) > 0 ? '<span class="pos num">+' + money(e.amount) + '</span>' : '') + '</div>'; }).join('') || '<div class="empty">Записей пока нет</div>') + '</div>', tag(String(o.count)));
+  h += vsection('Ответственные за ОБД', '<div class="card v3">' + ((o.owners || []).map(function (w) { return vitem('user', esc(w.name), 'Задаёт цель и параметры ОБД', o.can_owner ? vbtn('Снять', 'obdOwnerOff', 'ghost sm', '', ' data-id="' + w.user_id + '"') : ''); }).join('') || '<div class="empty">Ответственные не назначены: цель задать некому</div>') + (o.can_owner && (o.people || []).length ? '<div class="field" style="margin-top:12px"><label for="ob_w">Назначить ответственного из участников</label><select id="ob_w">' + o.people.map(function (m) { return '<option value="' + m.user_id + '">' + esc(m.name) + '</option>'; }).join('') + '</select></div><button class="btn secondary" data-a="obdOwnerOn" data-busy' + dis() + '>Назначить</button>' : '') + '</div>');
+  if ((o.history || []).length) h += '<details class="section"><summary class="small">История изменений цели и параметров · ' + o.history.length + '</summary><div class="card v3" style="margin-top:8px">' + o.history.map(function (x) { return '<div class="small" style="padding:6px 0">' + dt(x.at) + ' · ' + esc(x.name) + ' · ' + FN[x.field] + ': ' + hv(x, x.old) + ' → ' + hv(x, x.new) + '</div>'; }).join('') + '</div></details>';
   return h + '<p class="small muted" style="margin-top:14px">ОБД не даёт баллов, не проверяется старшими и не создаёт «Цену слова».</p>';
 };
+A.obdCfg = function () {
+  var o = S.obd; if (!o || !o.can_setup) return;
+  S.modal = { title: 'Настроить ОБД', body: '<div class="field"><label for="oc_t">Название ОБД</label><input id="oc_t" type="text" maxlength="120" value="' + esc(o.title || '') + '"></div><div class="field"><label for="oc_d">Описание конечной цели</label><textarea id="oc_d" rows="3" maxlength="2000">' + esc(o.descr || '') + '</textarea></div><div class="field"><label for="oc_g">Общая сумма, которую необходимо собрать, ₸</label><input id="oc_g" type="number" inputmode="numeric" min="1" value="' + (o.target == null ? '' : Math.round(o.target)) + '"></div><div class="field"><label for="oc_e">Дата завершения ОБД</label><input id="oc_e" type="date" value="' + (o.due || '') + '"></div><div class="field"><label for="oc_s">Текущий этап реализации</label><input id="oc_s" type="text" maxlength="120" value="' + esc(o.stage || '') + '"></div><button class="btn" data-a="obdCfgSave" data-busy' + dis() + '>' + I('check') + 'Сохранить</button>' };
+  S.err = ''; render();
+};
+A.obdCfgSave = function () { return run(async function () {
+  var g = val('oc_g').trim(), n = g === '' ? null : Number(g);
+  if (n !== null && (!isFinite(n) || n <= 0)) throw new Error('bad_amount');
+  await rpc('kap_obd_config', P({ p_title: val('oc_t'), p_descr: val('oc_d'), p_target: n, p_due: val('oc_e') || null, p_stage: val('oc_s') }));
+  S.modal = null; await loadObd(); S.info = 'ОБД сохранён';
+}); };
+A.obdOwnerOn = function () { return run(async function () { await rpc('kap_obd_owner_set', P({ p_user: val('ob_w'), p_on: true })); await loadObd(); S.info = 'Ответственный назначен'; }); };
+A.obdOwnerOff = function (id) { if (!confirm('Снять ответственного за ОБД?')) return; return run(async function () { await rpc('kap_obd_owner_set', P({ p_user: id, p_on: false })); await loadObd(); S.info = 'Ответственный снят'; }); };
 A.obdNew = function () {
   S.obdKey = String(Date.now()) + Math.random().toString(36).slice(2);
-  S.modal = { title: 'Отчёт по ОБД', body: '<div class="field"><label for="ob_b">Что сделали</label><textarea id="ob_b" rows="4" placeholder="Коротко: что сделано по проекту"></textarea></div><div class="field"><label for="ob_a">Новое поступление, ₸</label><input id="ob_a" type="number" inputmode="numeric" min="0" value="0"><div class="xs muted">Только новая сумма, не общий итог. Если денег не было, оставь 0.</div></div><div class="field"><label for="ob_s">Этап (если изменился)</label><input id="ob_s" type="text" placeholder="Например: Сбор средств"></div><div class="field"><label for="ob_n">Следующий шаг</label><input id="ob_n" type="text"></div><button class="btn" data-a="obdSave" data-busy' + dis() + '>Сохранить</button>' };
+  S.modal = { title: 'Отчёт по ОБД', body: '<div class="field"><label for="ob_b">Что сделали сегодня?</label><textarea id="ob_b" rows="4" placeholder="Коротко: что сделано по проекту"></textarea></div><div class="field"><label for="ob_a">Новое поступление, ₸</label><input id="ob_a" type="number" inputmode="numeric" min="0" value="0"><div class="xs muted">Только новая сумма, не общий итог. Если денег не было, оставь 0.</div></div><div class="field"><label for="ob_s">Текущий этап</label><input id="ob_s" type="text" placeholder="Например: Сбор средств"></div><div class="field"><label for="ob_n">Следующие действия</label><input id="ob_n" type="text"></div><button class="btn" data-a="obdSave" data-busy' + dis() + '>Сохранить</button>' };
   S.err = ''; render();
 };
 A.obdSave = function () { return run(async function () {
@@ -1745,11 +1764,6 @@ A.obdSave = function () { return run(async function () {
   if (!isFinite(n) || n < 0) throw new Error('bad_amount');
   await rpc('kap_obd_add', P({ p_day: null, p_body: val('ob_b'), p_amount: n, p_stage: val('ob_s'), p_next: val('ob_n'), p_idem: S.obdKey }));
   S.modal = null; await loadObd(); S.info = 'Запись добавлена';
-}); };
-A.obdSetup = function () { return run(async function () {
-  var g = val('ob_g').trim(), n = g === '' ? null : Number(g);
-  if (n !== null && (!isFinite(n) || n <= 0)) throw new Error('bad_amount');
-  await rpc('kap_obd_setup', P({ p_title: val('ob_t'), p_target: n })); await loadObd(); S.info = 'Сохранено';
 }); };
 ERR.need_text = 'Напишите текст'; ERR.bad_amount = 'Сумма указана неверно'; ERR.need_deadline = 'Укажите срок'; ERR.need_assignee = 'Выберите хотя бы одного исполнителя'; ERR.author_only = 'Менять текст и срок может только автор поручения'; ERR.not_assignee = 'Отметить можно только своё поручение'; ERR.bad_assignee = 'Поручение можно дать только старшему этой КП'; ERR.no_event = 'Такого события нет';
 
