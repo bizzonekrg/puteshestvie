@@ -122,6 +122,73 @@ tr.me .ratebar i{background:#51c995}
 .viewsw button.on{background:var(--accent);color:#fff}
 .pvnote{margin:8px 16px 0;padding:8px 12px;border-radius:11px;background:#2a2320;color:#f1bd73;font-size:12px;max-width:640px}
 @media(min-width:900px){.viewsw,.pvnote{margin-left:28px}}
+.plan-month{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:8px;margin-bottom:16px}
+.plan-month .iconbtn{width:44px;height:44px;display:grid;place-items:center}
+.plan-month .prev svg{transform:rotate(180deg)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.calendar-grid .weekday{font-size:11px;color:var(--muted);padding-bottom:8px}
+.calendar-day{min-width:0;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;color:var(--text);border:1px solid transparent;border-radius:11px;font-weight:650;font-size:14px}
+.calendar-day.today{border-color:#a85b52}
+.calendar-day.selected{background:#362329;color:#ff8178;border-color:#a85b52}
+.calendar-day:active{transform:scale(.94)}
+.cal-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.cal-dot.blank{visibility:hidden}
+.plan-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.plan-row:last-child{border-bottom:0}
+.plan-date{min-width:62px;text-align:center;display:grid;gap:2px}
+.plan-date b{font-size:21px}
+.plan-date span{font-size:11px;color:var(--muted)}
+.plan-row .grow{min-width:0}
+.plan-row .grow h3{margin:0 0 3px}
+.plan-row .iwrap{flex-shrink:0}
+.plan-legend{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:14px}
+.plan-legend .cal-dot{flex:none}
+.plan-today{margin-top:12px}
+.plan-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.plan-layout{grid-template-columns:1fr}.calendar-grid{gap:3px}.calendar-day{min-height:43px}.plan-row{gap:9px}}
+.plan7-intro.hero{min-height:0;margin-bottom:14px}
+.plan7-intro .value{white-space:nowrap}
+.plan7-events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan7-event.hero{min-height:0;padding:16px;text-align:left;transition:transform .18s,border-color .18s}
+.plan7-event:hover{transform:translateY(-2px);border-color:#80504d}
+.plan7-event .row{justify-content:space-between;gap:5px;margin-bottom:13px}
+.plan7-event .value{font-size:25px;margin:7px 0;line-height:1.15}
+.plan7-event h3{font-size:13px}
+.plan7-event p{margin-top:4px}
+.plan7-event .iwrap{flex-shrink:0}
+.plan7-taskhead{gap:10px;flex-wrap:wrap}
+.plan7-taskhead .btn{min-height:44px}
+.plan7-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.plan7-stat{text-align:left;padding:14px}
+.plan7-stat .value{margin-top:6px}
+.plan7-task{width:100%;text-align:left;display:grid;gap:12px;transition:border-color .18s}
+.plan7-task:hover{border-color:#80504d}
+.plan7-task .row .grow{display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+.plan7-task .plan7-foot .grow{display:block;flex:1}
+.plan7-task .plan7-foot>span{white-space:nowrap}
+.plan7-task> .row:first-child>.grow{flex:1}
+.plan7-task h2{font-size:18px}
+.plan7-excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.plan7-meta{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.plan7-meta svg{width:15px;height:15px}
+.plan7-danger{color:#ff8178!important}
+.plan7-fulltext{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+.plan7-inner{padding:13px}
+.plan7-members{display:grid;gap:6px}
+.plan7-member{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text)}
+.plan7-member input{width:20px!important;height:20px;accent-color:var(--accent);flex:none}
+.plan7-member small{display:block;color:var(--muted)}
+.plan7-comment{padding:12px;margin-bottom:8px}
+.plan7-comment .row{justify-content:space-between;flex-wrap:wrap}
+.plan7-task .progress{margin-top:0}
+.plan7-task .divider{margin:0}
+.plan7-intro .divider{margin:14px 0}
+.plan7-events .small{font-size:11px}
+@media(max-width:600px){.plan7-events{gap:7px}.plan7-event.hero{padding:10px;border-radius:14px}.plan7-event .row{align-items:flex-start;flex-direction:column;margin-bottom:9px}.plan7-event .iwrap{width:30px;height:30px}.plan7-event .value{font-size:18px;letter-spacing:-.5px}.plan7-event h3{font-size:12px;line-height:1.25}.plan7-events .small{font-size:10px}.plan7-stat{padding:12px}.plan7-taskhead .btn{padding:10px 12px}.plan7-task .row .tag{font-size:10px}.plan7-task h2{font-size:17px}.plan7-meta{gap:7px 12px}.plan7-task .card{min-width:0}}
+.stack{display:grid;gap:10px}
+.card.v3.plan7-task{display:grid;gap:12px}
+button.plan7-event,button.plan7-task,button.plan7-stat{color:var(--text);font:inherit;cursor:pointer}
+.plan7-comments{display:grid;gap:0}
 </style>
 </head>
 <body>
@@ -1544,80 +1611,115 @@ V.day = function () {
   return h;
 };
 
-/* ---- План ---- */
-var EK = { step: 'Интенсив «Первый шаг»', sparta: 'Интенсив «СПАРТА ПРО»', weekend: 'Уикенд', zoom: 'Zoom', meet: 'Встреча', other: 'Другое' }, TS = { todo: 'Не выполнено', doing: 'В работе', done: 'Выполнено' };
-L.plan = async function () { await loadBoard(); S.pl = await rpc('kap_plan_state', P()); };
+/* ---- План КП: разметка и классы перенесены из утверждённого прототипа leadership.html ---- */
+var EK = { step: 'Первый шаг', sparta: 'СПАРТА ПРО', weekend: 'Уикенд', zoom: 'Zoom', meet: 'Встреча', other: 'Событие' }, EIC = { step: 'fire', sparta: 'shield', weekend: 'calendar', zoom: 'activity', meet: 'users', other: 'calendar' };
+var TS = { todo: 'Не выполнено', doing: 'В работе', done: 'Выполнено' }, TSL = { todo: 'ожидается', doing: 'в работе', done: 'выполнено' };
+var PM = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], PMN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+function pDay(iso) { return iso ? toInput(iso).slice(0, 10) : ''; }
+function pTime(iso) { var t = iso ? toInput(iso).slice(11) : ''; return t === '00:00' ? '' : t; }
+function pToday() { return pDay(S.pl.now); }
+function pLabel(d) { return Number(d.slice(8)) + ' ' + PM[Number(d.slice(5, 7)) - 1]; }
+function pFmt(iso) { if (!iso) return 'Не задано'; var t = pTime(iso); return pLabel(pDay(iso)) + (t ? ' · ' + t : ''); }
+function pDiff(d) { return Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(pToday() + 'T00:00:00Z')) / 86400000); }
+function pUntil(d) { if (!d) return 'Без даты'; var n = pDiff(d); return n < 0 ? 'Прошло' : n === 0 ? 'Сегодня' : 'Через ' + n + ' дн.'; }
+function pRange(a, b) { if (!b || b === a) return pLabel(a) + ' ' + a.slice(0, 4); return a.slice(0, 7) === b.slice(0, 7) ? Number(a.slice(8)) + '–' + Number(b.slice(8)) + ' ' + PM[Number(a.slice(5, 7)) - 1] + ' ' + a.slice(0, 4) : pLabel(a) + ' – ' + pLabel(b) + ' ' + b.slice(0, 4); }
+function pAdd(d, n) { return new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+L.plan = async function () { await loadBoard(); S.pl = await rpc('kap_plan_state', P()); if (!S.planDate) { S.planDate = pToday(); S.planMonth = S.planDate.slice(0, 7); } };
 A.ptab = function (t) { S.ptab = t; render(); };
 A.pfil = function (t) { S.pfil = t; render(); };
+A.planPick = function (d) { S.ptab = 'calendar'; if (d) { S.planDate = d; S.planMonth = d.slice(0, 7); } render(); };
+A.planMove = function (n) { var y = Number(S.planMonth.slice(0, 4)), m = Number(S.planMonth.slice(5)) - 1 + Number(n), d = new Date(Date.UTC(y, m, 1)); S.planMonth = d.toISOString().slice(0, 7); S.planDate = S.planMonth === pToday().slice(0, 7) ? pToday() : S.planMonth + '-01'; render(); };
 function taskById(id) { var r = null; ((S.pl && S.pl.tasks) || []).forEach(function (t) { if (t.id === id) r = t; }); return r; }
-function tOver(t) { return t.n_done < t.n_all && Date.parse(t.deadline) < Date.parse(S.pl.now); }
 function tDone(t) { return t.n_all > 0 && t.n_done === t.n_all; }
-function taskCard(t) {
-  var pc = t.n_all ? Math.round(t.n_done / t.n_all * 100) : 0, st = tDone(t) ? tag('Выполнено', 'green') : tOver(t) ? tag('Просрочено', 'red') : tag('Активно');
-  return '<div class="card v3" style="margin-bottom:12px" role="button" tabindex="0" data-a="taskOpen" data-id="' + t.id + '"><div class="row">' + tag(t.to_all ? 'Всем старшим' : 'Личное') + st + '<span class="spacer"></span>' + I('chevron') + '</div><h3 style="margin-top:10px">' + esc(t.title) + '</h3><div class="small">От: ' + esc(t.author) + ' · срок ' + dt(t.deadline) + '</div>' + vprog(pc, 'green') + '<div class="row small"><span>Выполнили ' + t.n_done + ' из ' + t.n_all + '</span><span class="spacer"></span><span>' + (t.my ? 'Мой статус: ' + TS[t.my.status] : 'Я не исполнитель') + ' · комментариев: ' + t.comments.length + '</span></div></div>';
+function tOver(t) { return !tDone(t) && Date.parse(t.deadline) <= Date.parse(S.pl.now); }
+function tStatus(t) { return tDone(t) ? ['Выполнено', 'green'] : tOver(t) ? ['Просрочено', 'red'] : t.assignees.some(function (a) { return a.status !== 'todo'; }) ? ['В работе', 'amber'] : ['Ожидается', '']; }
+function ptabs(opts, a, act) { return '<div class="tabs">' + opts.map(function (o) { return '<button class="tab ' + (o[0] === a ? 'active' : '') + '" data-a="' + act + '" data-id="' + o[0] + '"' + (o[0] === a ? ' aria-pressed="true"' : '') + '>' + o[1] + '</button>'; }).join('') + '</div>'; }
+function pprog(a, b) { return '<div class="progress green"><i style="width:' + (b ? 100 * a / b : 0) + '%"></i></div>'; }
+function planHero() {
+  var p = S.pl, today = pToday();
+  return '<div class="plan7-events">' + [['step', 'Первый шаг', 'fire'], ['sparta', 'СПАРТА ПРО', 'shield'], ['weekend', 'Уикенды', 'calendar']].map(function (k) {
+    var es = p.events.filter(function (e) { return e.kind === k[0]; }), e = es.filter(function (x) { return x.starts_at && pDay(x.ends_at || x.starts_at) >= today; })[0] || es.filter(function (x) { return !x.starts_at; })[0], d = e && e.starts_at ? pDay(e.starts_at) : '';
+    return '<button class="card v3 hero plan7-event" data-a="planPick" data-id="' + d + '"><div class="row"><div class="iwrap red">' + I(k[2]) + '</div><span class="small">' + (e && e.prelim ? 'Предварительно' : d ? 'Запланировано' : 'Уточнить') + '</span></div><h3>' + k[1] + '</h3><div class="value">' + (d ? pLabel(d) : 'Без даты') + '</div><p class="small">' + (d ? pUntil(d) : 'Ожидаем расписание') + '</p>' + (e && (k[0] === 'weekend' || d) ? '<p class="small">' + esc(e.title) + '</p>' : '') + '</button>';
+  }).join('') + '</div>';
 }
-function nextEv(kind) { var r = null, now = Date.parse(S.pl.now); S.pl.events.forEach(function (e) { if (e.kind === kind && e.starts_at && Date.parse(e.starts_at) >= now - 86400000 && !r) r = e; }); return r; }
-function evTop(title, e, fixed) {
-  var when = fixed || (e && e.starts_at ? dtd(e.starts_at) + (e.ends_at ? ' – ' + dtd(e.ends_at) : '') : null), days = e && e.starts_at ? Math.ceil((Date.parse(e.starts_at) - Date.parse(S.pl.now)) / 86400000) : null;
-  return '<div class="card v3 metric"><div class="iwrap">' + I('calendar') + '</div><div><span class="small">' + title + '</span><div class="b" style="margin-top:4px">' + (when || 'Дата уточняется') + '</div><div class="small">' + (e && e.prelim ? 'Предварительно' : when ? 'Подтверждено' : 'В КП не задана') + (days != null && days >= 0 ? ' · через ' + days + ' ' + plural(days, 'день', 'дня', 'дней') : '') + '</div></div></div>';
+function planTaskCard(t) {
+  var st = tStatus(t), late = tOver(t);
+  return '<button class="card v3 plan7-task" data-a="taskOpen" data-id="' + t.id + '"><div class="row"><div class="grow">' + tag(t.to_all ? 'Для всех старших' : 'Персональное') + tag(st[0], st[1]) + '</div>' + I('chevron') + '</div><h2>' + esc(t.title) + '</h2>' + (t.body ? '<p class="plan7-excerpt">' + esc(t.body) + '</p>' : '') + '<div class="plan7-meta"><span>' + I('user') + ' ' + esc(t.author) + '</span><span class="' + (late ? 'plan7-danger' : '') + '">' + I('clock') + ' ' + pFmt(t.deadline) + '</span></div><div class="divider"></div><div class="row plan7-foot"><div class="grow"><p class="small">' + (t.to_all ? 'Все старшие' : t.assignees.map(function (a) { return esc(a.name); }).join(', ')) + '</p><p class="small">' + t.n_done + ' из ' + t.n_all + ' выполнили' + (t.my ? ' · Мой статус: ' + TSL[t.my.status] : '') + '</p></div><span class="small">' + t.comments.length + ' комм.</span></div>' + pprog(t.n_done, t.n_all) + '</button>';
+}
+function planTaskList() {
+  var ts = S.pl.tasks, f = S.pfil || 'all';
+  function mine(t) { return !!t.my && t.my.status !== 'done'; }
+  var list = ts.filter(function (t) { return f === 'all' ? !tDone(t) : f === 'mine' ? mine(t) : f === 'created' ? t.mine_author : f === 'late' ? tOver(t) : tDone(t); });
+  list.sort(function (a, b) { return Number(tDone(a)) - Number(tDone(b)) || Date.parse(a.deadline) - Date.parse(b.deadline); });
+  var nl = ts.filter(tOver).length;
+  return '<div class="sectionhead plan7-taskhead"><div><h2>Поручения старших</h2><p class="small">Отдельно от ДЗ участников</p></div>' + vbtn('Создать задачу', 'taskNew', '', 'plus') + '</div><div class="grid plan7-metrics">' + [['mine', 'Мне', ts.filter(mine).length], ['late', 'Просрочено', nl], ['done', 'Выполнено', ts.filter(tDone).length]].map(function (m) { return '<button class="card v3 plan7-stat" data-a="pfil" data-id="' + m[0] + '"><div class="small">' + m[1] + '</div><div class="value ' + (m[0] === 'late' && m[2] ? 'plan7-danger' : '') + '">' + m[2] + '</div></button>'; }).join('') + '</div><div class="section">' + ptabs([['all', 'Активные'], ['mine', 'Мне'], ['created', 'От меня'], ['late', 'Просроченные'], ['done', 'Выполненные']], f, 'pfil') + '</div><div class="stack">' + (list.map(planTaskCard).join('') || '<div class="card v3 empty">Нет задач по этому фильтру</div>') + '</div>';
+}
+function planEvents() {
+  var p = S.pl, d = p.dates, ev = [], fin = d.final;
+  if (d.start) ev.push({ date: pDay(d.start), time: pTime(d.start), title: 'Старт ' + esc((prog() || {}).title || 'КП'), detail: 'Начало потока', icon: 'calendar' });
+  if (d.dz) ev.push({ date: pDay(d.dz), time: pTime(d.dz), title: 'Срок базовых заданий', detail: 'Дедлайн ДЗ', icon: 'tasks' });
+  d.tasks.forEach(function (x) { ev.push({ date: pDay(x.at), time: pTime(x.at), title: esc(x.title), detail: 'Дедлайн ДЗ', icon: 'tasks' }); });
+  p.tasks.forEach(function (t) { ev.push({ date: pDay(t.deadline), time: pTime(t.deadline), title: esc(t.title), detail: 'Срок поручения · ' + esc(t.author), icon: 'clock', taskId: t.id }); });
+  p.events.forEach(function (e) { var a = e.starts_at ? pDay(e.starts_at) : '', b = e.ends_at ? pDay(e.ends_at) : ''; ev.push({ id: e.id, date: a, time: pTime(e.starts_at), title: esc(e.title), detail: EK[e.kind] + (a ? ' · ' + pRange(a, b) : '') + (e.note ? ' · ' + esc(e.note) : ''), icon: EIC[e.kind], pre: e.prelim }); });
+  if (fin) ev.push({ date: fin, time: '', title: 'Финальный тренинг', detail: pRange(fin, pAdd(fin, 3)), icon: 'trophy' });
+  return ev;
+}
+function planEventRow(e, dated) {
+  return '<div class="plan-row">' + (dated ? '<div class="plan-date"><b>' + (e.date ? Number(e.date.slice(8)) : '—') + '</b><span>' + (e.date ? PM[Number(e.date.slice(5, 7)) - 1] : 'без даты') + '</span></div>' : '<div class="iwrap red">' + I(e.icon) + '</div>') + '<div class="grow"><h3>' + e.title + '</h3><p class="small">' + e.detail + '</p>' + (e.pre ? tag('Предварительно', 'amber') : '') + '</div>' + (e.taskId ? vbtn('Открыть', 'taskOpen', 'secondary sm', '', ' data-id="' + e.taskId + '"') : e.time ? '<span class="small">' + e.time + '</span>' : '') + (e.id && S.pl.can_event ? '<button class="iconbtn" aria-label="Изменить событие" data-a="evNew" data-id="' + e.id + '">' + I('settings') + '</button>' : '') + '</div>';
+}
+function planCalendar() {
+  var p = S.pl, y = Number(S.planMonth.slice(0, 4)), mo = Number(S.planMonth.slice(5)) - 1, first = (new Date(Date.UTC(y, mo, 1)).getUTCDay() + 6) % 7, last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(), ev = planEvents(), today = pToday(), i, days = '';
+  for (i = 0; i < first; i++) days += '<span></span>';
+  for (i = 1; i <= last; i++) { var d = S.planMonth + '-' + (i < 10 ? '0' : '') + i; days += '<button class="calendar-day ' + (d === S.planDate ? 'selected ' : '') + (d === today ? 'today' : '') + '" aria-label="' + pLabel(d) + ' ' + y + '" aria-pressed="' + (d === S.planDate) + '" data-a="planPick" data-id="' + d + '">' + i + '<span class="cal-dot ' + (ev.some(function (e) { return e.date === d; }) ? '' : 'blank') + '"></span></button>'; }
+  var sel = ev.filter(function (e) { return e.date === S.planDate; }), c = (S.bd && S.bd.course) || {}, inCourse = !!c.start && S.planDate >= c.start && (!c.final || S.planDate < c.final) && (!S.bd || S.bd.ur.state !== 'off' || S.planDate !== today);
+  var up = ev.filter(function (e) { return e.date && e.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || '').localeCompare(b.time || ''); }), und = ev.filter(function (e) { return !e.date; });
+  return '<div class="sectionhead"><h2>Календарь КП</h2>' + (p.can_event ? vbtn('Событие', 'evNew', '', 'plus') : '') + '</div><div class="plan-layout"><div class="card v3"><div class="plan-month"><button class="iconbtn prev" aria-label="Предыдущий месяц" data-a="planMove" data-id="-1">' + I('chevron') + '</button><h2>' + PMN[mo] + ' ' + y + '</h2><button class="iconbtn" aria-label="Следующий месяц" data-a="planMove" data-id="1">' + I('chevron') + '</button></div><div class="calendar-grid">' + WD.map(function (x) { return '<span class="weekday">' + x + '</span>'; }).join('') + days + '</div><div class="plan-legend"><span class="cal-dot"></span> Событие или дедлайн</div><div class="plan-today">' + vbtn('К текущему дню', 'planPick', 'secondary', '', ' data-id="' + today + '"') + '</div></div><div>' +
+    vsection('План на ' + pLabel(S.planDate), '<div class="card v3">' + ((inCourse ? planEventRow({ title: 'Утренний ритуал', detail: 'Включая созвон с бадди', time: '06:00–08:59', icon: 'sun' }) + planEventRow({ title: 'Вечерний ритуал', detail: 'Итоги дня', time: '20:00–22:59', icon: 'moon' }) : '') + sel.map(function (e) { return planEventRow(e); }).join('') || '<div class="empty">Нет запланированных событий</div>') + '</div>') + '</div></div>' +
+    vsection('Ближайшие события и сроки', '<div class="card v3">' + (up.map(function (e) { return planEventRow(e, true); }).join('') || '<div class="empty">Нет предстоящих событий</div>') + '</div>') + (und.length ? vsection('Даты уточняются', '<div class="card v3">' + und.map(function (e) { return planEventRow(e, true); }).join('') + '</div>') : '');
 }
 V.plan = function () {
-  var p = S.pl; if (!p) return vhead('План', 'Не удалось загрузить данные. Обновите страницу.');
-  var tab = S.ptab || 'Поручения', b = S.bd, c = (b && b.course) || {};
-  var h = vhead('План', 'Поручения старших и календарь мероприятий.', tab === 'Поручения' ? vbtn('Новое поручение', 'taskNew', '', 'plus') : p.can_event ? vbtn('Новое событие', 'evNew', '', 'plus') : '') + vtabs(['Поручения', 'Календарь'], tab, 'ptab');
-  h += '<div class="grid g2 bgrid">' + evTop('Интенсив «Первый шаг»', nextEv('step')) + evTop('Интенсив «СПАРТА ПРО»', nextEv('sparta')) + evTop('Ближайший уикенд', nextEv('weekend')) + evTop('Финальный тренинг', null, c.final ? day(c.final) : null) + '</div>';
-  if (tab === 'Поручения') {
-    var f = S.pfil || 'Активные', list = p.tasks.filter(function (t) { return f === 'Активные' ? !tDone(t) : f === 'Мне' ? !!t.my : f === 'От меня' ? t.mine_author : f === 'Просроченные' ? tOver(t) : tDone(t); });
-    h += '<div class="section">' + vtabs(['Активные', 'Мне', 'От меня', 'Просроченные', 'Выполненные'], f, 'pfil') + (list.map(taskCard).join('') || '<div class="card v3 empty">Поручений в этом списке нет</div>') + '</div>';
-    return h + '<p class="small muted" style="margin-top:14px">Поручения видят только старшие. Баллов и «Цены слова» за них нет. Личное поручение видят автор и исполнители, общее — все старшие.</p>';
-  }
-  var ev = [];
-  if (p.dates.start) ev.push({ at: p.dates.start, t: 'Старт КП', k: 'КП' });
-  if (p.dates.dz) ev.push({ at: p.dates.dz, t: 'Срок базовых заданий', k: 'ДЗ' });
-  p.dates.tasks.forEach(function (x) { ev.push({ at: x.at, t: 'Срок задания: ' + x.title, k: 'ДЗ' }); });
-  if (p.dates.final) ev.push({ at: p.dates.final + 'T00:00:00+05:00', t: 'Финальный тренинг, первый день', k: 'КП', d: true });
-  p.tasks.forEach(function (t) { ev.push({ at: t.deadline, t: 'Срок поручения: ' + t.title, k: 'Поручение', task: t.id }); });
-  p.events.forEach(function (e) { ev.push({ at: e.starts_at, end: e.ends_at, t: e.title, k: EK[e.kind], pre: e.prelim, note: e.note, id: e.id }); });
-  ev.sort(function (a, b2) { return (a.at ? Date.parse(a.at) : 9e15) - (b2.at ? Date.parse(b2.at) : 9e15); });
-  var now = Date.parse(p.now), up = ev.filter(function (e) { return !e.at || Date.parse(e.end || e.at) >= now - 86400000; }), past = ev.filter(function (e) { return e.at && Date.parse(e.end || e.at) < now - 86400000; });
-  function row(e) { return '<div class="item wrap"><div class="iwrap">' + I('calendar') + '</div><div class="spacer"><h3>' + esc(e.t) + '</h3><div class="small">' + (e.at ? (e.d ? day(String(e.at).slice(0, 10)) : e.id ? dtd(e.at) : dt(e.at)) + (e.end ? ' – ' + dtd(e.end) : '') : 'Дата уточняется') + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + tag(esc(e.k)) + (e.pre ? tag('Предварительно') : '') + (e.id && p.can_event ? vbtn('Убрать', 'evDel', 'ghost sm', '', ' data-id="' + e.id + '"') : '') + (e.task ? vbtn('Открыть', 'taskOpen', 'ghost sm', '', ' data-id="' + e.task + '"') : '') + '</div>'; }
-  h += vsection('Предстоящее', '<div class="card v3">' + (up.map(row).join('') || '<div class="empty">Предстоящих событий нет</div>') + '</div>');
-  if (past.length) h += vsection('Прошедшее', '<div class="card v3">' + past.reverse().map(row).join('') + '</div>');
-  return h + '<p class="small muted" style="margin-top:14px">Сроки заданий и поручений подтягиваются сами. Мероприятия добавляют куратор и организатор. Время Астаны.</p>';
+  var p = S.pl; if (!p) return vhead('План КП', 'Не удалось загрузить данные. Обновите страницу.');
+  var tab = S.ptab || 'tasks', c = (S.bd && S.bd.course) || {}, fin = p.dates.final;
+  return vhead('План КП', 'Календарь и рабочие поручения руководящего состава') +
+    '<div class="plan7-intro card v3 hero"><div class="row"><div class="grow"><div class="eyebrow">ПЛАНИРУЕМ ВМЕСТЕ</div><h2>' + esc(S.me.full_name) + '</h2><p class="small">' + ROLE[p.role] + ' · время Астаны</p></div><div class="iwrap red">' + I('calendar') + '</div></div><div class="divider"></div><div class="row"><div class="grow"><p class="small">Финальный тренинг КП</p><h3>' + (fin ? pRange(fin, pAdd(fin, 3)) : 'Дата уточняется') + '</h3></div>' + (fin && c.left != null ? '<div class="value">' + c.left + ' <span class="small">' + plural(c.left, 'день', 'дня', 'дней') + '</span></div>' : '') + '</div></div>' +
+    planHero() + '<div class="section">' + ptabs([['tasks', 'Поручения'], ['calendar', 'Календарь']], tab, 'ptab') + '</div>' + (tab === 'tasks' ? planTaskList() : planCalendar());
 };
 A.taskNew = function (id) {
   var t = id ? taskById(id) : null, p = S.pl;
-  S.modal = { title: t ? 'Изменить поручение' : 'Новое поручение', body: '<div class="field"><label for="pt_t">Название</label><input id="pt_t" type="text" value="' + esc(t ? t.title : '') + '"></div><div class="field"><label for="pt_b">Что нужно сделать, какой результат</label><textarea id="pt_b" rows="3">' + esc(t && t.body ? t.body : '') + '</textarea></div><div class="field"><label for="pt_d">Срок (время Астаны)</label><input id="pt_d" type="datetime-local" value="' + (t ? toInput(t.deadline) : '') + '"></div>' +
-    (t ? '<div class="xs muted">Исполнители после создания не меняются.</div>' : '<label class="row" style="gap:10px;margin:12px 0;align-items:center"><input id="pt_all" type="checkbox" checked style="width:22px;height:22px;flex:none"><span>Всем старшим этой КП</span></label><div class="xs muted" style="margin-bottom:6px">Или снимите галочку и отметьте исполнителей:</div>' + p.staff.map(function (s, i) { return '<label class="row" style="gap:10px;margin:8px 0;align-items:center"><input id="pt_u' + i + '" type="checkbox" style="width:22px;height:22px;flex:none"><span>' + esc(s.name) + ' <span class="small">· ' + ROLE[s.role] + '</span></span></label>'; }).join('')) +
-    '<button class="btn" data-a="taskSave" data-id="' + (t ? t.id : '') + '" data-busy' + dis() + '>' + (t ? 'Сохранить' : 'Поручить') + '</button>' };
+  if (t && !t.mine_author) return;
+  S.modal = { title: t ? 'Редактировать свою задачу' : 'Новая задача', body: '<div class="field"><label for="pt_t">Название</label><input id="pt_t" type="text" maxlength="120" value="' + esc(t ? t.title : '') + '" placeholder="Что нужно сделать?"></div><div class="field"><label for="pt_b">Описание и ожидаемый результат</label><textarea id="pt_b" maxlength="3000" placeholder="Что, зачем и какой результат нужен?">' + esc(t && t.body ? t.body : '') + '</textarea></div><div class="field"><label for="pt_d">Дедлайн · время Астаны</label><input id="pt_d" type="datetime-local" value="' + (t ? toInput(t.deadline) : '') + '"></div>' +
+    (t ? '<p class="small">Исполнители и их отметки сохраняются. Изменение текста и срока будет отражено в истории.</p>' : '<div class="field"><label for="pt_aud">Кому поручение?</label><select id="pt_aud"><option value="personal">Конкретным людям</option><option value="all">Всем старшим КП</option></select></div><div class="plan7-members">' + p.staff.map(function (s, i) { return '<label class="plan7-member"><input id="pt_u' + i + '" type="checkbox"><span><b>' + esc(s.name) + '</b><small>' + ROLE[s.role] + '</small></span></label>'; }).join('') + '</div><p class="small" style="margin-top:8px">Если выбрано «Всем старшим КП», отметки в списке не учитываются.</p>') +
+    '<div class="section"><button class="btn" style="width:100%" data-a="taskSave" data-id="' + (t ? t.id : '') + '" data-busy' + dis() + '>' + (t ? 'Сохранить изменения' : 'Создать задачу') + '</button></div>' };
   S.err = ''; render();
 };
 A.taskSave = function (id) { return run(async function () {
   var users = null, i, e;
-  if (!id) { e = document.getElementById('pt_all'); if (!e || !e.checked) { users = []; for (i = 0; i < S.pl.staff.length; i++) { e = document.getElementById('pt_u' + i); if (e && e.checked) users.push(S.pl.staff[i].user_id); } if (!users.length) throw new Error('need_assignee'); } }
+  if (!id && val('pt_aud') !== 'all') { users = []; for (i = 0; i < S.pl.staff.length; i++) { e = document.getElementById('pt_u' + i); if (e && e.checked) users.push(S.pl.staff[i].user_id); } if (!users.length) throw new Error('need_assignee'); }
+  if (!val('pt_t').trim()) throw new Error('no_title');
   if (!val('pt_d')) throw new Error('need_deadline');
   await rpc('kap_plan_task_save', P({ p_task: id || null, p_title: val('pt_t'), p_body: val('pt_b'), p_deadline: fromInput(val('pt_d')), p_users: users }));
-  S.modal = null; await L.plan(); S.info = id ? 'Поручение изменено' : 'Поручение создано'; if (id) A.taskOpen(id);
+  S.modal = null; S.ptab = 'tasks'; if (!id) S.pfil = 'all'; await L.plan(); S.info = id ? 'Задача изменена' : 'Задача создана'; if (id) A.taskOpen(id);
 }); };
 A.taskOpen = function (id) {
   var t = taskById(id); if (!t) return;
-  var FN = { title: 'название', body: 'текст', deadline: 'срок', status: 'статус' };
-  function hv(h, v) { return v == null ? '—' : h.field === 'status' ? TS[v] : h.field === 'deadline' ? dt(v) : esc(v); }
-  var b = '<div class="small">От: ' + esc(t.author) + ' · срок ' + dt(t.deadline) + ' · ' + (t.to_all ? 'всем старшим' : 'личное') + '</div>' + (t.body ? '<p class="pre" style="margin:10px 0">' + esc(t.body) + '</p>' : '') + (t.mine_author ? '<button class="btn secondary sm" data-a="taskNew" data-id="' + t.id + '">Изменить текст и срок</button>' : '');
-  if (t.my) b += '<h3 style="margin-top:16px">Мой статус</h3><div class="vtabs" style="margin-top:8px">' + ['todo', 'doing', 'done'].map(function (s) { return '<button class="tab ' + (t.my.status === s ? 'active' : '') + '" data-a="taskStatus" data-id="' + t.id + '" data-x="' + s + '" data-busy' + dis() + '>' + TS[s] + '</button>'; }).join('') + '</div><div class="field"><label for="pt_e">Когда планирую сделать (срок это не меняет)</label><input id="pt_e" type="datetime-local" value="' + toInput(t.my.expected_at) + '"></div>';
-  b += '<h3 style="margin-top:16px">Исполнители · ' + t.n_done + ' из ' + t.n_all + '</h3>' + t.assignees.map(function (a) { return '<div class="kv"><span>' + esc(a.name) + (a.me ? ' · я' : '') + '</span><span>' + TS[a.status] + (a.done_at ? ' ' + dt(a.done_at) + (a.late ? ' · с опозданием' : '') : a.expected_at ? ' · план ' + dt(a.expected_at) : '') + '</span></div>'; }).join('');
-  b += '<h3 style="margin-top:16px">Обсуждение</h3>' + (t.comments.map(function (c) { return '<div class="small" style="margin-top:8px"><b>' + esc(c.name) + '</b> · ' + dt(c.at) + '<div class="pre">' + esc(c.body) + '</div></div>'; }).join('') || '<div class="small muted">Комментариев пока нет</div>') + '<div class="field"><label for="pt_c">Комментарий</label><textarea id="pt_c" rows="2"></textarea></div><button class="btn secondary" data-a="taskComment" data-id="' + t.id + '" data-busy' + dis() + '>Отправить комментарий</button>';
-  if (t.history.length) b += '<h3 style="margin-top:16px">История</h3>' + t.history.map(function (h) { return '<div class="small" style="margin-top:6px">' + dt(h.at) + ' · ' + esc(h.name) + ': ' + FN[h.field] + ' «' + hv(h, h.old) + '» → «' + hv(h, h.new) + '»</div>'; }).join('');
-  S.modal = { title: esc(t.title), body: b }; S.err = ''; render();
+  var st = tStatus(t), FN = { title: 'Изменено название', body: 'Изменено описание', deadline: 'Изменён срок', status: 'Изменён статус' };
+  function hv(h, v) { return v == null ? '—' : h.field === 'status' ? TS[v] : h.field === 'deadline' ? pFmt(v) : esc(v); }
+  var b = '<div class="row" style="flex-wrap:wrap">' + tag(st[0], st[1]) + tag(t.to_all ? 'Для всех старших' : 'Персональное') + '</div><div class="section"><h2>' + esc(t.title) + '</h2>' + (t.body ? '<div class="plan7-fulltext">' + esc(t.body) + '</div>' : '') + '</div><div class="card v3 plan7-inner"><p class="small">Постановщик</p><h3>' + esc(t.author) + '</h3><p class="small">Срок: ' + pFmt(t.deadline) + '</p>' + (t.mine_author ? '<div class="section">' + vbtn('Изменить свою задачу', 'taskNew', 'secondary', 'settings', ' data-id="' + t.id + '"') + '</div>' : '<p class="small">Исходный текст может менять только автор.</p>') + '</div>';
+  b += vsection('Исполнители · ' + t.n_done + '/' + t.n_all, '<div class="card v3 plan7-inner">' + t.assignees.map(function (a) { return '<div class="plan-row"><div class="grow"><h3>' + esc(a.name) + (a.me ? ' · я' : '') + '</h3><p class="small">' + (a.done_at ? 'Выполнено ' + pFmt(a.done_at) + (a.late ? ' · с опозданием' : '') : a.expected_at ? 'Планирует: ' + pFmt(a.expected_at) : 'Срок не указан') + '</p></div>' + tag(TS[a.status], a.status === 'done' ? 'green' : a.status === 'doing' ? 'amber' : '') + '</div>'; }).join('') + '</div>');
+  if (t.my) b += vsection('Мой статус', '<div class="card v3 plan7-inner"><div class="field"><label for="pt_s">Статус</label><select id="pt_s">' + ['todo', 'doing', 'done'].map(function (s) { return '<option value="' + s + '"' + (t.my.status === s ? ' selected' : '') + '>' + TS[s] + '</option>'; }).join('') + '</select></div><div class="field"><label for="pt_e">Когда планируешь выполнить? (не меняет дедлайн)</label><input id="pt_e" type="datetime-local" value="' + toInput(t.my.expected_at) + '"></div>' + vbtn('Сохранить мой статус', 'taskStatus', '', 'check', ' data-id="' + t.id + '" data-busy' + dis()) + '</div>');
+  b += vsection('Обсуждение', '<div class="plan7-comments">' + (t.comments.map(function (c) { return '<div class="card v3 plan7-comment"><div class="row"><b>' + esc(c.name) + '</b><span class="small">' + pFmt(c.at) + '</span></div><div class="plan7-fulltext">' + esc(c.body) + '</div></div>'; }).join('') || '<p class="small">Комментариев пока нет</p>') + '</div><div class="field"><label for="pt_c">Комментарий</label><textarea id="pt_c" maxlength="2000" placeholder="Вопрос, уточнение или результат"></textarea></div>' + vbtn('Отправить комментарий', 'taskComment', 'secondary', '', ' data-id="' + t.id + '" data-busy' + dis()));
+  b += '<details class="section"><summary class="small">История изменений · ' + t.history.length + '</summary>' + (t.history.map(function (h) { return '<div class="plan-row"><div class="grow"><p>' + esc(h.name) + ' · ' + FN[h.field] + '</p><p class="small">' + pFmt(h.at) + '</p><p class="small">Было: ' + hv(h, h.old) + '</p><p class="small">Стало: ' + hv(h, h.new) + '</p></div></div>'; }).join('') || '<p class="small">Изменений пока нет</p>') + '</details>';
+  S.modal = { title: 'Карточка задачи', body: b }; S.err = ''; render();
 };
-A.taskStatus = function (id, st) { return run(async function () { await rpc('kap_plan_task_status', T({ p_task: id, p_status: st, p_expected: fromInput(val('pt_e')) })); S.modal = null; await L.plan(); A.taskOpen(id); S.info = 'Статус обновлён'; }); };
+A.taskStatus = function (id) { return run(async function () { var st = val('pt_s'); await rpc('kap_plan_task_status', T({ p_task: id, p_status: st, p_expected: st === 'done' ? null : fromInput(val('pt_e')) })); S.modal = null; await L.plan(); A.taskOpen(id); S.info = 'Статус сохранён'; }); };
 A.taskComment = function (id) { return run(async function () { if (!val('pt_c').trim()) throw new Error('need_text'); await rpc('kap_plan_task_comment', T({ p_task: id, p_body: val('pt_c') })); S.modal = null; await L.plan(); A.taskOpen(id); }); };
-A.evNew = function () {
-  S.modal = { title: 'Новое событие', body: '<div class="field"><label for="ev_t">Название</label><input id="ev_t" type="text"></div><div class="field"><label for="ev_k">Вид</label><select id="ev_k">' + Object.keys(EK).map(function (k) { return '<option value="' + k + '">' + EK[k] + '</option>'; }).join('') + '</select></div><div class="field"><label for="ev_s">Начало (время Астаны; пусто — дата уточняется)</label><input id="ev_s" type="datetime-local"></div><div class="field"><label for="ev_e">Окончание (необязательно)</label><input id="ev_e" type="datetime-local"></div><label class="row" style="gap:10px;margin:12px 0;align-items:center"><input id="ev_p" type="checkbox" style="width:22px;height:22px;flex:none"><span>Дата предварительная</span></label><div class="field"><label for="ev_n">Примечание</label><input id="ev_n" type="text"></div><button class="btn" data-a="evSave" data-busy' + dis() + '>Добавить</button>' };
+A.evNew = function (id) {
+  var e = null; if (id) S.pl.events.forEach(function (x) { if (x.id === id) e = x; });
+  S.modal = { title: e ? 'Изменить событие' : 'Новое событие', body: '<div class="field"><label for="ev_t">Название</label><input id="ev_t" type="text" value="' + esc(e ? e.title : '') + '"></div><div class="field"><label for="ev_k">Вид</label><select id="ev_k">' + ['step', 'sparta', 'weekend', 'zoom', 'meet', 'other'].map(function (k) { return '<option value="' + k + '"' + (e && e.kind === k ? ' selected' : '') + '>' + EK[k] + '</option>'; }).join('') + '</select></div><div class="field"><label for="ev_s">Начало · время Астаны (пусто — дата уточняется)</label><input id="ev_s" type="datetime-local" value="' + (e ? toInput(e.starts_at) : '') + '"></div><div class="field"><label for="ev_e">Окончание (необязательно)</label><input id="ev_e" type="datetime-local" value="' + (e ? toInput(e.ends_at) : '') + '"></div><label class="plan7-member"><input id="ev_p" type="checkbox"' + (e && e.prelim ? ' checked' : '') + '><span><b>Дата предварительная</b></span></label><div class="field" style="margin-top:12px"><label for="ev_n">Примечание</label><input id="ev_n" type="text" value="' + esc(e && e.note ? e.note : '') + '"></div><div class="section"><button class="btn" style="width:100%" data-a="evSave" data-id="' + (e ? e.id : '') + '" data-busy' + dis() + '>' + (e ? 'Сохранить' : 'Добавить') + '</button></div>' + (e ? '<div class="section">' + vbtn('Убрать из календаря', 'evDel', 'secondary', '', ' data-id="' + e.id + '"') + '</div>' : '') };
   S.err = ''; render();
 };
-A.evSave = function () { return run(async function () { await rpc('kap_event_save', P({ p_event: null, p_title: val('ev_t'), p_kind: val('ev_k'), p_start: fromInput(val('ev_s')), p_end: fromInput(val('ev_e')), p_prelim: document.getElementById('ev_p').checked, p_note: val('ev_n'), p_cancel: false })); S.modal = null; await L.plan(); S.info = 'Событие добавлено'; }); };
-A.evDel = function (id) { if (!confirm('Убрать событие из календаря?')) return; return run(async function () { await rpc('kap_event_save', P({ p_event: id, p_title: null, p_kind: null, p_start: null, p_end: null, p_prelim: null, p_note: null, p_cancel: true })); await L.plan(); S.info = 'Событие убрано'; }); };
+A.evSave = function (id) { return run(async function () { await rpc('kap_event_save', P({ p_event: id || null, p_title: val('ev_t'), p_kind: val('ev_k'), p_start: fromInput(val('ev_s')), p_end: fromInput(val('ev_e')), p_prelim: document.getElementById('ev_p').checked, p_note: val('ev_n'), p_cancel: false })); S.modal = null; S.ptab = 'calendar'; await L.plan(); S.info = id ? 'Событие изменено' : 'Событие добавлено'; }); };
+A.evDel = function (id) { if (!confirm('Убрать событие из календаря?')) return; return run(async function () { await rpc('kap_event_save', P({ p_event: id, p_title: null, p_kind: null, p_start: null, p_end: null, p_prelim: null, p_note: null, p_cancel: true })); S.modal = null; await L.plan(); S.info = 'Событие убрано'; }); };
 
 /* ===== V8.1: переключатель «Наш кабинет / Участник» (только вид, без записи) ===== */
 var isStaff0 = isStaff;
