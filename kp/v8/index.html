@@ -101,6 +101,9 @@ a{color:#f17a71}
 .btable tbody tr{cursor:pointer}
 .btable tfoot td{border-bottom:0;font-weight:700}
 .btable td.num{font-weight:800}
+.ratebar{height:6px;border-radius:3px;background:#242831;margin-top:8px;overflow:hidden}
+.ratebar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#d94138,#ee5145)}
+tr.me .ratebar i{background:#51c995}
 </style>
 </head>
 <body>
@@ -1249,6 +1252,7 @@ V.team = function () {
     vsection('События команды', '<div class="card v3">' + (ev || '<div class="empty">Даты старта и финала не заданы</div>') + '</div>') +
     '<div class="row wrap section">' + vbtn('Рейтинг', 'page', 'secondary', 'trophy', ' data-id="ranking"') + vbtn('Участники', 'tab', 'secondary', 'users', ' data-id="people"') + '</div>';
 };
+function rateBar() { return ''; }
 var V_rating0 = V.rating;
 V.rating = function () {
   var d = S.rt, f = S.rtab || 'Общий', key = f === 'Общий' ? 'total' : f === 'Тренировки' ? 'trainings' : 'involved', rows = d.rows.slice().sort(function (a, b) { return (b[key] - a[key]) || (a.name < b.name ? -1 : 1); }), place = {}, me = null, prev = null, n = 0;
@@ -1256,7 +1260,7 @@ V.rating = function () {
   var dy = S.day && S.day.points, dyn = f === 'Общий' && me && dy && dy.rank_prev ? dy.rank_prev - place[me.user_id] : null;
   var h = vhead('Рейтинг', 'Личный вклад, динамика и командная мотивация.') + vtabs(['Общий', 'Тренировки', 'Вовлечения'], f, 'rtab');
   if (me) h += '<div class="grid g3">' + vmetric('Твоё место', place[me.user_id], 'trophy', 'red') + vmetric(f === 'Общий' ? 'Твои баллы' : f, me[key], 'chart', 'green') + vmetric('Динамика за 7 дней', dyn == null ? '—' : dyn > 0 ? '↑ ' + dyn : dyn < 0 ? '↓ ' + (-dyn) : '0', 'activity') + '</div>';
-  h += vsection(f === 'Общий' ? 'Общий рейтинг' : f, '<div class="card v3" style="overflow:auto">' + (rows.length ? '<table class="ranking"><thead><tr><th>Место</th><th>Участник</th><th>' + (f === 'Общий' ? 'Баллы' : f) + '</th></tr></thead><tbody>' + rows.map(function (x) { var pl = place[x.user_id]; return '<tr class="' + (x.user_id === d.me ? 'me' : '') + '" data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><td><span class="rank ' + (pl <= 3 ? 'top3' : '') + '">' + pl + '</span></td><td><div class="row"><div class="avatar">' + ini(x.name) + '</div><b>' + esc(x.name) + (x.user_id === d.me ? ' <span class="small">· ты</span>' : '') + '</b></div></td><td class="num ' + (x[key] < 0 ? 'neg' : '') + '">' + x[key] + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="empty">В рейтинге пока никого нет</div>') + '</div>');
+  h += vsection(f === 'Общий' ? 'Общий рейтинг' : f, '<div class="card v3" style="overflow:auto">' + (rows.length ? '<table class="ranking"><thead><tr><th>Место</th><th>Участник</th><th>' + (f === 'Общий' ? 'Баллы' : f) + '</th></tr></thead><tbody>' + rows.map(function (x) { var pl = place[x.user_id]; return '<tr class="' + (x.user_id === d.me ? 'me' : '') + '" data-a="openPoints" data-id="' + x.user_id + '" style="cursor:pointer"><td><span class="rank ' + (pl <= 3 ? 'top3' : '') + '">' + pl + '</span></td><td><div class="row"><div class="avatar">' + ini(x.name) + '</div><b>' + esc(x.name) + (x.user_id === d.me ? ' <span class="small">· ты</span>' : '') + '</b></div>' + rateBar(x[key], rows.length ? rows[0][key] : 0) + '</td><td class="num ' + (x[key] < 0 ? 'neg' : '') + '">' + x[key] + '</td></tr>'; }).join('') + '</tbody></table>' : '<div class="empty">В рейтинге пока никого нет</div>') + '</div>');
   var old = V_rating0(), a = old.indexOf('<h2>Топчики</h2>'), b = old.indexOf('Нажмите на участника, чтобы увидеть его историю.</div>');
   if (a >= 0 && b > a) old = old.slice(0, a) + old.slice(b + 'Нажмите на участника, чтобы увидеть его историю.</div>'.length);
   old = old.replace('<h1>Рейтинг</h1>', '').replace(/<h2>Как считаются баллы<\/h2>[\s\S]*?(?=<button class="ghost sm" data-a="openKinds"|$)/, '');
@@ -1442,6 +1446,9 @@ V.plan = function () {
     '<div class="card v3"><h3>Раздел строится</h3><div class="small" style="margin-top:6px">Здесь будут поручения старших друг другу со сроками, комментариями и статусами и календарь интенсивов, уикендов и сроков. Это следующие этапы V8. Пока ниже только даты, которые уже заданы в КП.</div></div>' +
     vsection('Заданные даты', '<div class="card v3">' + (ev || '<div class="empty">Даты старта и финала не заданы</div>') + '</div>');
 };
+
+/* рейтинг: полоса прогресса относительно лидера */
+rateBar = function (v, max) { var pc = max > 0 && v > 0 ? Math.max(2, Math.round(v / max * 100)) : 0; return '<div class="ratebar" title="' + pc + '% от результата лидера"><i style="width:' + pc + '%"></i></div>'; };
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
