@@ -813,7 +813,7 @@ var V = {
     m.tasks.forEach(function (t) {
       h += '<div class="card"><div class="b">' + (t.book ? 'Книга: ' : '') + esc(t.title) + '</div>';
       if (!t.submitted_at) { h += '<div class="small muted">—</div></div>'; return; }
-      h += '<div class="small muted">' + dt(t.submitted_at) + (t.late ? ' · <span style="color:#FFB4A8">после срока</span>' : '') + (t.edits ? ' · <span style="color:#FFB4A8">заменено после срока: ' + t.edits + '</span>' : '') + '</div>';
+      h += '<div class="small muted">' + (t.status && !t.book ? ({ pending: 'На проверке', accepted: 'Принято', returned: 'На доработке' }[t.status] || '') + (t.status === 'returned' && t.reason ? ' (' + esc(t.reason) + ')' : '') + ' · ' : '') + dt(t.submitted_at) + (t.late ? ' · <span style="color:#FFB4A8">после срока</span>' : '') + (t.edits ? ' · <span style="color:#FFB4A8">заменено после срока: ' + t.edits + '</span>' : '') + '</div>';
       var d = t.data || {};
       if (t.kind === 'anketa') { ANK.forEach(function (a) { h += '<div class="kv"><span>' + a[1] + '</span><span>' + esc(d[a[0]]) + '</span></div>'; }); h += '<div class="kv"><span>Экстренный контакт</span><span>' + esc(d.em_name) + ', ' + esc(d.em_rel) + ', ' + esc(d.em_phone) + '</span></div>'; }
       if (d.text) h += '<div class="pre small">' + esc(d.text) + '</div>';
@@ -1375,7 +1375,7 @@ V.dz = function () {
   if (!st && !d.started) return h + '<div class="card v3 empty">Задания откроются после старта КП</div>';
   var pts = d.pts || {}, fc = S.fac || { list: [] };
   function ty(t) { return t.book ? 'book' : !t.faculty_id ? 'common' : st ? 'spec' : t.ftype; }
-  var list = d.tasks.filter(function (t) { return f === 'Все' || (f === 'Общие' && ty(t) === 'common') || (f === 'Специализированные' && ty(t) === 'spec') || (f === 'Факультативные' && ty(t) === 'fac') || (f === 'Книги' && ty(t) === 'book') || (f === 'Выполненные' && t.my); });
+  var list = d.tasks.filter(function (t) { return f === 'Все' || (f === 'Общие' && ty(t) === 'common') || (f === 'Специализированные' && ty(t) === 'spec') || (f === 'Факультативные' && ty(t) === 'fac') || (f === 'Книги' && ty(t) === 'book') || (f === 'Выполненные' && t.my && (t.book || t.my.status === 'accepted')); });
   if (!st && d.fac_enabled) {
     var mf = null; fc.list.forEach(function (x) { if (x.id === d.my_faculty) mf = x; });
     if (mf) h += '<div class="card v3 row" style="margin-bottom:14px"><div class="iwrap">' + I('book') + '</div><div class="spacer"><h3>Твой факультет: ' + esc(mf.title) + '</h3><div class="small">Задания своего факультета: ' + sgn(pts.task_spec || 0) + '. Задания других факультетов по желанию: ' + sgn(pts.task_fac || 0) + '.</div></div></div>';
@@ -1383,8 +1383,8 @@ V.dz = function () {
   }
   h += '<div class="grid g2">' + (list.map(function (t) {
     var sent = !!t.my, late = t.deadline && Date.parse(t.deadline) < Date.now();
-    return '<div class="card v3 taskcard"><div class="row">' + (t.book ? tag('Книга') + tag(t.group ? esc(t.group) : 'Всем') : t.faculty_id ? tag(esc(t.faculty || 'Факультет'), ty(t) === 'spec' && !st ? 'green' : '') + (st ? '' : tag(ty(t) === 'spec' ? 'Свой факультет' : 'По желанию')) : tag('Общее')) + (t.is_base ? tag('Базовое') : '') + '<span class="spacer"></span>' + (st ? '' : tag(sent ? 'Сдано' : late ? 'Срок прошёл' : 'В работе', sent ? 'green' : late ? 'red' : '')) + '</div><div class="desc"><h2>' + esc(t.title) + '</h2>' + (st && t.body ? '<p class="pre">' + esc(t.body) + '</p>' : '') + (st && t.link ? '<p class="small"><a href="' + esc(t.link) + '" target="_blank" rel="noopener">Открыть книгу</a></p>' : '') + (st ? (t.attach || []).map(fileView).join('') : '') + '</div><div class="row small">' + I('calendar') + (t.deadline ? 'До ' + dt(t.deadline) : 'Без срока') + '<span class="spacer"></span><span class="pos num">' + sgn((t.book ? pts.book : ty(t) === 'common' ? pts.task_done : ty(t) === 'spec' && !st ? pts.task_spec : st ? pts.task_spec : pts.task_fac) || 0) + (st && t.faculty_id ? ' / ' + sgn(pts.task_fac || 0) : '') + ' баллов</span></div><div class="foot"><span class="small">' + (st ? (t.book ? 'Отзыв от 300 знаков, баллы сразу. Без штрафа' : t.is_base ? 'Базовое задание' : t.faculty_id ? 'Своему факультету / остальным по желанию. Без штрафа' : 'Задание добавлено старшими') : sent ? 'Отправлено: ' + dt(t.my.submitted_at) : t.book ? 'Отзыв от 300 знаков. По желанию, без штрафа' : 'Early Bird: +3 за сдачу в первые 2 дня') + '</span>' +
-      (st ? (t.is_base ? '' : '<span class="row"><button class="btn secondary sm" data-a="editTask" data-id="' + t.id + '">Изменить</button><button class="btn ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать</button></span>') : vbtn(sent ? 'Открыть' : t.book ? 'Написать отзыв' : 'Сдать отчёт', 'openTask', sent ? 'secondary sm' : '', sent ? '' : 'upload', ' data-id="' + t.id + '"')) + '</div></div>';
+    return '<div class="card v3 taskcard"><div class="row">' + (t.book ? tag('Книга') + tag(t.group ? esc(t.group) : 'Всем') : t.faculty_id ? tag(esc(t.faculty || 'Факультет'), ty(t) === 'spec' && !st ? 'green' : '') + (st ? '' : tag(ty(t) === 'spec' ? 'Свой факультет' : 'По желанию')) : tag('Общее')) + (t.is_base ? tag('Базовое') : '') + '<span class="spacer"></span>' + (st ? '' : tag(!sent ? (late ? 'Не сдано · срок прошёл' : 'Не сдано') : t.book || t.my.status === 'accepted' ? 'Принято' : t.my.status === 'returned' ? 'На доработке' : 'На проверке', !sent ? (late ? 'red' : '') : t.book || t.my.status === 'accepted' ? 'green' : t.my.status === 'returned' ? 'red' : 'amber')) + '</div><div class="desc"><h2>' + esc(t.title) + '</h2>' + (st && t.body ? '<p class="pre">' + esc(t.body) + '</p>' : '') + (st && t.link ? '<p class="small"><a href="' + esc(t.link) + '" target="_blank" rel="noopener">Открыть книгу</a></p>' : '') + (st ? (t.attach || []).map(fileView).join('') : '') + '</div><div class="row small">' + I('calendar') + (t.deadline ? 'До ' + dt(t.deadline) : 'Без срока') + '<span class="spacer"></span><span class="pos num">' + sgn((t.book ? pts.book : ty(t) === 'common' ? pts.task_done : ty(t) === 'spec' && !st ? pts.task_spec : st ? pts.task_spec : pts.task_fac) || 0) + (st && t.faculty_id ? ' / ' + sgn(pts.task_fac || 0) : '') + ' баллов</span></div><div class="foot"><span class="small">' + (st ? (t.book ? 'Отзыв от 300 знаков, баллы сразу. Без штрафа' : t.is_base ? 'Базовое задание' : t.faculty_id ? 'Своему факультету / остальным по желанию. Без штрафа' : 'Задание добавлено старшими') : sent ? 'Отправлено: ' + dt(t.my.submitted_at) : t.book ? 'Отзыв от 300 знаков. По желанию, без штрафа' : 'Early Bird: +3 за сдачу в первые 2 дня') + '</span>' +
+      (st ? (t.is_base ? '' : '<span class="row"><button class="btn secondary sm" data-a="editTask" data-id="' + t.id + '">Изменить</button><button class="btn ghost sm" data-a="offTask" data-id="' + t.id + '">Убрать</button></span>') : vbtn(sent ? (t.my.status === 'returned' ? 'Доработать' : 'Открыть') : t.book ? 'Написать отзыв' : 'Сдать отчёт', 'openTask', sent && t.my.status !== 'returned' ? 'secondary sm' : '', sent ? '' : 'upload', ' data-id="' + t.id + '"')) + '</div></div>';
   }).join('') || '<div class="card v3 empty">' + ((f === 'Специализированные' || f === 'Факультативные') && !d.fac_enabled ? 'Факультеты пока не введены' : f === 'Факультативные' && st ? 'Задания факультетов собраны во вкладке «Специализированные»' : 'Нет заданий в этой категории') + '</div>') + '</div>';
   if (st) h += vsection('Новое задание', '<div class="card">' + inp('nt_title', 'Название', '') + area('nt_body', 'Текст задания', '', 3) + '<label class="file"><input id="nt_file" data-f="Прикрепить файл, фото или видео" type="file" multiple><span>Прикрепить файл, фото или видео</span></label><div class="xs muted">Файл не больше 50 МБ</div>' + inp('nt_dl', 'Срок (время Астаны)', '', 'datetime-local') + (d.fac_enabled && fc.list.length ? '<label class="row" style="gap:10px;margin:12px 0;align-items:center"><input id="nt_fac" type="checkbox" style="width:22px;height:22px;flex:none"><span>Факультетное задание</span></label><div class="col"><label for="nt_facid">Какому факультету (если стоит галочка)</label><select id="nt_facid">' + fc.list.map(function (x) { return '<option value="' + x.id + '">' + esc(x.title) + '</option>'; }).join('') + '</select></div><div class="xs muted">Свой факультет получает ' + sgn(pts.task_spec || 0) + ', остальные по желанию ' + sgn(pts.task_fac || 0) + '. Штрафа за несдачу нет.</div>' : '') + '<button data-a="addTask" data-busy' + dis() + '>Добавить задание</button></div>');
   if (st) h += vsection('Новая книга', '<div class="card"><div class="xs muted" style="margin-bottom:10px">Участник читает книгу и пишет отзыв не короче 300 знаков. ' + sgn(pts.book || 0) + ' начисляются сразу после отправки, один раз. Штрафа за несдачу нет.</div>' + inp('nb_title', 'Название книги', '') + inp('nb_link', 'Ссылка на книгу (необязательно)', '', 'url', 'https://') + area('nb_body', 'Комментарий (необязательно)', '', 2) + '<div class="col"><label for="nb_group">Кому открыть</label><select id="nb_group"><option value="">Всем участникам</option>' + (d.groups || []).map(function (g) { return '<option value="' + g.id + '">' + esc(g.title) + '</option>'; }).join('') + '</select></div>' + inp('nb_dl', 'Срок (необязательно, время Астаны)', '', 'datetime-local') + '<button data-a="addBook" data-busy' + dis() + '>Открыть книгу</button></div>');
@@ -1500,7 +1500,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-092026', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-092850', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1564,7 +1564,7 @@ VIEW_PAGE.plan = 'plan'; VIEW_PAGE.review = 'review';
 SHELL.push('plan', 'review');
 var pageOk0 = pageOk;
 pageOk = function (id) { if (id === 'plan' || id === 'review') return lead(); return pageOk0(id); };
-function qCount() { var q = S.bd && S.bd.queue; return q ? (q.inv || 0) + (q.goals || 0) + (q.cs || 0) : 0; }
+function qCount() { var q = S.bd && S.bd.queue; return q ? (q.dz || 0) + (q.inv || 0) + (q.goals || 0) + (q.cs || 0) : 0; }
 async function loadBoard() { try { S.bd = await rpc('kap_staff_board', P({ p_group: S.bg || null })); } catch (e) { S.bd = null; } }
 
 var shell0 = shell;
@@ -1594,6 +1594,7 @@ L.review = async function () {
   await loadBoard();
   try { S.inv = await rpc('kap_involves_state', P()); } catch (e) { S.inv = null; }
   try { S.gl = await rpc('kap_goals_state', P()); } catch (e) { S.gl = null; }
+  try { S.rv = await rpc('kap_review_state', P()); } catch (e) { S.rv = null; }
 };
 var L_inv8 = L.inv, L_goals8 = L.goals;
 L.inv = async function () { await L_inv8(); if (lead() && S.view === 'review') await loadBoard(); };
@@ -1631,7 +1632,7 @@ V.day = function () {
   var sub = ROLE[b.role] + (c.day ? ' · День ' + c.day + (c.total ? ' из ' + c.total : '') : ' · КП ещё не началась') + (c.left != null ? ' · До финала ' + c.left + ' ' + plural(c.left, 'день', 'дня', 'дней') : '');
   var urp = b.ur.state === 'open' || b.ur.state === 'closed' ? ppct(b.ur.ok, b.ur.total) : null;
   var tiles = [ritTile('m'), ritTile('e'),
-    { title: 'Домашние задания', icon: 'tasks', value: b.dz.done, den: '/ ' + b.dz.all, sub: 'Сданных работ · ' + b.dz.tasks + ' ' + plural(b.dz.tasks, 'задание', 'задания', 'заданий'), progress: ppct(b.dz.done, b.dz.all), action: 'data-a="page" data-id="tasks"', foot: '<b class="pos">' + b.dz.done + '</b> принято · <b class="' + (b.dz.miss ? 'neg' : 'warm') + '">' + b.dz.miss + '</b> не сдано к сроку' },
+    { title: 'Домашние задания', icon: 'tasks', value: b.dz.sent, den: '/ ' + b.dz.all, sub: 'Сданных работ · ' + b.dz.tasks + ' ' + plural(b.dz.tasks, 'задание', 'задания', 'заданий'), progress: ppct(b.dz.sent, b.dz.all), action: 'data-a="page" data-id="review"', foot: '<b class="pos">' + b.dz.done + '</b> принято · <b class="warm">' + b.dz.pending + '</b> проверка' + (b.dz.returned ? ' · <b class="neg">' + b.dz.returned + '</b> доработка' : '') },
     { title: 'Цена слова', icon: 'shield', value: b.cs.open, sub: 'Открытые обязательства', action: 'data-a="page" data-id="cs"', foot: '<b class="neg">' + b.cs.overdue + '</b> проср. · <b class="warm">' + b.cs.review + '</b> проверка' },
     { title: 'Вовлечения', icon: 'users', value: iv.ok, den: all && iv.goal ? '/ ' + iv.goal : '', sub: 'Подтверждённые · ' + esc(scopeName()), progress: all && iv.goal ? ppct(iv.ok, iv.goal) : null, action: 'data-a="tab" data-id="inv"', foot: '<b class="warm">' + iv.pending + '</b> на подтверждении' },
     { title: 'На проверке', icon: 'check', value: q, sub: 'Отчёты ждут решения', action: 'data-a="page" data-id="review"', foot: 'Все виды отчётов в одном месте' }];
@@ -1670,12 +1671,14 @@ V.team = function () {
 V.review = function () {
   var b = S.bd || { queue: {} }, iv = S.inv || { queue: [] }, gl = S.gl || { queue: [] }, n = qCount();
   var h = vhead('Проверка', n ? 'Отчёты, которые ждут решения: ' + n : 'Всё проверено, очередь пуста.');
+  var rv = S.rv || { pending: 0, accepted: 0, returned: 0, queue: [] };
+  h += vsection('Домашние задания', '<div class="grid g3" style="margin-bottom:12px">' + vmetric('На проверке', rv.pending, 'clock', 'red') + vmetric('Принято', rv.accepted, 'check', 'green') + vmetric('На доработке', rv.returned, 'activity') + '</div><div class="card v3">' + (rv.queue.map(function (q) { return '<div class="item wrap" role="button" tabindex="0" data-a="dzOpen" data-id="' + q.id + '"><div class="iwrap">' + I('tasks') + '</div><div class="spacer"><h3>' + esc(q.name) + '</h3><div class="small">Задание №' + q.num + ' · ' + esc(q.title) + '</div><div class="small">' + esc(q.group || 'без группы') + ' · отправлено ' + dt(q.submitted_at) + (q.late ? ' · <span class="bad">после срока</span>' : '') + (q.history.length ? ' · повторно' : '') + '</div></div>' + vbtn('Открыть', 'dzOpen', 'secondary sm', '', ' data-id="' + q.id + '"') + '</div>'; }).join('') || '<div class="empty">Домашних заданий на проверке нет</div>') + '</div>', tag(String(rv.pending)));
   var ivq = iv.can_check ? iv.queue : [];
   h += vsection('Вовлечения', '<div class="card v3">' + (ivq.map(function (v) { return '<div class="item wrap"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(v.name) + '</h3><div class="small">' + DEST[v.dest] + '</div><div class="small">Вовлёк: ' + esc(v.by) + ' · ' + dt(v.at) + '</div><div class="row" style="margin-top:10px;gap:8px">' + vbtn('Принять', 'invOk', 'sm', '', ' data-id="' + v.id + '"') + vbtn('Отклонить', 'invNo', 'secondary sm', '', ' data-id="' + v.id + '"') + '</div></div></div>'; }).join('') || '<div class="empty">' + (iv.can_check ? 'Новых вовлечений на проверку нет' : 'Вовлечения проверяют куратор и ассистент') + '</div>') + '</div>', tag(String(ivq.length)));
   var gq = (gl.is_staff && gl.queue) || [];
   h += vsection('Цели', '<div class="card v3">' + (gq.map(function (g) { return '<div class="item wrap"><div class="iwrap">' + I('target') + '</div><div class="spacer"><h3>' + esc(g.title) + '</h3><div class="small">' + esc(g.name) + (g.target != null ? ' · ' + g.fact + ' / ' + g.target + ' ' + esc(g.unit || '') : '') + '</div>' + (g.criterion ? '<div class="small">Критерий: ' + esc(g.criterion) + '</div>' : '') + '<div class="pre" style="margin-top:6px">' + esc(g.proof || '') + '</div><div class="row" style="margin-top:10px;gap:8px">' + vbtn('Принять', 'goalOk', 'sm', '', ' data-id="' + g.id + '"') + vbtn('Отклонить', 'goalNo', 'secondary sm', '', ' data-id="' + g.id + '"') + '</div></div></div>'; }).join('') || '<div class="empty">Достижений на подтверждение нет</div>') + '</div>', tag(String(gq.length)));
   h += vsection('Цена слова', '<div class="card v3">' + vitem('shield', 'Видео на проверке: ' + (b.queue.cs || 0), 'Видео с кирпичом и берпи смотрят и принимают в разделе «Цена слова»', vbtn('Открыть', 'page', 'secondary sm', '', ' data-id="cs"')) + '</div>', tag(String(b.queue.cs || 0)));
-  return h + '<p class="small muted" style="margin-top:14px">Домашние задания, книги, ритуалы и тренировки сюда не попадают: по действующим правилам они засчитываются сразу, без решения старшего.</p>';
+  return h + '<p class="small muted" style="margin-top:14px">Книги, ритуалы и тренировки сюда не попадают: по действующим правилам они засчитываются сразу, без решения старшего. Домашние задания требуют обязательной проверки и подтверждения.</p>';
 };
 
 V.plan = function () {
@@ -1946,6 +1949,38 @@ Object.keys(V).forEach(function (k) { var f = V[k]; V[k] = function () { if (!S.
 
 /* даты без времени показываем только днём */
 function dtd(iso) { if (!iso) return ''; var s = toInput(iso); return s.slice(11) === '00:00' ? day(s.slice(0, 10)) : dt(iso); }
+
+/* ---- проверка домашних заданий ---- */
+var DZS = { pending: ['На проверке', 'amber'], accepted: ['Принято', 'green'], returned: ['На доработке', 'red'] };
+function subBody(q) {
+  var d = q.data || {}, h = '';
+  if (q.kind === 'anketa') { ANK.forEach(function (a) { h += '<div class="kv"><span>' + a[1] + '</span><span>' + esc(d[a[0]]) + '</span></div>'; }); h += '<div class="kv"><span>Экстренный контакт</span><span>' + esc(d.em_name) + ', ' + esc(d.em_rel) + ', ' + esc(d.em_phone) + '</span></div>'; }
+  if (d.text) h += '<div class="pre">' + esc(d.text) + '</div>';
+  (q.files || []).forEach(function (f) { if (f) h += fileView(f); });
+  return h || '<div class="small muted">Ответ без текста и файлов</div>';
+}
+A.dzOpen = function (id) {
+  var q = null; ((S.rv && S.rv.queue) || []).forEach(function (x) { if (x.id === id) q = x; }); if (!q) return;
+  var HD = { accepted: 'Принято', returned: 'На доработку', resent: 'Отправлено повторно' };
+  S.modal = { title: 'Проверка задания', body: '<div class="row" style="flex-wrap:wrap">' + tag('На проверке', 'amber') + (q.late ? tag('После срока', 'red') : '') + '</div><div class="section"><h2>' + esc(q.name) + '</h2><p class="small">' + esc(q.group || 'без группы') + '</p></div>' +
+    '<div class="card v3" style="margin-top:12px"><p class="small">Задание №' + q.num + '</p><h3>' + esc(q.title) + '</h3>' + (q.body ? '<div class="pre small" style="margin-top:6px">' + esc(q.body) + '</div>' : '') + (q.attach || []).map(fileView).join('') + (q.deadline ? '<p class="small" style="margin-top:6px">Срок: ' + dt(q.deadline) + '</p>' : '') + '</div>' +
+    vsection('Ответ участника', '<div class="card v3">' + subBody(q) + '<p class="small" style="margin-top:8px">Отправлено: ' + dt(q.submitted_at) + (q.first_at && q.first_at !== q.submitted_at ? ' · первая отправка ' + dt(q.first_at) : '') + '</p></div>') +
+    vsection('История проверок', '<div class="card v3">' + (q.history.map(function (x) { return '<div class="small" style="padding:6px 0">' + dt(x.at) + ' · ' + esc(x.name) + ' · ' + HD[x.decision] + (x.reason ? ': ' + esc(x.reason) : '') + '</div>'; }).join('') || '<div class="small muted">Это первая проверка</div>') + '</div>') +
+    '<div class="field" style="margin-top:14px"><label for="dz_r">Комментарий (обязателен при отправке на доработку)</label><textarea id="dz_r" rows="3" placeholder="Что нужно исправить"></textarea></div><div class="row" style="gap:8px">' + vbtn('Принять', 'dzOk', '', 'check', ' data-id="' + q.id + '" data-busy' + dis()) + vbtn('На доработку', 'dzNo', 'secondary', '', ' data-id="' + q.id + '" data-busy' + dis()) + '</div>' };
+  S.err = ''; render();
+};
+A.dzOk = function (id) { return run(async function () { await rpc('kap_submission_decide', T({ p_submission: id, p_ok: true, p_reason: val('dz_r') })); S.modal = null; await L.review(); S.info = 'Задание принято'; }); };
+A.dzNo = function (id) { return run(async function () { if (!val('dz_r').trim()) throw new Error('need_reason'); await rpc('kap_submission_decide', T({ p_submission: id, p_ok: false, p_reason: val('dz_r') })); S.modal = null; await L.review(); S.info = 'Отправлено на доработку'; }); };
+ERR.accepted_locked = 'Задание уже принято, изменить его нельзя'; ERR.not_pending = 'Это задание уже проверено';
+var V_task_rv = V.task;
+V.task = function () {
+  var h = V_task_rv(), t = S.task, my = t && t.my;
+  if (!t || t.book || !my || !my.status || (S.dz && S.dz.is_staff)) return h;
+  var st = DZS[my.status], note = '<div class="card v3" style="margin:12px 0"><div class="row">' + tag(st[0], st[1]) + '<span class="small">' + (my.status === 'pending' ? 'Задание засчитается после проверки старшим' : my.status === 'accepted' ? 'Задание засчитано' : 'Исправь и отправь заново') + '</span></div>' + (my.status === 'returned' && my.reason ? '<div class="pre" style="margin-top:8px">Комментарий проверяющего: ' + esc(my.reason) + '</div>' : '') + '</div>';
+  var i = h.indexOf('</h1>'); if (i >= 0) h = h.slice(0, i + 5) + note + h.slice(i + 5);
+  if (my.status === 'accepted') h = h.replace(/<button data-a="sendTask"[^>]*>[^<]*<\/button>/, '').replace(/<button[^>]*data-a="tgLink"[^>]*>[^<]*<\/button>/g, '');
+  return h;
+};
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
