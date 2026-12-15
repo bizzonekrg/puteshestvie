@@ -116,12 +116,7 @@ tr.me .ratebar i{background:#51c995}
 .card.obd .ring{width:86px;height:86px;flex:none}
 .card.obd .ring b{font-size:18px}
 .vtabs .tab[disabled]{opacity:.6}
-.viewsw{display:flex;gap:4px;margin:10px 16px 0;padding:4px;background:#171a20;border:1px solid var(--line);border-radius:14px;max-width:420px}
-.viewsw button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px 10px;border-radius:11px;background:transparent;color:var(--muted);font-weight:700;font-size:13px;transition:background .25s,color .25s}
-.viewsw button svg{width:16px;height:16px}
-.viewsw button.on{background:var(--accent);color:#fff}
-.pvnote{margin:8px 16px 0;padding:8px 12px;border-radius:11px;background:#2a2320;color:#f1bd73;font-size:12px;max-width:640px}
-@media(min-width:900px){.viewsw,.pvnote{margin-left:28px}}
+
 .plan-month{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:8px;margin-bottom:16px}
 .plan-month .iconbtn{width:44px;height:44px;display:grid;place-items:center}
 .plan-month .prev svg{transform:rotate(180deg)}
@@ -189,6 +184,101 @@ tr.me .ratebar i{background:#51c995}
 .card.v3.plan7-task{display:grid;gap:12px}
 button.plan7-event,button.plan7-task,button.plan7-stat{color:var(--text);font:inherit;cursor:pointer}
 .plan7-comments{display:grid;gap:0}
+.app.vm .top{height:122px;flex-wrap:wrap;align-content:center;row-gap:8px}
+.viewmode{flex:0 0 100%;display:flex;align-items:center;gap:10px;min-width:0;padding-bottom:3px}
+.viewmode-label{font-size:11px;font-weight:650;color:var(--muted,#969daa);white-space:nowrap}
+.viewmode-control{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid #282d36;border-radius:11px;background:#171a20;max-width:320px;flex:1;min-width:0}
+.viewmode-control button{display:flex;justify-content:center;align-items:center;gap:6px;min-height:36px;padding:5px 7px;font:inherit;font-size:12px;font-weight:650;white-space:nowrap;color:#969daa;border:1px solid transparent;background:transparent;border-radius:8px;cursor:pointer;transition:background .18s,color .18s}
+.viewmode-control button[aria-pressed=true]{background:#382529;border-color:#543337;color:#ff8178}
+.viewmode-control button:focus-visible{outline:2px solid #ee5145;outline-offset:2px}
+.viewmode-control svg{width:15px;height:15px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.app.vm .top{height:109px;row-gap:4px}.app.vm .mobile-sub{top:109px}.viewmode-control{max-width:none}.viewmode-label{font-size:10px}.viewmode{gap:7px}.viewmode-control button{min-height:34px;font-size:11px;gap:4px}}
+@media(max-width:350px){.viewmode-control button svg{display:none}}
+@media(prefers-reduced-motion:reduce){.viewmode-control button{transition:none}}
+.link{background:none;color:#f17a71;font-weight:650;padding:0;text-align:left}
+.pos{color:var(--green)}
+.neg{color:#f37b73}
+.clickcard{text-align:left;width:100%;color:var(--text);cursor:pointer}
+.clickcard:hover{border-color:#535660}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.filters input,.filters select{min-width:0;font-size:13px}
+.listline{display:flex;gap:10px;align-items:center;width:100%;background:transparent;text-align:left;color:var(--text);padding:12px 0;border-bottom:1px solid var(--line)}
+.listline:last-child{border:0}
+.listline .grow{flex:1;min-width:0}
+.listline .tag{white-space:normal;text-align:right}
+@media(max-width:760px){.filters{gap:6px}}
+.scopebar label{display:block;margin-bottom:5px}
+.scopebar>div{min-width:0}
+.hero .big .small,.denom{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.ring3{width:108px;height:108px}
+.ring3 b{font-size:25px}
+.ring3 .small{font-size:10px}
+.journey{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.journey-dates{display:flex;justify-content:space-between;gap:8px}
+.journey-dates b{display:block}
+.daily-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:16px;display:flex;flex-direction:column;gap:0;overflow:hidden}
+.kpi-open{width:100%;background:transparent;text-align:left;padding:0;display:block;min-width:0}
+.kpi-open>.row,.queue-card>.row{justify-content:space-between;color:var(--muted);margin-bottom:13px}
+.kpi h3{font-size:14px;line-height:1.3;margin-bottom:10px;min-height:34px}
+.kpi .value{font-size:31px;margin-bottom:6px}
+.kpi .small{font-size:11px;min-height:17px}
+.kpi .progress{height:6px;margin:11px 0 10px}
+.kpi-status{display:flex;flex-wrap:wrap;gap:4px 8px;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.kpi-status button{background:transparent;color:var(--muted);font-size:11px;min-height:30px;padding:2px 0;white-space:nowrap}
+.kpi-status button span{font-weight:800;font-size:13px}
+.warm{color:#f1bd73}
+.secondary-kpi .kpi-status{margin-top:12px}
+.assignment .listline{padding:0;border:0}
+.assignment-stats .pos{color:var(--green)}
+.assignment-stats .warm{color:#f1bd73}
+.assignment-stats .neg{color:#f37b73}
+.card.kpi:has(.kpi-open:hover){border-color:#48424a}
+.kpi-open:active,.clickcard:active{transform:scale(.99)}
+.kpi-status button:hover,.assignment-stats button:hover{color:var(--text)}
+@media(max-width:1000px){.daily-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.leadership-hero .ring3{width:98px;height:98px}.daily-grid{gap:9px}.kpi{padding:13px}.kpi h3{font-size:13px;min-height:32px;margin-bottom:7px}.kpi .value{font-size:28px}.kpi .denom{font-size:13px}.kpi .iwrap{width:34px;height:34px}.kpi-open>.row,.queue-card>.row{margin-bottom:9px}.kpi .small{line-height:1.3;min-height:28px}.kpi-status{gap:3px 8px;padding-top:5px}.kpi-status button{min-height:28px;font-size:10px}.assignment .listline .iwrap{width:32px;height:32px}.ring3{width:95px;height:95px}}
+@media(max-width:350px){.kpi{padding:10px}.kpi h3{font-size:12px}.kpi .value{font-size:25px}.kpi-status{gap:2px 5px}.kpi-status button{font-size:10px}}
+.scopebar{margin-bottom:8px}
+@media(max-width:760px){.scopebar input,.scopebar select{padding:9px 10px}.kpi h3{min-height:23px}.kpi .small{min-height:17px}.kpi-status button{min-height:32px}}
+.v4-scope{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}
+.scope-date{padding:5px 0 5px 8px}
+.scope-date b{font-size:13px}
+.v4-hero{margin-bottom:12px}
+.v4-daily{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.v4-tile{width:100%;text-align:left;color:var(--text);min-height:178px;transition:border-color .2s,transform .2s}
+.v4-tile>.row{justify-content:space-between;margin-bottom:10px;color:var(--muted)}
+.v4-tile h3{min-height:0;margin:0 0 7px}
+.v4-tile .small{min-height:0}
+.v4-tile .value{font-size:clamp(23px,4vw,32px)}
+.v4-tile .progress{margin:9px 0}
+.v4-tile:hover{border-color:#65504e}
+.v4-tile:active{transform:scale(.98)}
+.v4-foot{font-size:11px;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:7px;margin-top:auto}
+.v4-obd{width:100%;text-align:left;color:var(--text);margin-top:12px;display:grid;gap:12px;min-height:0}
+.v4-obd .ring3{width:84px;height:84px}
+.v4-obd .value{font-size:clamp(26px,4vw,36px)}
+.v4-details{margin-top:12px}
+.v4-details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.v4-details[open] summary{margin-bottom:12px}
+.v4-table{overflow:auto;max-width:100%;isolation:isolate}
+.v4-table table{min-width:1000px;width:100%;table-layout:auto}
+.v4-table th,.v4-table td{white-space:nowrap;text-align:right;padding:12px 10px;min-width:56px}
+.v4-table th:first-child,.v4-table td:first-child{position:sticky;left:0;min-width:46px;width:46px;max-width:46px;z-index:2;background:var(--panel);text-align:center;padding:10px 5px}
+.v4-table th:nth-child(2),.v4-table td:nth-child(2){position:sticky;left:46px;min-width:128px;max-width:128px;z-index:2;background:var(--panel);box-shadow:5px 0 9px #0003;text-align:left;white-space:normal}
+.v4-table th{font-size:11px}
+.v4-table tfoot td{font-weight:800;border-top:1px solid var(--line);color:var(--text)}
+.v4-table tr:hover td:first-child,.v4-table tr:hover td:nth-child(2){background:var(--panel)}
+.v4-table .small{font-size:10px}
+.v4-table .ranking td{font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.v4-daily{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.v4-daily{gap:9px}.v4-tile{min-height:174px;padding:12px}.v4-tile h3{font-size:13px;min-height:30px}.v4-tile .value{font-size:27px}.v4-tile .denom{font-size:12px}.v4-tile .small{font-size:11px}.v4-foot{font-size:10px}.v4-hero .big{font-size:37px}.v4-hero .ring3{width:90px;height:90px}.v4-table td:nth-child(2),.v4-table th:nth-child(2){min-width:115px;max-width:115px}.v4-table td{font-size:12px}.v4-obd .ring3{width:75px;height:75px}.v4-obd .ring3 b{font-size:20px}.v4-obd .row{gap:7px}}
+@media(max-width:350px){.v4-tile{padding:10px}.v4-tile h3{font-size:12px}.v4-tile .value{font-size:24px}.v4-tile .denom{font-size:11px}.v4-tile .small{font-size:10px}.scope-date b{font-size:11px}}
+.card.v3.v4-tile,.card.v3.clickcard,.card.v3.v4-obd{width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.card.v3.v4-tile{display:flex;flex-direction:column}
+.card.v3.journey{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.pvnote{display:none}
+button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor:pointer;background:transparent}
 </style>
 </head>
 <body>
@@ -1455,44 +1545,47 @@ L.goals = async function () { await L_goals8(); if (lead() && S.view === 'review
 A.bgrp = function (id) { S.bg = id || null; return run(async function () { await loadBoard(); }); };
 A.bsort = function (k) { if (S.bs === k) S.bsd = !S.bsd; else { S.bs = k; S.bsd = false; } render(); };
 
-function grpTabs() {
-  var b = S.bd, g = (b && b.groups) || [];
-  if (!g.length) return '';
-  return '<div class="vtabs">' + [{ id: '', title: 'Все группы' }].concat(g).map(function (x) { var on = (S.bg || '') === x.id; return '<button class="tab ' + (on ? 'active' : '') + '" data-a="bgrp" data-id="' + x.id + '"' + (on ? ' aria-pressed="true"' : '') + '>' + esc(x.title) + '</button>'; }).join('') + '</div>';
-}
 function scopeName() { var b = S.bd, n = 'Весь КП'; ((b && b.groups) || []).forEach(function (g) { if (g.id === S.bg) n = g.title; }); return n; }
-function bcard(icon, title, big, sub, foot, act, pc, col) {
-  return '<div class="card v3 bcard" role="button" tabindex="0" ' + act + '><div class="row"><div class="iwrap">' + I(icon) + '</div><span class="spacer"></span>' + I('chevron') + '</div><h3>' + title + '</h3><div class="bbig">' + big + '</div><div class="small">' + sub + '</div>' + (pc == null ? '' : vprog(pc, col || 'green')) + (foot ? '<div class="small bfoot">' + foot + '</div>' : '') + '</div>';
+/* обзор старших: разметка и классы из утверждённого прототипа leadership-v8.1 */
+function ring3(v, label) { var has = v != null; return '<div class="ring ring3"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44" fill="none"/><circle class="fill" cx="50" cy="50" r="44" fill="none" stroke-dashoffset="' + (276 * (1 - Math.max(0, Math.min(100, has ? v : 0)) / 100)) + '"/></svg><div class="center"><b>' + (has ? v + '%' : '—') + '</b><span class="small">' + label + '</span></div></div>'; }
+function pbar(a, b) { return '<div class="progress green"><i style="width:' + (b ? Math.min(100, a / b * 100) : 0) + '%"></i></div>'; }
+function ppct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+function tile4(t) { return '<button class="card kpi v4-tile" ' + t.action + '><div class="row"><div class="iwrap red">' + I(t.icon) + '</div><span class="spacer"></span>' + I('chevron') + '</div><h3>' + t.title + '</h3><div class="value">' + t.value + (t.den ? ' <span class="denom">' + t.den + '</span>' : '') + '</div><p class="small">' + t.sub + '</p>' + (t.progress == null ? '' : '<div class="progress green"><i style="width:' + Math.max(0, Math.min(100, t.progress)) + '%"></i></div>') + (t.foot ? '<div class="v4-foot">' + t.foot + '</div>' : '') + '</button>'; }
+function scopeOnly() {
+  var b = S.bd, g = (b && b.groups) || [];
+  return '<div class="filters scopebar v4-scope"><div><label class="small" for="groupInput">Малая группа</label><select id="groupInput"><option value=""' + (S.bg ? '' : ' selected') + '>Все группы</option>' + g.map(function (x) { return '<option value="' + x.id + '"' + (S.bg === x.id ? ' selected' : '') + '>' + esc(x.title) + '</option>'; }).join('') + '</select></div><div class="scope-date"><div class="small">Срез данных</div><b>' + (b ? pFmtNow(b.at) : '') + '</b><div class="small">Время Астаны</div></div></div>';
 }
-function ritCard(k) {
-  var b = S.bd, r = k === 'm' ? b.ur : b.vr, win = k === 'm' ? '06:00–08:59' : '20:00–22:59', ttl = k === 'm' ? 'Утренний ритуал' : 'Вечерний ритуал', ic = k === 'm' ? 'sun' : 'moon';
-  var act = 'data-a="tab" data-id="rit" data-x="' + (k === 'm' ? 'morning' : 'evening') + '"';
-  if (r.state === 'off') return bcard(ic, ttl, '—', 'Ритуалы сейчас не идут', '', act);
-  if (r.state === 'before') return bcard(ic, ttl, '—', 'Окно ещё не открыто · ' + win, r.late ? '<span class="warm">' + r.late + ' отправили раньше окна</span>' : '', act);
-  var wait = r.state === 'open';
-  return bcard(ic, ttl, r.ok + ' <span class="small">/ ' + r.total + '</span>', 'Вовремя · ' + win, (r.late ? '<span class="warm">' + r.late + ' вне окна</span> · ' : '') + '<span class="' + (wait || !r.none ? '' : 'bad') + '">' + r.none + (wait ? ' ожидается' : ' нет') + '</span>', act, r.total ? Math.round(r.ok / r.total * 100) : 0);
+function pFmtNow(iso) { var s = toInput(iso); return Number(s.slice(8, 10)) + ' ' + PM[Number(s.slice(5, 7)) - 1] + ' · ' + s.slice(11); }
+document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'groupInput') A.bgrp(ev.target.value); });
+function grpTabs() { return scopeOnly(); }
+function ritTile(k) {
+  var b = S.bd, r = k === 'm' ? b.ur : b.vr, n = r.total, win = k === 'm' ? '06:00–08:59' : '20:00–22:59', t = { title: k === 'm' ? 'Утренний ритуал' : 'Вечерний ритуал', icon: k === 'm' ? 'sun' : 'moon', action: 'data-a="tab" data-id="rit" data-x="' + (k === 'm' ? 'morning' : 'evening') + '"' };
+  if (r.state === 'off') { t.value = '—'; t.sub = 'Ритуалы не идут'; t.progress = 0; t.foot = win; return t; }
+  if (r.state === 'before') { t.value = '—'; t.sub = 'Окно ещё не открыто'; t.progress = 0; t.foot = win + ' · ' + n + ' ожидается'; return t; }
+  t.value = r.ok; t.den = '/ ' + n; t.sub = 'Вовремя · ' + win; t.progress = ppct(r.ok, n);
+  t.foot = '<b class="neg">' + r.late + '</b> поздно · <b class="neg">' + r.none + '</b> ' + (r.state === 'open' ? 'ожидается' : 'нет') + (k === 'm' ? '<br><span>Бадди: ' + (r.buddy || 0) + '/' + n + ' отметили</span>' : '');
+  return t;
 }
-
 var V_day8 = V.day;
 V.day = function () {
   var d = S.day, b = S.bd;
   if (!lead() || !d || d.is_member || !b) return V_day8();
-  var c = b.course, t = c.today, wd = new Date(t + 'T00:00:00Z'), eye = WDL[wd.getUTCDay()] + ' · ' + wd.getUTCDate() + ' ' + MON[wd.getUTCMonth()];
+  var c = b.course, s = b.scope, iv = b.inv, q = qCount(), o = S.obd, all = !S.bg;
   var sub = ROLE[b.role] + (c.day ? ' · День ' + c.day + (c.total ? ' из ' + c.total : '') : ' · КП ещё не началась') + (c.left != null ? ' · До финала ' + c.left + ' ' + plural(c.left, 'день', 'дня', 'дней') : '');
-  var s = b.scope, urp = b.ur.state === 'open' || b.ur.state === 'closed' ? (b.ur.total ? Math.round(b.ur.ok / b.ur.total * 100) : null) : null;
-  var h = vhead(first(d.name) + ', команда на связи.', sub, vbtn('Управление', 'page', '', 'settings', ' data-id="admin"'), eye) + grpTabs();
-  h += '<div class="card v3 hero" role="button" tabindex="0" data-a="page" data-id="team"><div class="eyebrow">' + esc(scopeName().toUpperCase()) + ' · РЕЗУЛЬТАТ</div><div class="row"><div class="spacer"><div class="big">' + s.points + ' <span class="small">' + plural(s.points, 'балл', 'балла', 'баллов') + '</span></div><p style="margin:8px 0">' + s.members + ' ' + plural(s.members, 'участник', 'участника', 'участников') + ' · ' + (s.attention ? s.attention + ' ' + plural(s.attention, 'требует', 'требуют', 'требуют') + ' внимания' : 'отклонений нет') + '</p><div class="small accent">' + I('trophy') + ' Статистика команды</div></div>' + vring(urp, 'УР вовремя', 'Доля утренних ритуалов, сданных сегодня вовремя') + '</div></div>';
-  var q = qCount(), dzp = b.dz.all ? Math.round(b.dz.done / b.dz.all * 100) : null, iv = b.inv;
-  h += vsection('Что происходит сегодня', '<div class="grid g2 bgrid">' + ritCard('m') + ritCard('e') +
-    bcard('tasks', 'Домашние задания', b.dz.done + ' <span class="small">/ ' + b.dz.all + '</span>', 'Сданных работ · ' + b.dz.tasks + ' ' + plural(b.dz.tasks, 'общее задание', 'общих задания', 'общих заданий'), b.dz.miss ? '<span class="bad">' + b.dz.miss + ' не сдано к сроку</span>' : 'Просрочек нет', 'data-a="page" data-id="tasks"', dzp == null ? 0 : dzp) +
-    bcard('shield', 'Цена слова', String(b.cs.open), 'Открытые обязательства', (b.cs.overdue ? '<span class="bad">' + b.cs.overdue + ' просрочено</span> · ' : '') + b.cs.review + ' на проверке', 'data-a="page" data-id="cs"') +
-    bcard('users', 'Вовлечения', iv.ok + (iv.goal ? ' <span class="small">/ ' + iv.goal + '</span>' : ''), 'Подтверждённые на «Спарту» · ' + esc(scopeName()), iv.pending + ' на подтверждении', 'data-a="tab" data-id="inv"', iv.goal ? Math.round(iv.ok / iv.goal * 100) : null) +
-    bcard('check', 'На проверке', String(q), q ? 'Ждут решения' : 'Очередь пуста', 'Вовлечения, цели и «Цена слова» в одном месте', 'data-a="page" data-id="review"') + '</div>');
-  h += vsection('Требуют внимания' + (b.attention.length ? ' · ' + b.attention.length : ''), '<div class="card v3">' + (b.attention.map(function (a) { return '<div class="item" role="button" tabindex="0" data-a="openMember" data-id="' + a.user_id + '"><div class="iwrap">' + I('user') + '</div><div class="spacer"><h3>' + esc(a.name) + '</h3><div class="small">' + esc(a.group || 'без группы') + ' · <span class="bad">' + a.reasons.map(esc).join(' · ') + '</span></div></div>' + I('chevron') + '</div>'; }).join('') || '<div class="empty">Отклонений на сейчас нет</div>') + '</div>');
-  h += ritHint();
-  if (b.groups.length) h += vsection('Малые группы', b.groups.map(function (g) { var v = g.dz_all ? Math.round(g.dz_done / g.dz_all * 100) : null; return '<div class="card v3" style="margin-bottom:12px" role="button" tabindex="0" data-a="bgrp" data-id="' + g.id + '"><div class="row"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(g.title) + '</h3><div class="small">' + g.count + ' ' + plural(g.count, 'участник', 'участника', 'участников') + ' · ' + g.points + ' ' + plural(g.points, 'балл', 'балла', 'баллов') + '</div></div><b>' + (v == null ? '—' : v + '%') + '</b></div>' + vprog(v || 0, 'green') + '<div class="small">Общие задания: сдано ' + g.dz_done + ' из ' + g.dz_all + ' работ</div></div>'; }).join(''));
-  if (c.day && c.total) h += vsection('Путь к финалу', '<div class="card v3"><div class="row"><div class="spacer"><div class="value">' + c.day + ' <span class="small">/ ' + c.total + ' дней</span></div><div class="small">' + c.left + ' ' + plural(c.left, 'день', 'дня', 'дней') + ' до финала</div></div></div>' + vprog(Math.round(c.day / c.total * 100), 'green') + '<div class="row small"><span>Старт<br><b>' + day(c.start) + '</b></span><span class="spacer"></span><span style="text-align:right">Финал<br><b>' + day(c.final) + '</b></span></div></div>');
-  return h + '<p class="small muted" style="margin-top:14px">Данные на ' + dt(b.at) + '. ОБД появится здесь на следующем этапе.</p>';
+  var urp = b.ur.state === 'open' || b.ur.state === 'closed' ? ppct(b.ur.ok, b.ur.total) : null;
+  var tiles = [ritTile('m'), ritTile('e'),
+    { title: 'Домашние задания', icon: 'tasks', value: b.dz.done, den: '/ ' + b.dz.all, sub: 'Сданных работ · ' + b.dz.tasks + ' ' + plural(b.dz.tasks, 'задание', 'задания', 'заданий'), progress: ppct(b.dz.done, b.dz.all), action: 'data-a="page" data-id="tasks"', foot: '<b class="pos">' + b.dz.done + '</b> принято · <b class="' + (b.dz.miss ? 'neg' : 'warm') + '">' + b.dz.miss + '</b> не сдано к сроку' },
+    { title: 'Цена слова', icon: 'shield', value: b.cs.open, sub: 'Открытые обязательства', action: 'data-a="page" data-id="cs"', foot: '<b class="neg">' + b.cs.overdue + '</b> проср. · <b class="warm">' + b.cs.review + '</b> проверка' },
+    { title: 'Вовлечения', icon: 'users', value: iv.ok, den: all && iv.goal ? '/ ' + iv.goal : '', sub: 'Подтверждённые · ' + esc(scopeName()), progress: all && iv.goal ? ppct(iv.ok, iv.goal) : null, action: 'data-a="tab" data-id="inv"', foot: '<b class="warm">' + iv.pending + '</b> на подтверждении' },
+    { title: 'На проверке', icon: 'check', value: q, sub: 'Отчёты ждут решения', action: 'data-a="page" data-id="review"', foot: 'Все виды отчётов в одном месте' }];
+  var h = vhead(first(d.name) + ', команда на связи.', sub) + scopeOnly() +
+    '<div class="card v3 hero v4-hero"><div class="row"><div class="spacer"><div class="eyebrow">' + esc(scopeName().toUpperCase()) + ' · РЕЗУЛЬТАТ</div><div class="big">' + s.points + ' <span class="small">' + plural(s.points, 'балл', 'балла', 'баллов') + '</span></div><p class="small">' + s.members + ' ' + plural(s.members, 'участник', 'участника', 'участников') + ' · ' + s.attention + ' ' + plural(s.attention, 'требует', 'требуют', 'требуют') + ' внимания</p><div class="divider"></div><button class="link" data-a="page" data-id="team">' + I('trophy') + ' Статистика команды ' + I('chevron') + '</button></div>' + ring3(urp, 'УР вовремя') + '</div></div>';
+  if (o) { var has = o.target != null; h += '<button class="card v3 hero v4-obd" data-a="page" data-id="obd"><div class="row"><div class="iwrap red">' + I('target') + '</div><div class="spacer"><h3>ОБД' + (o.title ? ' · ' + esc(o.title) : '') + '</h3><p class="small">Общий проект всего КП · только просмотр</p></div>' + I('chevron') + '</div><div class="row"><div class="spacer"><div class="value">' + money(o.collected) + '</div><p class="small">' + (has ? 'из ' + money(o.target) + ' · по данным участников' : 'Цель сбора не задана') + '</p></div>' + ring3(has ? Math.min(100, Number(o.pct)) : null, 'собрано') + '</div>' + pbar(Number(o.collected), has ? Number(o.target) : 0) + '<div class="small">Этап: ' + (o.stage ? esc(o.stage) : 'не указан') + (has ? ' · Осталось ' + money(o.left) : '') + '</div></button>'; }
+  h += vsection('Что происходит сегодня', '<div class="grid daily-grid v4-daily">' + tiles.map(tile4).join('') + '</div>');
+  h += vsection('Требуют внимания · ' + b.attention.length, '<div class="card v3">' + (b.attention.map(function (a) { return '<button class="listline" data-a="openMember" data-id="' + a.user_id + '"><div class="avatar">' + ini(a.name) + '</div><div class="grow"><h3>' + esc(a.name) + '</h3><p class="small">' + esc(a.group || 'без группы') + ' · <span class="neg">' + a.reasons.map(esc).join(' · ') + '</span></p></div>' + I('chevron') + '</button>'; }).join('') || '<div class="empty">Нет открытых отклонений</div>') + '</div>');
+  if (b.groups.length) h += vsection('Малые группы', '<div class="stack">' + b.groups.filter(function (g) { return all || g.id === S.bg; }).map(function (g) { return '<button class="card v3 clickcard" data-a="bgrp" data-id="' + g.id + '"><div class="row"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(g.title) + '</h3><p class="small">' + g.count + ' ' + plural(g.count, 'участник', 'участника', 'участников') + ' · ' + g.points + ' ' + plural(g.points, 'балл', 'балла', 'баллов') + '</p></div><b>' + (g.dz_all ? Math.round(g.dz_done / g.dz_all * 100) + '%' : '—') + '</b>' + I('chevron') + '</div>' + pbar(g.dz_done, g.dz_all) + '<p class="small">ДЗ: ' + g.dz_done + ' из ' + g.dz_all + ' работ</p></button>'; }).join('') + '</div>');
+  if (c.day && c.total) h += vsection('Путь к финалу', '<div class="card v3 journey"><div class="row"><div class="spacer"><div class="value">' + c.day + ' <span class="small">/ ' + c.total + ' дней</span></div><p class="small">' + c.left + ' ' + plural(c.left, 'день', 'дня', 'дней') + ' до финала</p></div>' + tag(esc((prog() || {}).title || 'КП')) + '</div>' + pbar(c.day, c.total) + '<div class="journey-dates"><div><span class="small">Старт</span><b>' + pLabel(c.start) + '</b></div><div><span class="small">Финал</span><b>' + pLabel(c.final) + '</b></div></div></div>');
+  return h;
 };
 
 var COLS = [['rank', '№'], ['name', 'Участник'], ['points', 'Баллы'], ['viol', 'Наруш.'], ['cs', 'ЦС'], ['tr', 'Трен.'], ['inv', 'ВВ'], ['dz', 'ДЗ'], ['ur', 'УР'], ['vr', 'ВР'], ['goals', 'Цели'], ['books', 'Книги'], ['meets', 'Встречи']];
@@ -1602,14 +1695,6 @@ A.obdSetup = function () { return run(async function () {
   await rpc('kap_obd_setup', P({ p_title: val('ob_t'), p_target: n })); await loadObd(); S.info = 'Сохранено';
 }); };
 ERR.need_text = 'Напишите текст'; ERR.bad_amount = 'Сумма указана неверно'; ERR.need_deadline = 'Укажите срок'; ERR.need_assignee = 'Выберите хотя бы одного исполнителя'; ERR.author_only = 'Менять текст и срок может только автор поручения'; ERR.not_assignee = 'Отметить можно только своё поручение'; ERR.bad_assignee = 'Поручение можно дать только старшему этой КП'; ERR.no_event = 'Такого события нет';
-
-/* обзор старших: ОБД сразу под результатом */
-var V_day8b = V.day;
-V.day = function () {
-  var h = V_day8b();
-  if (lead() && S.bd && S.day && !S.day.is_member) { var i = h.indexOf('<div class="section"><div class="sectionhead"><h2>Что происходит сегодня'); if (i > 0) h = h.slice(0, i) + obdCard(true) + h.slice(i); h = h.replace(' ОБД появится здесь на следующем этапе.', ''); }
-  return h;
-};
 
 /* ---- План КП: разметка и классы перенесены из утверждённого прототипа leadership.html ---- */
 var EK = { step: 'Первый шаг', sparta: 'СПАРТА ПРО', weekend: 'Уикенд', zoom: 'Zoom', meet: 'Встреча', other: 'Событие' }, EIC = { step: 'fire', sparta: 'shield', weekend: 'calendar', zoom: 'activity', meet: 'users', other: 'calendar' };
@@ -1782,9 +1867,9 @@ var shell81 = shell;
 shell = function (html) {
   var out = shell81(html);
   if (!canLead()) return out;
-  var pv = !!S.pv, sw = '<div class="viewsw" role="group" aria-label="Вид кабинета"><button class="' + (pv ? '' : 'on') + '" data-a="pview" data-id="lead"' + (pv ? '' : ' aria-pressed="true"') + '>' + I('shield') + 'Наш кабинет</button><button class="' + (pv ? 'on' : '') + '" data-a="pview" data-id="member"' + (pv ? ' aria-pressed="true"' : '') + '>' + I('user') + 'Участник</button></div>' +
-    (pv ? '<div class="pvnote">Вы смотрите сайт глазами участника. Личные цифры и имена — пример, отправка отключена.</div>' : '');
-  return out.replace('</header>', '</header>' + sw);
+  var pv = !!S.pv, sw = '<div class="viewmode" aria-label="Вид кабинета"><span class="viewmode-label">Вид кабинета</span><div class="viewmode-control" role="group" aria-label="Переключить вид"><button type="button" id="view-staff" aria-pressed="' + !pv + '" data-a="pview" data-id="lead" title="Вернуться в руководящий кабинет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8z"/></svg>Наш кабинет</button><button type="button" id="view-participant" aria-pressed="' + pv + '" data-a="pview" data-id="member" title="Предпросмотр участника без сохранения изменений"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Участник</button></div></div>';
+  if (!pv && ['home', 'rituals', 'tasks', 'cs', 'obd'].indexOf(curPage()) >= 0) out = out.replace(/<nav class="mobile-sub"[\s\S]*?<\/nav>/, '');
+  return out.replace('<div class="app">', '<div class="app vm">').replace('</header>', sw + '</header>');
 };
 Object.keys(V).forEach(function (k) { var f = V[k]; V[k] = function () { if (!S.pv) return f(); try { return f(); } catch (e) { return vhead('Просмотр недоступен', 'Этот экран в режиме просмотра пока не открывается.') + '<div class="card v3 empty">Вернитесь в «Наш кабинет» или откройте другой раздел.</div>'; } }; });
 
