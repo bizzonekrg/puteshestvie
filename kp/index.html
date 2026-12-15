@@ -1531,7 +1531,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-165948', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261215-170144', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1724,7 +1724,7 @@ V.plan = function () {
 ratePodium = function (rows, place, key, d) {
   var t = rows.slice(0, 3), ord = [t[1], t[0], t[2]], cls = ['p2', 'p1', 'p3'];
   return '<div class="podium">' + ord.map(function (x, i) { var w = String(x.name || '').trim().split(/\s+/);
-    return '<div class="pod p' + Math.min(3, Math.max(1, place[x.user_id] || (i === 1 ? 1 : i === 0 ? 2 : 3))) + (x.user_id === d.me ? ' me' : '') + '" role="button" tabindex="0" data-a="openPoints" data-id="' + x.user_id + '"><div class="pod-av">' + ini(x.name) + '<span class="pod-n">' + place[x.user_id] + '</span></div><b>' + esc(first(x.name)) + '<br>' + esc(w[0] || '') + '</b><div class="pod-pts ' + (x[key] < 0 ? 'neg' : '') + '">' + x[key] + '</div><div class="pod-step"></div></div>'; }).join('') + '</div>';
+    return '<div class="pod p' + Math.min(3, Math.max(1, place[x.user_id] || (i === 1 ? 1 : i === 0 ? 2 : 3))) + (x.user_id === d.me ? ' me' : '') + '" role="button" tabindex="0" data-a="openPoints" data-id="' + x.user_id + '"><div class="pod-av">' + ini(x.name) + '<span class="pod-n">' + place[x.user_id] + '</span></div><b>' + (w.length >= 2 && !/^\d+$/.test(w[1]) ? esc(first(x.name)) + '<br>' + esc(w[0]) : esc(x.name || '')) + '</b><div class="pod-pts ' + (x[key] < 0 ? 'neg' : '') + '">' + x[key] + '</div><div class="pod-step"></div></div>'; }).join('') + '</div>';
 };
 rateBar = function (v, max) { var pc = max > 0 && v > 0 ? Math.max(2, Math.round(v / max * 100)) : 0; return '<div class="ratebar" title="' + pc + '% от результата лидера"><i style="width:' + pc + '%"></i></div>'; };
 
