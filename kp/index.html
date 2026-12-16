@@ -311,6 +311,9 @@ button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor
 .file{position:relative;overflow:hidden}
 .file input{display:block;position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;border:0;font-size:16px}
 
+.file .filehint{display:block;margin-top:6px;font-size:12px;font-weight:400;opacity:.6}
+.file{flex-direction:column}
+
 </style>
 </head>
 <body>
@@ -408,6 +411,8 @@ function warn() { var a = Array.isArray(S.st) ? S.st : []; if (!a.length) return
 
 var A = {
   login: function () { return run(async function () {
+    var telv = val('tel'), telk = telv.replace(/\D/g, '');
+    if (S.newTel !== telk) { var known = true; try { known = await rpc('kap_phone_known', { p_phone: telv }); } catch (e) { known = true; } if (known === false) { S.newTel = telk; throw new Error('new_phone'); } }
     var j = await rpc('kap_login', { p_phone: val('tel'), p_pin: val('pin') });
     if (!j.ok) throw new Error(j.error);
     S.token = j.token; save('kap_token', j.token);
@@ -776,7 +781,7 @@ var V = {
     h += (t.attach || []).map(fileView).join('');
     if (t.deadline) h += '<p class="small muted">Сдать до: ' + dt(t.deadline) + '</p>';
     if (my.submitted_at) h += '<p class="small muted">Отправлено: ' + dt(my.submitted_at) + '</p>';
-    function fin(i, label, accept) { return '<div class="col">' + fileView((my.files || [])[i]) + '<label class="file"><input id="f' + i + '" data-f="' + label + '" type="file" accept="' + accept + '"><span>' + label + '</span></label>' + (accept ? '' : '<div class="xs muted">Файл не больше 50 МБ</div>') + '</div>'; }
+    function fin(i, label, accept) { return '<div class="col">' + fileView((my.files || [])[i]) + '<label class="file"><input id="f' + i + '" data-f="' + label + '" type="file" accept="' + accept + '"><span>' + label + '</span><small class="filehint">Нажмите, чтобы выбрать ' + (accept && accept.indexOf('image') >= 0 ? 'фото' : accept && accept.indexOf('video') >= 0 ? 'видео' : 'файл') + '</small></label>' + (accept ? '' : '<div class="xs muted">Файл не больше 50 МБ</div>') + '</div>'; }
     if (t.kind === 'anketa') {
       ANK.forEach(function (a) { h += inp('a_' + a[0], a[1], d[a[0]], a[0] === 'birth' ? 'date' : a[0] === 'phones' ? 'tel' : 'text'); });
       h += '<div class="card hot"><div class="logo" style="font-size:18px">Экстренный контакт</div>' + inp('a_em_name', 'Имя', d.em_name) + inp('a_em_rel', 'Кем приходится', d.em_rel) + inp('a_em_phone', 'Телефон', d.em_phone, 'tel') + '</div>';
@@ -1535,7 +1540,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261216-160705', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261216-180511', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2083,6 +2088,7 @@ function pushBody() {
   if (st.on) {
     h += '<div class="divider"></div>';
     if (st.lead) h += pushRow('review', 'Очередь проверки', 'Новая работа на проверку') + pushRow('plan', 'Поручения в Плане', 'Новое поручение на мне') + pushRow('overdue', 'Просрочки', 'Срок поручения прошёл. Ночью, с 23:00 до 07:00, не беспокоим');
+    else h += pushRow('member', 'Мои задания', 'Задание приняли или вернули на доработку');
   }
   if (pushIOS() && !pushApp()) h += '<p class="small" style="margin-top:10px">На iPhone уведомления работают только в приложении с экрана «Домой».</p>';
   return h;
@@ -2113,7 +2119,7 @@ A.pushTest = function () { return run(async function () { var sub = await pushSu
 A.pushPref = function (k) { return run(async function () { var p = {}, o = S.push.prefs; for (var x in o) p[x] = o[x]; p[k] = !p[k]; await rpc('kap_push_prefs_set', T({ p_prefs: p })); await pushLoad(); pushModal(); }); };
 ERR.push_denied = 'Уведомления не разрешены. Разрешите их в настройках телефона для этого приложения'; ERR.push_wait = 'Подождите минуту и попробуйте ещё раз'; ERR.no_push = 'На этом устройстве уведомления не включены'; ERR.bad_push = 'Не получилось включить уведомления на этом устройстве';
 var A_settings_push = A.settings;
-A.settings = function () { A_settings_push(); if (S.modal && S.modal.body && canLead() && !S.pv) { S.modal.body = S.modal.body.replace('<button class="btn secondary" data-a="appUpdate">', '<button class="btn secondary" data-a="pushOpen">Уведомления</button><button class="btn secondary" data-a="appUpdate">'); render(); } };
+A.settings = function () { A_settings_push(); if (S.modal && S.modal.body && !S.pv) { S.modal.body = S.modal.body.replace('<button class="btn secondary" data-a="appUpdate">', '<button class="btn secondary" data-a="pushOpen">Уведомления</button><button class="btn secondary" data-a="appUpdate">'); render(); } };
 var A_logout_push = A.logout;
 A.logout = function () { var go = function () { return A_logout_push(); }; if (!PUSH_OK || !S.token) return go(); return pushSubNow().then(function (sub) { return sub ? rpc('kap_push_unsub', T({ p_endpoint: sub.endpoint })).catch(function () {}) : null; }).catch(function () {}).then(go); };
 var pushSeen = 0;
@@ -2124,6 +2130,8 @@ if (PUSH_OK) navigator.serviceWorker.addEventListener('message', function (ev) {
 
 /* тренировка засчитывается только в день тренировки */
 ERR.tr_late = 'Отчёт о тренировке принимается только в день тренировки, до 23:59. За прошедший день внести нельзя';
+
+ERR.new_phone = 'Такого номера на сайте нет. Проверьте цифры. Если вы здесь впервые, введите код и нажмите «Войти» ещё раз: будет создан новый аккаунт';
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
