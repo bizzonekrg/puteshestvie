@@ -1535,7 +1535,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261216-061305', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261216-160705', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2121,6 +2121,9 @@ function pushSync() { if (!S.token || S.busy || Date.now() - pushSeen < 60000) r
 setTimeout(pushSync, 4000);
 document.addEventListener('visibilitychange', function () { if (!document.hidden) pushSync(); });
 if (PUSH_OK) navigator.serviceWorker.addEventListener('message', function (ev) { var d = ev.data || {}; if (d.kapGo && S.token && S.pid && A.page) { try { A.page(String(d.kapGo).replace('#', '')); } catch (e) {} } });
+
+/* тренировка засчитывается только в день тренировки */
+ERR.tr_late = 'Отчёт о тренировке принимается только в день тренировки, до 23:59. За прошедший день внести нельзя';
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
