@@ -307,6 +307,11 @@ button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor
 .ranking td:nth-child(2) .row b{font-size:15px;line-height:1.3;overflow-wrap:break-word;word-break:normal}
 .pod b{overflow-wrap:break-word}
 
+/* загрузка файлов: поле выбора лежит поверх всей рамки и получает нажатие напрямую
+   (на части Android-телефонов скрытое поле через подпись не открывало галерею) */
+.file{position:relative;overflow:hidden}
+.file input{display:block;position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;border:0;font-size:16px}
+
 </style>
 </head>
 <body>
@@ -1531,7 +1536,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261215-174425', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261216-054710', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
