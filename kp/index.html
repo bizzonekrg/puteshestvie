@@ -948,7 +948,9 @@ var V = {
     d.items.forEach(function (x) {
       h += '<div class="card"' + (x.cancelled ? ' style="opacity:.5"' : '') + '><div class="between"><div class="b">' + esc(x.title) + '</div><div class="b" style="flex:none;color:' + (x.points < 0 ? '#FFB4A8' : 'var(--goldt)') + '">' + (x.points > 0 ? '+' : '') + x.points + '</div></div>' +
         '<div class="xs muted">' + day(x.day) + (x.source === 'auto' ? ' · сайт' : x.source === 'self' ? ' · внёс сам' : ' · внёс ' + esc(x.by || 'старший')) + (x.cancelled ? ' · снято' : '') + '</div>' +
-        (x.note ? '<div class="small">' + esc(x.note) + '</div>' : '') + (st && !x.cancelled ? '<button class="ghost sm" data-a="cancelPoint" data-id="' + x.id + '">Снять</button>' : '') + '</div>';
+        (x.note ? '<div class="small">' + esc(x.note) + '</div>' : '') + (x.cancelled && x.tr_reason ? '<div class="small">Причина: ' + esc(x.tr_reason) + '</div>' : '') +
+        (st && x.tr && x.tr_path ? '<div style="margin:8px 0">' + fileView(x.tr_path) + '</div>' : '') +
+        (st && !x.cancelled ? (x.tr ? '<button class="ghost sm" data-a="trAsk" data-id="' + x.tr + '">Снять с причиной</button>' : '<button class="ghost sm" data-a="cancelPoint" data-id="' + x.id + '">Снять</button>') : '') + '</div>';
     });
     return h + '<button class="ghost sm" data-a="tab" data-id="rating">← Рейтинг</button>';
   },
@@ -1542,7 +1544,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261217-185025', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261217-191420', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2160,7 +2162,8 @@ A.trOpen = function (id) {
       : '<div class="col"><label for="tr_r">Причина отклонения (обязательно)</label><textarea id="tr_r" rows="3" placeholder="Что не по правилам"></textarea></div><p class="small" style="margin:8px 0 10px">Баллы за тренировку снимутся. ' + (x.day === S.trv.today ? 'Сегодня участник ещё может сдать новую до 23:59.' : 'За этот день участник новую тренировку сдать уже не сможет.') + '</p>' + vbtn('Отклонить тренировку', 'trNo', '', '', ' data-id="' + x.id + '" data-busy')) };
   render();
 };
-A.trNo = function (id) { return run(async function () { await rpc('kap_training_reject', T({ p_training: id, p_reason: val('tr_r') })); S.modal = null; S.trv = await rpc('kap_trainings_review', P()); S.info = 'Тренировка отклонена, баллы сняты'; }); };
+A.trNo = function (id) { return run(async function () { await rpc('kap_training_reject', T({ p_training: id, p_reason: val('tr_r') })); S.modal = null; if (S.view === 'points' && S.ph) S.ph = await rpc('kap_points_history', P({ p_user: S.ph.user_id })); else { try { S.trv = await rpc('kap_trainings_review', P()); } catch (e) {} } S.info = 'Тренировка отклонена, баллы сняты'; }); };
+A.trAsk = function (id) { S.modal = { title: 'Снять тренировку', body: '<div class="col"><label for="tr_r">Причина (обязательно)</label><textarea id="tr_r" rows="3" placeholder="Что не по правилам"></textarea></div><p class="small" style="margin:8px 0 10px">Баллы за тренировку снимутся, участник получит уведомление с причиной.</p>' + vbtn('Снять тренировку', 'trNo', '', '', ' data-id="' + id + '" data-busy') }; render(); };
 ERR.tr_cancelled = 'Эта тренировка уже отклонена';
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
