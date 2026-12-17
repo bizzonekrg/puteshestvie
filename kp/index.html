@@ -1542,7 +1542,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261217-171440', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261217-185025', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1637,6 +1637,7 @@ L.review = async function () {
   try { S.inv = await rpc('kap_involves_state', P()); } catch (e) { S.inv = null; }
   try { S.gl = await rpc('kap_goals_state', P()); } catch (e) { S.gl = null; }
   try { S.rv = await rpc('kap_review_state', P()); } catch (e) { S.rv = null; }
+  try { S.trv = await rpc('kap_trainings_review', P()); } catch (e) { S.trv = null; }
 };
 var L_inv8 = L.inv, L_goals8 = L.goals;
 L.inv = async function () { await L_inv8(); if (lead() && S.view === 'review') await loadBoard(); };
@@ -1717,6 +1718,7 @@ V.review = function () {
   h += vsection('Домашние задания', '<div class="grid g3" style="margin-bottom:12px">' + vmetric('На проверке', rv.pending, 'clock', 'red') + vmetric('Принято', rv.accepted, 'check', 'green') + vmetric('На доработке', rv.returned, 'activity') + '</div><div class="card v3">' + (rv.queue.map(function (q) { return '<div class="item wrap" role="button" tabindex="0" data-a="dzOpen" data-id="' + q.id + '"><div class="iwrap">' + I('tasks') + '</div><div class="spacer"><h3>' + esc(q.name) + '</h3><div class="small">Задание №' + q.num + ' · ' + esc(q.title) + '</div><div class="small">' + esc(q.group || 'без группы') + ' · отправлено ' + dt(q.submitted_at) + (q.late ? ' · <span class="bad">после срока</span>' : '') + (q.history.length ? ' · повторно' : '') + '</div></div>' + vbtn('Открыть', 'dzOpen', 'secondary sm', '', ' data-id="' + q.id + '"') + '</div>'; }).join('') || '<div class="empty">Домашних заданий на проверке нет</div>') + '</div>' +
     ((rv.done || []).length ? '<div style="margin-top:12px">' + vbtn(S.dzAcc ? 'Скрыть принятые' : 'Принятые работы: ' + rv.done.length, 'dzAcc', 'secondary sm') + '</div>' + (S.dzAcc ? '<div class="card v3" style="margin-top:12px">' + rv.done.map(function (q) { return '<div class="item wrap" role="button" tabindex="0" data-a="dzOpen" data-id="' + q.id + '"><div class="iwrap">' + I('check') + '</div><div class="spacer"><h3>' + esc(q.name) + '</h3><div class="small">Задание №' + q.num + ' · ' + esc(q.title) + '</div><div class="small">' + esc(q.group || 'без группы') + (q.checked_at ? ' · принято ' + dt(q.checked_at) : '') + '</div></div>' + vbtn('Открыть', 'dzOpen', 'secondary sm', '', ' data-id="' + q.id + '"') + '</div>'; }).join('') + '</div>' : '') : '') +
     ((rv.back || []).length ? '<div style="margin-top:12px">' + vbtn(S.dzBack ? 'Скрыть работы на доработке' : 'На доработке: ' + rv.back.length, 'dzBack', 'secondary sm') + '</div>' + (S.dzBack ? '<div class="card v3" style="margin-top:12px">' + rv.back.map(function (q) { return '<div class="item wrap"><div class="iwrap">' + I('activity') + '</div><div class="spacer"><h3>' + esc(q.name) + '</h3><div class="small">Задание №' + q.num + ' · ' + esc(q.title) + '</div><div class="small">' + esc(q.group || 'без группы') + (q.checked_at ? ' · вернул ' + esc(q.checker || '') + ' ' + dt(q.checked_at) : '') + '</div>' + (q.reason ? '<div class="pre small" style="margin-top:6px">Комментарий: ' + esc(q.reason) + '</div>' : '') + '</div></div>'; }).join('') + '</div>' : '') : ''), tag(String(rv.pending)));
+  h += trBlock();
   var ivq = iv.can_check ? iv.queue : [];
   h += vsection('Вовлечения', '<div class="card v3">' + (ivq.map(function (v) { return '<div class="item wrap"><div class="iwrap">' + I('users') + '</div><div class="spacer"><h3>' + esc(v.name) + '</h3><div class="small">' + DEST[v.dest] + '</div><div class="small">Вовлёк: ' + esc(v.by) + ' · ' + dt(v.at) + '</div><div class="row" style="margin-top:10px;gap:8px">' + vbtn('Принять', 'invOk', 'sm', '', ' data-id="' + v.id + '"') + vbtn('Отклонить', 'invNo', 'secondary sm', '', ' data-id="' + v.id + '"') + '</div></div></div>'; }).join('') || '<div class="empty">' + (iv.can_check ? 'Новых вовлечений на проверку нет' : 'Вовлечения проверяют куратор и ассистент') + '</div>') + '</div>', tag(String(ivq.length)));
   var gq = (gl.is_staff && gl.queue) || [];
@@ -2135,6 +2137,31 @@ if (PUSH_OK) navigator.serviceWorker.addEventListener('message', function (ev) {
 ERR.tr_late = 'Отчёт о тренировке принимается только в день тренировки, до 23:59. За прошедший день внести нельзя';
 
 ERR.new_phone = 'Такого номера на сайте нет. Проверьте цифры. Если вы здесь впервые, введите код и нажмите «Войти» ещё раз: будет создан новый аккаунт';
+
+/* ---- Проверка: тренировки за сегодня и вчера, отклонение с причиной ---- */
+var TRC = { solo: 'Личная', joint: 'Совместная', team: 'Общекомандная' };
+function trYest(t) { return new Date(new Date(t + 'T00:00:00Z').getTime() - 86400000).toISOString().slice(0, 10); }
+function trBlock() {
+  var d = S.trv; if (!d || !d.today) return '';
+  var y = S.trDay === 'y', day = y ? trYest(d.today) : d.today, rows = (d.rows || []).filter(function (x) { return x.day === day; }), act = rows.filter(function (x) { return !x.cancelled; }).length;
+  var list = rows.map(function (x) {
+    return '<div class="item wrap" role="button" tabindex="0" data-a="trOpen" data-id="' + x.id + '"><div class="iwrap">' + I('dumbbell') + '</div><div class="spacer"><h3>' + esc(x.name) + '</h3><div class="small">' + (TRC[x.cat] || '') + ' · ' + (y ? 'вчера' : 'сегодня') + ' в ' + tm(x.at) + '</div><div class="small">' +
+      (x.cancelled ? 'Отклонил ' + esc(rname(x.by || '')) + ': ' + esc(x.reason || 'причина не указана') : esc(x.group || 'без группы') + ' · зачтена, +' + x.points) + '</div></div>' +
+      (x.cancelled ? tag('Отклонена', 'red') : vbtn('Открыть', 'trOpen', 'secondary sm', '', ' data-id="' + x.id + '"')) + '</div>';
+  }).join('');
+  return vsection('Тренировки', '<div class="row" style="gap:8px;margin-bottom:12px">' + vbtn('Сегодня', 'trDay', y ? 'secondary sm' : 'sm', '', ' data-id="t"') + vbtn('Вчера', 'trDay', y ? 'sm' : 'secondary sm', '', ' data-id="y"') + '</div><div class="card v3">' + (list || '<div class="empty">Тренировок за этот день нет</div>') + '</div><p class="small" style="margin:10px 0 0">Тренировка засчитывается сразу. Если она выполнена не по правилам, откройте её и отклоните с причиной: баллы снимутся, участник получит уведомление.</p>', tag(String(act)));
+}
+A.trDay = function (k) { S.trDay = k === 'y' ? 'y' : 't'; render(); };
+A.trOpen = function (id) {
+  var x = null; ((S.trv && S.trv.rows) || []).forEach(function (r) { if (r.id === id) x = r; }); if (!x) return;
+  S.modal = { title: 'Тренировка', body: '<div class="row" style="flex-wrap:wrap">' + (x.cancelled ? tag('Отклонена', 'red') : tag('Зачтена', 'green')) + '<span class="small">' + (TRC[x.cat] || '') + ' · ' + dt(x.at) + '</span></div><h3 style="margin:10px 0 4px">' + esc(x.name) + '</h3><div class="small" style="margin-bottom:12px">' + esc(x.group || 'без группы') + ' · ' + (x.cancelled ? 'баллы сняты' : '+' + x.points + ' баллов') + '</div>' +
+    (x.note ? '<div class="pre" style="margin-bottom:12px">' + esc(x.note) + '</div>' : '') + '<div style="margin-bottom:12px">' + fileView(x.path) + '</div>' +
+    (x.cancelled ? '<div class="pre">Отклонил ' + esc(x.by || '') + ': ' + esc(x.reason || 'причина не указана') + '</div>'
+      : '<div class="col"><label for="tr_r">Причина отклонения (обязательно)</label><textarea id="tr_r" rows="3" placeholder="Что не по правилам"></textarea></div><p class="small" style="margin:8px 0 10px">Баллы за тренировку снимутся. ' + (x.day === S.trv.today ? 'Сегодня участник ещё может сдать новую до 23:59.' : 'За этот день участник новую тренировку сдать уже не сможет.') + '</p>' + vbtn('Отклонить тренировку', 'trNo', '', '', ' data-id="' + x.id + '" data-busy')) };
+  render();
+};
+A.trNo = function (id) { return run(async function () { await rpc('kap_training_reject', T({ p_training: id, p_reason: val('tr_r') })); S.modal = null; S.trv = await rpc('kap_trainings_review', P()); S.info = 'Тренировка отклонена, баллы сняты'; }); };
+ERR.tr_cancelled = 'Эта тренировка уже отклонена';
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
