@@ -1335,7 +1335,7 @@ function shell(html) {
   }
   var bottom = GROUPS.map(function (g) { var on = g[3].indexOf(pg) >= 0; return g[0] === 'report' ? '<button class="quick-report" data-a="sheet" aria-label="Добавить отчёт"><span class="navicon">' + I('plus') + '</span><span>Отчёт</span></button>' : '<button class="' + (on ? 'active' : '') + '" data-a="page" data-id="' + g[0] + '"' + (on ? ' aria-current="page"' : '') + '><span class="navicon">' + I(g[2]) + '</span><span>' + g[1] + '</span></button>'; }).join('');
   var ptitle = (PAGES.filter(function (x) { return x[0] === pg; })[0] || PAGES[0])[1], m = S.modal, md = '';
-  if (m) md = '<div class="overlay' + (m.sheet ? ' quick-overlay' : '') + '" data-a="closeModal"><div class="modal' + (m.sheet ? ' quick-sheet' : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(String(m.title).replace(/<[^>]+>/g, '')) + '" data-a="noop"><div class="head"><h2>' + m.title + '</h2><button class="iconbtn" data-a="closeModal" aria-label="Закрыть">' + I('x') + '</button></div>' + (S.err ? '<div class="err" role="alert">' + esc(S.err) + '</div>' : '') + m.body + '</div></div>';
+  if (m) md = '<div class="overlay' + (m.sheet ? ' quick-overlay' : '') + '" data-a="closeModal"><div class="modal' + (m.sheet ? ' quick-sheet' : '') + '" role="dialog" aria-modal="true" aria-label="' + esc(String(m.title).replace(/<[^>]+>/g, '')) + '" data-a="noop"><div class="head"><h2>' + m.title + '</h2><button class="iconbtn" data-a="closeModal" aria-label="Закрыть">' + I('x') + '</button></div>' + (S.err ? '<div class="err" role="alert">' + esc(S.err) + '</div>' : '') + String(m.body).replace(/ data-busy disabled/g, ' data-busy' + (S.busy ? ' disabled' : '')) + '</div></div>';
   return '<div class="app"><aside class="side"><div class="brand"><img class="emb" src="emblem.png" alt=""><div><strong>SPARTA<span>PRO</span></strong><div class="small">' + esc(p.title || '') + (p.city ? ' · ' + esc(p.city) : '') + '</div></div></div><div id="nav">' + side + '</div><div class="sidefoot"><button class="btn ghost sm" data-a="home">К списку КП</button></div></aside>' +
     '<main class="main"><header class="top"><div class="crumb small">' + esc(p.title || '') + ' / <span style="color:var(--text)">' + ptitle + '</span></div><div class="mobilebrand"><img class="emb" src="emblem.png" alt="">SPARTA<span style="color:var(--accent)">PRO</span></div><div class="topright"><button class="iconbtn" data-a="notif" aria-label="Уведомления' + (n ? ': ' + n : '') + '">' + I('bell') + (n ? '<i class="dot"></i>' : '') + '</button><button class="avatar" data-a="page" data-id="profile" aria-label="Профиль">' + ini(S.me.full_name) + '</button><div class="who"><b>' + first(S.me.full_name) + '</b><div class="small">' + role + '</div></div></div></header>' +
     (sub ? '<nav class="mobile-sub" aria-label="Подразделы">' + sub + '</nav>' : '') + '<div id="content" class="content' + (LEGACY.indexOf(S.view) >= 0 ? ' legacy' : '') + '">' + html + '</div></main></div><nav class="bottom" id="bottom" aria-label="Основное меню">' + bottom + '</nav>' + md +
@@ -1544,7 +1544,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261217-191420', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261218-033032', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
