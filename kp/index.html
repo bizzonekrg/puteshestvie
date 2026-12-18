@@ -1544,7 +1544,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261218-071427', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261218-072716', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2199,6 +2199,38 @@ A.termDone = function () { return run(async function () { S.ct = await rpc('kap_
 A.termUndo = function () { return run(async function () { S.ct = await rpc('kap_course_goal_done', P({ p_done: false })); S.info = 'Отметка снята'; }); };
 A.termTask = function (id) { return Promise.resolve(A.page('tasks')).then(function () { try { A.openTask(id); } catch (e) {} }); };
 ERR.goal_first = 'Сначала сдай задание с целью по SMART';
+
+/* Банк готовых заданий: вкладка «Готовые» у старших */
+var BANK_TAB = 'Готовые';
+var L_dz9 = L.dz;
+L.dz = async function () { await L_dz9(); S.bank = null; if (S.dz && S.dz.is_staff) { try { S.bank = await rpc('kap_bank_state', P()); } catch (e) { S.bank = null; } } };
+function bankItem(id) { var r = null; ((S.bank && S.bank.items) || []).forEach(function (x) { if (x.id === id) r = x; }); return r; }
+function bankBody() {
+  var b = S.bank, cal = I('calendar');
+  var h = '<p class="small" style="margin:0 0 12px">Задания из банка. Участники их не видят, пока старший не нажмёт «Опубликовать». Срок ставится сам: ' + dt(b.next_deadline) + '.</p><div class="grid g2">';
+  h += b.items.map(function (x) {
+    var pub = !!x.task;
+    return '<div class="card v3 taskcard"><div class="row">' + tag(esc(x.stage)) + '<span class="spacer"></span>' + tag(pub ? 'Опубликовано' : 'Скрыто от участников', pub ? 'green' : 'amber') + '</div><div class="desc"><h2>' + esc(x.title) + '</h2>' + (x.answer ? '<p class="small">' + esc(x.answer) + '</p>' : '') + '</div>' +
+      (pub ? '<div class="row small">' + cal + (x.deadline ? 'До ' + dt(x.deadline) : 'Без срока') + '<span class="spacer"></span><span class="small">сдали ' + x.sent + ' из ' + b.members + '</span></div>' : '') +
+      '<div class="foot"><span class="row">' + (pub ? (x.sent ? '' : vbtn('Скрыть обратно', 'bankHide', 'ghost sm', '', ' data-id="' + x.id + '"')) : vbtn('Опубликовать', 'bankPub', 'sm', '', ' data-id="' + x.id + '"')) + vbtn('Открыть текст', 'bankText', 'secondary sm', '', ' data-id="' + x.id + '"') + '</span></div></div>';
+  }).join('') || '<div class="card v3 empty">В банке пока нет заданий</div>';
+  return h + '</div>';
+}
+var V_dz9 = V.dz;
+V.dz = function () {
+  var d = S.dz;
+  if (!d || !d.is_staff || !S.bank) { if (S.ttab === BANK_TAB) S.ttab = 'Все'; return V_dz9(); }
+  var left = S.bank.items.filter(function (x) { return !x.task; }).length, lbl = BANK_TAB + (left ? ' · ' + left : '');
+  var btn = '<button class="tab ' + (S.ttab === BANK_TAB ? 'active' : '') + '" data-a="ttab" data-id="' + BANK_TAB + '"' + (S.ttab === BANK_TAB ? ' aria-pressed="true"' : '') + '>' + lbl + '</button>';
+  if (S.ttab === BANK_TAB) return vhead('Задания', 'Задания КП: сроки, тексты и вложения.') + vtabs(['Все', 'Общие', 'Специализированные', 'Факультативные', 'Книги', 'Выполненные'], '', 'ttab').replace('data-id="Все">Все</button>', 'data-id="Все">Все</button>' + btn) + bankBody();
+  return V_dz9().replace('data-id="Все">Все</button>', 'data-id="Все">Все</button>' + btn).replace('data-id="Все" aria-pressed="true">Все</button>', 'data-id="Все" aria-pressed="true">Все</button>' + btn);
+};
+A.bankPub = function (id) { return run(async function () { var x = bankItem(id); S.bank = await rpc('kap_bank_publish', P({ p_bank: id, p_deadline: S.bank.next_deadline, p_short: true })); await L_dz9(); S.info = 'Опубликовано: «' + (x ? x.title : '') + '». Участники видят название и срок'; }); };
+A.bankHide = function (id) { return run(async function () { S.bank = await rpc('kap_bank_hide', P({ p_bank: id })); await L_dz9(); S.info = 'Задание скрыто от участников'; }); };
+A.bankText = function (id) { var x = bankItem(id); if (!x) return; S.modal = { title: x.title, body: '<div class="small" style="margin-bottom:8px">' + esc(x.stage) + ' · текст для старших, участникам не показывается</div><div class="pre">' + esc(x.body || 'Текста нет') + '</div>' }; render(); };
+ERR.bank_published = 'Это задание уже опубликовано';
+ERR.bank_deadline = 'Срок задания уже прошёл. Обновите страницу';
+ERR.bank_has_work = 'Скрыть нельзя: участники уже сдали работы. Задание можно убрать во вкладке «Все»';
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
