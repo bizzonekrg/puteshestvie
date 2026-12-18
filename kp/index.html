@@ -314,6 +314,7 @@ button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor
 .file .filehint{display:block;margin-top:6px;font-size:12px;font-weight:400;opacity:.6}
 .file{flex-direction:column}
 .terms .cond{padding:12px 0;border-top:1px solid rgba(255,255,255,.07)}.terms .cond:first-of-type{border-top:0;padding-top:4px}.terms .cond-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}.terms .cond-top b{font-size:16px;white-space:nowrap}.terms .cond .progress{height:8px}.terms .cond .small{margin-top:6px}.terms .cond .btn{margin-top:10px}
+.ctacard .ctarow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.07);padding:12px 0;color:inherit;font:inherit;cursor:pointer}.ctacard .between+.ctarow{margin-top:12px}.ctacard .ctacs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ctacard .ctac{font-size:12px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.05);color:var(--muted,#9aa3b2)}.ctacard .ctac b{color:var(--text,#fff);font-weight:600}.ctacard .ctac.ok{background:rgba(52,199,123,.14)}.ctacard .ctac.ok b{color:#5fd39a}
 </style>
 </head>
 <body>
@@ -1544,7 +1545,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261218-085801', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261218-090600', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2232,6 +2233,35 @@ A.bankText = function (id) { var x = bankItem(id); if (!x) return; S.modal = { t
 ERR.bank_published = 'Это задание уже опубликовано';
 ERR.bank_deadline = 'Срок задания уже прошёл. Обновите страницу';
 ERR.bank_has_work = 'Скрыть нельзя: участники уже сдали работы. Задание можно убрать во вкладке «Все»';
+
+/* Допуск на тренинг: сводка по всем участникам для старших */
+var L_team9 = L.team;
+L.team = async function () { await L_team9(); S.cta = null; if (lead()) { try { S.cta = await rpc('kap_course_terms_all', P()); } catch (e) { S.cta = null; } } };
+function ctaBlock() {
+  var d = S.cta; if (!d || !d.rows) return '';
+  var g = d.goal, ok = d.rows.filter(function (r) { return r.closed >= 3; }).length;
+  function cell(l, n, m) { return '<span class="ctac' + (n >= m ? ' ok' : '') + '">' + l + ' <b>' + n + '/' + m + '</b></span>'; }
+  var h = '<div class="card v3 ctacard"><div class="between"><div><h3>Допущено на тренинг: ' + ok + ' из ' + d.rows.length + '</h3><div class="small">Нужно: ' + g.involve + ' вовлечения, тренировки ' + g.trainings + ' / ' + g.joint + ' / ' + g.team + ' и выполненная цель</div></div>' + vbtn(S.ctaOpen ? 'Свернуть' : 'Показать всех', 'ctaToggle', 'secondary sm') + '</div>';
+  if (S.ctaOpen) h += d.rows.map(function (r) {
+    var gl = r.goal_done ? 'выполнена' : r.goal_status === 'accepted' ? 'принята' : r.goal_status === 'pending' ? 'на проверке' : r.goal_status === 'returned' ? 'на доработке' : 'нет';
+    return '<button class="ctarow" data-a="openMember" data-id="' + r.user_id + '"><div class="between"><b>' + esc(r.name) + '</b>' + tag(r.closed >= 3 ? 'Допущен' : r.closed + ' из 3', r.closed >= 3 ? 'green' : r.closed ? 'amber' : '') + '</div><div class="ctacs">' + cell('ВВ', r.involve, g.involve) + cell('Трен.', r.trainings, g.trainings) + cell('Совм.', r.joint, g.joint) + cell('Общ.', r.team, g.team) + '<span class="ctac' + (r.goal_done ? ' ok' : '') + '">Цель <b>' + gl + '</b></span></div></button>';
+  }).join('');
+  return vsection('Допуск на тренинг', h + '</div>');
+}
+A.ctaToggle = function () { S.ctaOpen = !S.ctaOpen; render(); };
+var V_team9 = V.team;
+V.team = function () {
+  var h = V_team9(), b = lead() ? ctaBlock() : '', k = '<div class="section"><div class="sectionhead"><h2>Участники · ';
+  var i = h.indexOf(k);
+  return !b ? h : i < 0 ? h + b : h.slice(0, i) + b + h.slice(i);
+};
+
+/* «Цели»: у участника в верхней полосе экрана «Сегодня», у старшего в профиле вкладки нет */
+(function () {
+  function drop(g) { var i = g[3].indexOf('goals'); if (i >= 0) g[3].splice(i, 1); }
+  drop(G_MEMBER[4]); drop(G_LEAD[4]);
+  if (G_MEMBER[0][3].indexOf('goals') < 0) G_MEMBER[0][3].push('goals');
+})();
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
