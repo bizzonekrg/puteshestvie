@@ -480,7 +480,7 @@ var A = {
     var t = S.task, data = {}, files = (t.my && t.my.files) ? t.my.files.slice() : [], i, f;
     if (t.kind === 'anketa') { ANK.concat([['em_name'], ['em_rel'], ['em_phone']]).forEach(function (a) { data[a[0]] = val('a_' + a[0]).trim(); }); }
     if (t.kind === 'text') data.text = val('t_text');
-    var n = t.kind === 'photos3' ? 3 : t.kind === 'anketa' ? 0 : 1;
+    var n = t.kind === 'photos3' || t.kind === 'text' ? 3 : t.kind === 'anketa' ? 0 : 1;
     for (i = 0; i < n; i++) { f = document.getElementById('f' + i).files[0]; if (f) files[i] = await upload(f, t.kind === 'video' ? 'video' : t.kind === 'text' ? kindOf(f) : 'photo'); else if (files[i] === undefined) files[i] = ''; }
     await rpc('kap_task_submit', T({ p_task: t.id, p_data: data, p_files: files }));
     await L.dz(); A.pickTask(t.id); S.info = 'Отправлено';
@@ -793,7 +793,7 @@ var V = {
     } else if (t.kind === 'video') {
       h += '<div class="card small muted"><div class="b" style="color:var(--text)">Снимайте в качестве 480p — так видео загрузится быстро. Если в камере нет 480p, пересохраните видео в 480p через приложение для монтажа.</div><div>iPhone: Настройки → Камера → Запись видео.</div><div>Android: Камера → значок настроек → Разрешение видео.</div><div class="b" style="color:var(--text)">Видео не больше 50 МБ.</div></div>' + fin(0, 'Загрузить видео', 'video/*');
     } else if (t.kind === 'photo') { h += fin(0, 'Прикрепить фото', 'image/*'); }
-    else h += area('t_text', 'Ответ', d.text, 6) + fin(0, 'Прикрепить файл, фото или видео', '') + (S.dz.tg ? '<div class="xs muted">Большое видео удобнее отправить через Telegram: там нет предела 50 МБ. Сначала отправьте текст ответа кнопкой «Отправить», потом видео.</div><button class="ghost" data-a="tgLink" data-id="' + t.id + '" data-x="dz" data-busy' + dis() + '>Отправить видео через Telegram</button>' : '');
+    else h += area('t_text', 'Ответ', d.text, 6) + fin(0, 'Прикрепить файл, фото или видео', '') + fin(1, 'Ещё один файл (если нужно)', '') + fin(2, 'Ещё один файл (если нужно)', '') + (S.dz.tg ? '<div class="xs muted">Большое видео удобнее отправить через Telegram: там нет предела 50 МБ. Сначала отправьте текст ответа кнопкой «Отправить», потом видео.</div><button class="ghost" data-a="tgLink" data-id="' + t.id + '" data-x="dz" data-busy' + dis() + '>Отправить видео через Telegram</button>' : '');
     return h + '<button data-a="sendTask" data-busy' + dis() + '>Отправить</button><button class="ghost sm" data-a="tab" data-id="dz">← К заданиям</button>';
   },
   rit: function () {
@@ -1544,7 +1544,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261218-065231', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261218-070926', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
