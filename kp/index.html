@@ -313,7 +313,7 @@ button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor
 
 .file .filehint{display:block;margin-top:6px;font-size:12px;font-weight:400;opacity:.6}
 .file{flex-direction:column}
-
+.terms .cond{padding:12px 0;border-top:1px solid rgba(255,255,255,.07)}.terms .cond:first-of-type{border-top:0;padding-top:4px}.terms .cond-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}.terms .cond-top b{font-size:16px;white-space:nowrap}.terms .cond .progress{height:8px}.terms .cond .small{margin-top:6px}.terms .cond .btn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -1544,7 +1544,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261218-055517', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261218-065231', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2166,6 +2166,39 @@ A.trOpen = function (id) {
 A.trNo = function (id) { return run(async function () { await rpc('kap_training_reject', T({ p_training: id, p_reason: val('tr_r') })); S.modal = null; if (S.view === 'points' && S.ph) S.ph = await rpc('kap_points_history', P({ p_user: S.ph.user_id })); else { try { S.trv = await rpc('kap_trainings_review', P()); } catch (e) {} } S.info = 'Тренировка отклонена, баллы сняты'; }); };
 A.trAsk = function (id) { S.modal = { title: 'Снять тренировку', body: '<div class="col"><label for="tr_r">Причина (обязательно)</label><textarea id="tr_r" rows="3" placeholder="Что не по правилам"></textarea></div><p class="small" style="margin:8px 0 10px">Баллы за тренировку снимутся, участник получит уведомление с причиной.</p>' + vbtn('Снять тренировку', 'trNo', '', '', ' data-id="' + id + '" data-busy') }; render(); };
 ERR.tr_cancelled = 'Эта тренировка уже отклонена';
+
+/* Условия допуска на тренинг (вовлечения, тренировки, цель по SMART) */
+function termRow(t, x, sub) { var ok = x.n >= x.goal; return '<div class="cond"><div class="cond-top"><span>' + t + '</span><b>' + x.n + ' из ' + x.goal + '</b></div>' + vprog(x.goal ? x.n / x.goal * 100 : 0, ok ? 'green' : '') + (sub ? '<div class="small">' + sub + '</div>' : '') + '</div>'; }
+function termsBlock(d, own) {
+  if (!d || !d.member) return '';
+  var g = d.goal || {}, st = g.done_at ? ['Выполнена', 'green'] : g.status === 'accepted' ? ['Принята', 'green'] : g.status === 'pending' ? ['На проверке', 'amber'] : g.status === 'returned' ? ['На доработке', 'red'] : ['Не поставлена', ''];
+  var gh = '<div class="cond"><div class="cond-top"><span>' + (own ? 'Моя цель на курс' : 'Цель на курс') + '</span>' + tag(st[0], st[1]) + '</div>';
+  if (g.text) gh += '<div class="pre" style="margin-top:4px">' + esc(g.text) + '</div>';
+  if (!g.task) gh += '<div class="small">Задание с целью пока не выдано.</div>';
+  else if (!g.status) gh += '<div class="small">' + (own ? 'Поставь цель в задании «' + esc(g.title) + '».' : 'Задание «' + esc(g.title) + '» ещё не сдано.') + '</div>' + (own ? vbtn('Открыть задание', 'termTask', 'secondary sm', '', ' data-id="' + g.task + '"') : '');
+  else if (own && g.status !== 'returned') gh += g.done_at ? '<div class="small">Отмечено тобой ' + dt(g.done_at) + '.</div><button class="link" data-a="termUndo">Снять отметку</button>' : '<div class="small">Когда выполнишь цель, отметь это здесь.</div>' + vbtn('Цель выполнена', 'termDone', 'sm', 'check');
+  else if (!own) gh += '<div class="small">' + (g.done_at ? 'Участник отметил выполнение ' + dt(g.done_at) + '.' : 'Участник пока не отметил выполнение.') + '</div>';
+  gh += '</div>';
+  return '<div class="section terms"><div class="sectionhead"><h2>Условия допуска на тренинг</h2>' + tag(d.closed + ' из 3', d.closed >= 3 ? 'green' : 'amber') + '</div><div class="card v3">' + (own ? '<p class="small" style="margin:0 0 6px">Чтобы зайти на четырёхдневный тренинг капитаном, закрой все три условия до конца курса.</p>' : '') +
+    termRow('Вовлечения на «Спарту»', d.involve, own ? 'Считаются подтверждённые вовлечённые' : '') + termRow('Тренировки, всего', d.trainings) + termRow('совместных (с общекомандными)', d.joint) + termRow('общекомандных', d.team) + gh + '</div></div>';
+}
+var L_goals9 = L.goals;
+L.goals = async function () { await L_goals9(); try { S.ct = await rpc('kap_course_terms', P()); } catch (e) { S.ct = null; } };
+var V_goals9 = V.goals;
+V.goals = function () {
+  var h = V_goals9(), b = termsBlock(S.ct, true), k = '<div class="grid g3';
+  if (!b) return h;
+  var i = h.lastIndexOf(k);
+  return i < 0 ? h + b : h.slice(0, i) + b + '<div class="sectionhead"><h2>Мои цели</h2></div>' + h.slice(i);
+};
+var A_openMember9 = A.openMember;
+A.openMember = function (id) { S.mct = null; return Promise.resolve(A_openMember9(id)).then(async function () { if (S.view !== 'member') return; try { S.mct = await rpc('kap_course_terms', P({ p_user: id })); render(); } catch (e) { S.mct = null; } }); };
+var V_member9 = V.member;
+V.member = function () { var h = V_member9(), b = termsBlock(S.mct, false), i = h.indexOf('</p>'); return !b || i < 0 ? h : h.slice(0, i + 4) + b + h.slice(i + 4); };
+A.termDone = function () { return run(async function () { S.ct = await rpc('kap_course_goal_done', P({ p_done: true })); S.info = 'Цель отмечена выполненной'; }); };
+A.termUndo = function () { return run(async function () { S.ct = await rpc('kap_course_goal_done', P({ p_done: false })); S.info = 'Отметка снята'; }); };
+A.termTask = function (id) { return Promise.resolve(A.page('tasks')).then(function () { try { A.openTask(id); } catch (e) {} }); };
+ERR.goal_first = 'Сначала сдай задание с целью по SMART';
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
