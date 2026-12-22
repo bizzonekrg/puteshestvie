@@ -968,7 +968,7 @@ var V = {
   },
   rep: function () {
     var d = S.rep, h = nav() + '<h1>Цена слова</h1><p class="small muted">Цена слова: 100 берпи и 2 минуты с кирпичом, каждый выполняет лично.</p>';
-    var ST = { submitted: 'Отправлено', accepted: 'Принято', redo: 'Есть нарушения. Переделайте и загрузите заново', closed: 'Есть нарушения' };
+    var ST = { submitted: 'Отправлено', accepted: 'Принято', redo: 'Есть нарушения. Переделайте и загрузите заново', closed: 'Есть нарушения', paused: 'Приостановлено до решения старших' };
     if (!d.mine.length) h += '<p class="muted small">Пусто.</p>';
     d.mine.forEach(function (q) {
       h += '<div class="card' + (q.status === 'due' || q.status === 'redo' ? ' hot' : '') + '"><div class="logo" style="font-size:20px">Цена слова №' + q.num + '</div>';
@@ -990,7 +990,7 @@ var V = {
     if (!f.fails.length) h += '<p class="muted small">Пока пусто.</p>';
     f.fails.forEach(function (x) {
       var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : x.kind === 'leave' ? 'Участник выбыл' : x.kind === 'report' ? '«Цена слова» не сдана' : x.kind === 'violation' ? 'Нарушения в «Цене слова»' : 'ДЗ · ' + esc(x.task);
-      var RS = { due: 'не сдал', submitted: 'ждёт проверки', accepted: 'принят', redo: 'есть нарушения, пересдаёт', closed: 'есть нарушения' }, reps = '';
+      var RS = { due: 'не сдал', submitted: 'ждёт проверки', accepted: 'принят', redo: 'есть нарушения, пересдаёт', closed: 'есть нарушения', paused: 'приостановлено' }, reps = '';
       (x.reports || []).forEach(function (q) {
         reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · по ней новая «Цена слова»' : '') + '</div></div>';
         if (q.submitted_at) reps += '<div class="xs muted">Отправлено: ' + dt(q.submitted_at) + '</div><div class="xs muted">С кирпичом</div>' + fileView(q.brick) + '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
@@ -1545,7 +1545,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261222-181133', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261222-181950', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
