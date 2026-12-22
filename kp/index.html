@@ -408,7 +408,7 @@ var L = {
   panel: async function () { S.panel = await rpc('kap_program_panel', P()); var st = S.panel.my_role !== 'assistant'; S.bl = st ? await rpc('kap_buddy_admin', P()) : []; S.dropped = st ? await rpc('kap_dropped', P()) : []; S.tg = null; if (S.panel.my_role === 'curator' || S.panel.my_role === 'organizer') { try { S.tg = await rpc('kap_tg_state', P()); } catch (e) { S.tg = null; } } }
 };
 function go(view, pre) { return run(async function () { if (pre) pre(); await L[view](); S.st = []; if (S.pid && ['home', 'login', 'name', 'admin', 'create', 'apply'].indexOf(view) < 0) { try { S.st = await rpc('kap_single_timers', P()); } catch (e) { S.st = []; } } S.view = view; window.scrollTo(0, 0); }); }
-function warn() { var a = Array.isArray(S.st) ? S.st : []; if (!a.length) return ''; return '<div class="card hot"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt)">Без бади · до выбытия из проекта</div>' + a.map(function (x) { return '<div class="between"><div>' + esc(x.name) + '</div><div class="cd b" style="flex:none;font-family:Oswald,sans-serif;font-size:20px;color:var(--goldt)" data-t="' + esc(x.until) + '"></div></div>'; }).join('') + '</div>'; }
+function warn() { var a = Array.isArray(S.st) ? S.st : []; if (!a.length) return ''; function blk(t, l) { return l.length ? '<div class="card hot"><div class="xs b" style="letter-spacing:1px;text-transform:uppercase;color:var(--goldt)">' + t + '</div>' + l.map(function (x) { return '<div class="between"><div>' + esc(x.name) + '</div><div class="cd b" style="flex:none;font-family:Oswald,sans-serif;font-size:20px;color:var(--goldt)" data-t="' + esc(x.until) + '"></div></div>'; }).join('') + '</div>' : ''; } return blk('Бади покинул проект · решение старших · до выбытия', a.filter(function (x) { return x.decision; })) + blk('Без бади · до выбытия из проекта', a.filter(function (x) { return !x.decision; })); }
 
 var A = {
   login: function () { return run(async function () {
@@ -693,7 +693,7 @@ var V = {
       if (!d.members.length) h += '<p class="muted small">Пока никого.</p>';
       d.members.forEach(function (m) {
         h += '<div class="card' + (m.await ? ' hot' : '') + '"><div class="b">' + who(m) + '</div><div class="small muted">Бади: ' + (m.buddies ? esc(m.buddies) : 'нет') + '</div>';
-        if (m.await && d.can_leave) h += '<div class="small">Его бади покинул проект. Что с этим участником?</div><div class="row"><button class="sm" data-a="stay" data-id="' + m.user_id + '" data-x="1">Оставить в проекте</button><button class="ghost sm" data-a="stay" data-id="' + m.user_id + '" data-x="0">Уходит тоже</button></div>';
+        if (m.await && d.can_leave) h += '<div class="small">Его бади покинул проект. Что с этим участником? Без решения через 24 часа сайт сам выведет его из проекта.</div><div class="row"><button class="sm" data-a="stay" data-id="' + m.user_id + '" data-x="1">Оставить в проекте</button><button class="ghost sm" data-a="stay" data-id="' + m.user_id + '" data-x="0">Уходит тоже</button></div>';
         if (r === 'curator' && !m.await) {
           var rec = null, opts = '', seen = {}; bl.forEach(function (x) { if (x.user_id === m.user_id) rec = x; });
           if (rec && rec.buddy_id) h += '<button class="ghost sm" data-a="breakB" data-id="' + m.user_id + '">Разорвать связку</button>';
@@ -1545,7 +1545,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261218-090600', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261222-142234', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
