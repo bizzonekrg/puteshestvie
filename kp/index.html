@@ -1545,7 +1545,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261222-142234', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261222-181133', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -1679,7 +1679,7 @@ V.day = function () {
   var urp = b.ur.state === 'open' || b.ur.state === 'closed' ? ppct(b.ur.ok, b.ur.total) : null;
   var tiles = [ritTile('m'), ritTile('e'),
     { title: 'Домашние задания', icon: 'tasks', value: b.dz.done, den: '/ ' + b.dz.all, sub: 'Принятых работ · ' + b.dz.tasks + ' ' + plural(b.dz.tasks, 'задание', 'задания', 'заданий'), progress: ppct(b.dz.done, b.dz.all), action: 'data-a="page" data-id="review"', foot: '<b class="pos">' + b.dz.done + '</b> принято · <b class="warm">' + b.dz.pending + '</b> проверка' + (b.dz.returned ? ' · <b class="neg">' + b.dz.returned + '</b> доработка' : '') },
-    { title: 'Цена слова', icon: 'shield', value: b.cs.open, sub: 'Открытые обязательства', action: 'data-a="page" data-id="cs"', foot: '<b class="neg">' + b.cs.overdue + '</b> проср. · <b class="warm">' + b.cs.review + '</b> проверка' },
+    { title: 'Цена слова', icon: 'shield', value: b.cs.review, den: '/ ' + b.cs.open, sub: 'Сдано отчётов из открытых', progress: ppct(b.cs.review, b.cs.open), action: 'data-a="page" data-id="cs"', foot: '<b class="warm">' + (b.cs.open - b.cs.review) + '</b> не сдано · <b class="neg">' + b.cs.overdue + '</b> проср.' },
     { title: 'Вовлечения', icon: 'users', value: iv.ok, den: all && iv.goal ? '/ ' + iv.goal : '', sub: 'Подтверждённые · ' + esc(scopeName()), progress: all && iv.goal ? ppct(iv.ok, iv.goal) : null, action: 'data-a="tab" data-id="inv"', foot: '<b class="warm">' + iv.pending + '</b> на подтверждении' },
     { title: 'На проверке', icon: 'check', value: q, sub: 'Отчёты ждут решения', action: 'data-a="page" data-id="review"', foot: 'Все виды отчётов в одном месте' }];
   var h = vhead(first(d.name) + ', команда на связи.', sub) + scopeOnly() +
