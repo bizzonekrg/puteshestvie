@@ -1545,7 +1545,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261222-181950', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261222-182503', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2262,6 +2262,24 @@ V.team = function () {
   drop(G_MEMBER[4]); drop(G_LEAD[4]);
   if (G_MEMBER[0][3].indexOf('goals') < 0) G_MEMBER[0][3].push('goals');
 })();
+
+/* Кнопки решения по бади прямо в рамке с таймером (только старшим, не в виде «Участник») */
+var warn9 = warn;
+warn = function () {
+  var a = Array.isArray(S.st) ? S.st : [], h = warn9();
+  if (!h || !lead() || S.pv) return h;
+  a.forEach(function (x) {
+    if (!x.decision) return;
+    var k = '<div class="between"><div>' + esc(x.name) + '</div><div class="cd b" style="flex:none;font-family:Oswald,sans-serif;font-size:20px;color:var(--goldt)" data-t="' + esc(x.until) + '"></div></div>';
+    h = h.replace(k, k + '<div class="row" style="margin:4px 0 10px">' + vbtn('Оставить в проекте', 'stayT', 'sm', '', ' data-id="' + x.user_id + '" data-x="1"') + vbtn('Уходит тоже', 'stayT', 'ghost sm', '', ' data-id="' + x.user_id + '" data-x="0"') + '</div>');
+  });
+  return h;
+};
+A.stayT = function (id, yes) {
+  var nm = ''; (S.st || []).forEach(function (x) { if (x.user_id === id) nm = x.name; });
+  if (!confirm(yes === '1' ? 'Оставить в проекте: ' + nm + '? Таймер снимется.' : nm + ' тоже уходит из проекта? Команде выставится «Цена слова».')) return;
+  return run(async function () { await rpc('kap_member_decide', P({ p_user: id, p_stay: yes === '1' })); S.st = await rpc('kap_single_timers', P()); if (L[S.view]) await L[S.view](); S.info = yes === '1' ? 'Участник оставлен в проекте' : 'Участник покинул проект'; });
+};
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
