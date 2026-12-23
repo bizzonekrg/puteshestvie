@@ -1546,7 +1546,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261223-163330', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261223-180551', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2281,6 +2281,15 @@ A.stayT = function (id, yes) {
   if (!confirm(yes === '1' ? 'Оставить в проекте: ' + nm + '? Таймер снимется.' : nm + ' тоже уходит из проекта? Команде выставится «Цена слова».')) return;
   return run(async function () { await rpc('kap_member_decide', P({ p_user: id, p_stay: yes === '1' })); S.st = await rpc('kap_single_timers', P()); if (L[S.view]) await L[S.view](); S.info = yes === '1' ? 'Участник оставлен в проекте' : 'Участник покинул проект'; });
 };
+
+/* «Есть нарушения» в Цене слова: причина вводится в окне сайта (системное окно в приложении на телефоне может не открыться) */
+var A_chk9 = A.chk;
+A.chk = function (id, x) {
+  if (x === '1') return run(async function () { await rpc('kap_report_check2', T({ p_report: id, p_ok: true, p_reason: null })); await L.fails(); });
+  S.modal = { title: 'Есть нарушения', body: '<div class="col"><label for="chk_r">Причина (обязательно)</label><textarea id="chk_r" rows="3" placeholder="Что переделать"></textarea></div><p class="small" style="margin:8px 0 10px">Причину увидит участник. Если срок по «Цене слова» уже вышел, будет выставлена новая «Цена слова».</p>' + vbtn('Отметить нарушение', 'chkNo', '', '', ' data-id="' + id + '" data-busy') };
+  render();
+};
+A.chkNo = function (id) { return run(async function () { await rpc('kap_report_check2', T({ p_report: id, p_ok: false, p_reason: val('chk_r') })); S.modal = null; await L.fails(); S.info = 'Отмечено: есть нарушения'; }); };
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
