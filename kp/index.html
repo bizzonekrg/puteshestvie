@@ -536,7 +536,7 @@ var A = {
     var pa = a ? await upload(a, 'video') : null, pb = b ? await upload(b, 'video') : null;
     await rpc('kap_report_submit', T({ p_report: id, p_brick: pa, p_burpee: pb })); await L.rep(); S.info = 'Отправлено';
   }); },
-  chk: function (id, x) { return run(async function () { await rpc('kap_report_check', T({ p_report: id, p_ok: x === '1' })); await L.fails(); }); },
+  chk: function (id, x) { var why = null; if (x !== '1') { why = prompt('Есть нарушения. Напишите причину: что переделать. Без причины отметка не ставится.'); if (why === null) return; if (!String(why).trim()) { S.err = 'Напишите причину'; render(); return; } } return run(async function () { await rpc('kap_report_check2', T({ p_report: id, p_ok: x === '1', p_reason: why })); await L.fails(); }); },
   ack: function (id) { return run(async function () { await rpc('kap_fail_ack', T({ p_fail: id })); await L.fails(); }); },
   saveGroup: function () { return run(async function () { await rpc('kap_group_save', P({ p_group: null, p_title: val('ng_title'), p_capacity: parseInt(val('ng_cap'), 10) || null })); await L.groups(); S.info = 'Группа создана'; }); },
   gStaff: function (gid) { return run(async function () { await rpc('kap_group_staff_set', T({ p_group: gid, p_user: val('gs_' + gid), p_on: true })); await L.groups(); }); },
@@ -992,7 +992,7 @@ var V = {
       var what = x.kind === 'morning' ? 'Утренний ритуал' : x.kind === 'evening' ? 'Вечерний ритуал' : x.kind === 'group' ? 'Малая группа' : x.kind === 'leave' ? 'Участник выбыл' : x.kind === 'report' ? '«Цена слова» не сдана' : x.kind === 'violation' ? 'Нарушения в «Цене слова»' : 'ДЗ · ' + esc(x.task);
       var RS = { due: 'не сдал', submitted: 'ждёт проверки', accepted: 'принят', redo: 'есть нарушения, пересдаёт', closed: 'есть нарушения', paused: 'приостановлено' }, reps = '';
       (x.reports || []).forEach(function (q) {
-        reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · по ней новая «Цена слова»' : '') + '</div></div>';
+        reps += '<div class="col" style="gap:6px;border-top:1px solid var(--line2);padding-top:8px"><div class="between"><div class="b">' + esc(q.name) + '</div><div class="small muted" style="flex:none">' + RS[q.status] + (q.late ? ' · по ней новая «Цена слова»' : '') + '</div></div>' + (q.status === 'redo' && (q.reason || q.checker) ? '<div class="xs muted">' + (q.reason ? 'Причина: ' + esc(q.reason) : 'Причина не указана') + (q.checker ? ' · ' + esc(q.checker) : '') + '</div>' : '');
         if (q.submitted_at) reps += '<div class="xs muted">Отправлено: ' + dt(q.submitted_at) + '</div><div class="xs muted">С кирпичом</div>' + fileView(q.brick) + '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
         if (q.status === 'submitted') reps += '<div class="row"><button class="sm" data-a="chk" data-id="' + q.id + '" data-x="1">Принял</button><button class="ghost sm" data-a="chk" data-id="' + q.id + '" data-x="0">Есть нарушения</button></div>';
         reps += '</div>';
@@ -1545,7 +1545,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261222-182503', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261223-163203', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
