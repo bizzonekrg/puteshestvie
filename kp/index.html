@@ -973,6 +973,7 @@ var V = {
     d.mine.forEach(function (q) {
       h += '<div class="card' + (q.status === 'due' || q.status === 'redo' ? ' hot' : '') + '"><div class="logo" style="font-size:20px">Цена слова №' + q.num + '</div>';
       if (ST[q.status]) h += '<div class="small">' + ST[q.status] + (q.submitted_at ? ' · ' + dt(q.submitted_at) : '') + '</div>';
+      if (q.status === 'redo' && q.reason) h += '<div class="small"><b>Что переделать:</b> ' + esc(q.reason) + '</div>';
       if (q.brick) h += '<div class="xs muted">С кирпичом</div>' + fileView(q.brick);
       if (q.burpee) h += '<div class="xs muted">Берпи</div>' + fileView(q.burpee);
       if (q.can && q.tg) h += '<button data-a="tgLink" data-id="' + q.id + '" data-x="brick"' + dis() + '>' + (q.brick ? 'Заменить видео с кирпичом' : 'Отправить видео с кирпичом, 2 минуты') + '</button><button data-a="tgLink" data-id="' + q.id + '" data-x="burpee"' + dis() + '>' + (q.burpee ? 'Заменить видео берпи' : 'Отправить видео: 100 берпи') + '</button><div class="xs muted">Кнопка откроет бота в Telegram. Нажмите там «Старт» и отправьте видео одним сообщением. Одно непрерывное видео: без монтажа, склеек, обрезок и выхода из кадра. Размер не ограничен. Снимайте в качестве 480p: видео весит меньше и отправляется быстрее. Отправлять нужно оба видео, каждое своей кнопкой. После отправки вернитесь сюда и обновите страницу.</div>';
@@ -1545,7 +1546,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261223-163203', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261223-163330', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
