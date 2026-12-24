@@ -1547,7 +1547,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261224-082554', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261224-122238', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2180,6 +2180,7 @@ function termsBlock(d, own) {
   if (g.demo) gh += '<div class="small">Здесь участник видит свою цель из задания «Цели по SMART» и кнопку «Цель выполнена».</div>';
   else if (!g.task) gh += '<div class="small">Задание с целью пока не выдано.</div>';
   else if (!g.status) gh += '<div class="small">' + (own ? 'Поставь цель в задании «' + esc(g.title) + '».' : 'Задание «' + esc(g.title) + '» ещё не сдано.') + '</div>' + (own ? vbtn('Открыть задание', 'termTask', 'secondary sm', '', ' data-id="' + g.task + '"') : '');
+  else if (own && g.status === 'returned') gh += '<div class="small">Задание вернули на доработку. Исправь и отправь заново.</div>' + vbtn('Доработать задание', 'termTask', 'sm', '', ' data-id="' + g.task + '"');
   else if (own && g.status !== 'returned') gh += g.done_at ? '<div class="small">Отмечено тобой ' + dt(g.done_at) + '.</div><button class="link" data-a="termUndo">Снять отметку</button>' : '<div class="small">Когда выполнишь цель, отметь это здесь.</div>' + vbtn('Цель выполнена', 'termDone', 'sm', 'check');
   else if (!own) gh += '<div class="small">' + (g.done_at ? 'Участник отметил выполнение ' + dt(g.done_at) + '.' : 'Участник пока не отметил выполнение.') + '</div>';
   gh += '</div>';
