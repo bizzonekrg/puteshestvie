@@ -315,6 +315,7 @@ button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor
 .file{flex-direction:column}
 .terms .cond{padding:12px 0;border-top:1px solid rgba(255,255,255,.07)}.terms .cond:first-of-type{border-top:0;padding-top:4px}.terms .cond-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}.terms .cond-top b{font-size:16px;white-space:nowrap}.terms .cond .progress{height:8px}.terms .cond .small{margin-top:6px}.terms .cond .btn{margin-top:10px}
 .ctacard .ctarow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.07);padding:12px 0;color:inherit;font:inherit;cursor:pointer}.ctacard .between+.ctarow{margin-top:12px}.ctacard .ctacs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ctacard .ctac{font-size:12px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.05);color:var(--muted,#9aa3b2)}.ctacard .ctac b{color:var(--text,#fff);font-weight:600}.ctacard .ctac.ok{background:rgba(52,199,123,.14)}.ctacard .ctac.ok b{color:#5fd39a}
+body.kbd .bottom{display:none}
 </style>
 </head>
 <body>
@@ -1547,7 +1548,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261224-132254', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261224-132913', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2293,6 +2294,21 @@ A.chk = function (id, x) {
   render();
 };
 A.chkNo = function (id) { return run(async function () { await rpc('kap_report_check2', T({ p_report: id, p_ok: false, p_reason: val('chk_r') })); S.modal = null; await L.fails(); S.info = 'Отмечено: есть нарушения'; }); };
+
+/* iPhone: после закрытия клавиатуры нижняя панель могла остаться посреди экрана. Пока открыта клавиатура, панель скрыта; после закрытия возвращается на место. */
+(function () {
+  function isText(t) { return t && (t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !/^(checkbox|radio|file|button|submit|range)$/i.test(t.type || ''))); }
+  function settle() {
+    if (isText(document.activeElement)) return;
+    document.body.classList.remove('kbd');
+    var y = window.pageYOffset || 0;
+    try { window.scrollTo(0, y + 1); window.scrollTo(0, y); } catch (e) {}
+  }
+  document.addEventListener('focusin', function (e) { if (isText(e.target)) document.body.classList.add('kbd'); });
+  document.addEventListener('focusout', function (e) { if (isText(e.target)) { setTimeout(settle, 80); setTimeout(settle, 400); } });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { setTimeout(settle, 120); });
+  window.addEventListener('pageshow', function () { setTimeout(settle, 50); });
+})();
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
