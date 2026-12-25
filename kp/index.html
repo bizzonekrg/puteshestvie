@@ -316,6 +316,8 @@ button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor
 .terms .cond{padding:12px 0;border-top:1px solid rgba(255,255,255,.07)}.terms .cond:first-of-type{border-top:0;padding-top:4px}.terms .cond-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}.terms .cond-top b{font-size:16px;white-space:nowrap}.terms .cond .progress{height:8px}.terms .cond .small{margin-top:6px}.terms .cond .btn{margin-top:10px}
 .ctacard .ctarow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.07);padding:12px 0;color:inherit;font:inherit;cursor:pointer}.ctacard .between+.ctarow{margin-top:12px}.ctacard .ctacs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ctacard .ctac{font-size:12px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.05);color:var(--muted,#9aa3b2)}.ctacard .ctac b{color:var(--text,#fff);font-weight:600}.ctacard .ctac.ok{background:rgba(52,199,123,.14)}.ctacard .ctac.ok b{color:#5fd39a}
 body.kbd .bottom{display:none}
+.failcard{cursor:pointer}.failcard.new{border-color:rgba(239,83,73,.55)}.failcard .row svg{width:18px;height:18px;flex:none;opacity:.6}.failperson .between{gap:10px;align-items:flex-start}
+.failtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.failtags .tag{flex:none}.failtags:empty{display:none}
 </style>
 </head>
 <body>
@@ -1548,7 +1550,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261224-132913', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261225-041726', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2309,6 +2311,55 @@ A.chkNo = function (id) { return run(async function () { await rpc('kap_report_c
   if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { setTimeout(settle, 120); });
   window.addEventListener('pageshow', function () { setTimeout(settle, 50); });
 })();
+
+/* Цена слова у старших: короткие карточки случаев, внутри — все, кто должен сдать */
+var FAILK = { morning: 'Утренний ритуал', evening: 'Вечерний ритуал', group: 'Малая группа', leave: 'Участник выбыл', report: '«Цена слова» не сдана', violation: 'Нарушения в «Цене слова»' };
+var FAILRS = { due: ['не сдал', 'red'], submitted: ['ждёт проверки', 'amber'], accepted: ['принят', 'green'], redo: ['есть нарушения, пересдаёт', 'red'], closed: ['засчитано с нарушениями', ''], paused: ['приостановлено', ''] };
+function failWhat(x) { return (FAILK[x.kind] || 'ДЗ · ' + esc(x.task || '')) + (x.day ? ' · ' + day(x.day) : ''); }
+function failStat(x) {
+  var r = (x.reports || []).filter(function (q) { return !q.left || q.status !== 'due'; }), c = { due: 0, submitted: 0, accepted: 0, redo: 0, closed: 0, paused: 0 };
+  r.forEach(function (q) { c[q.status] = (c[q.status] || 0) + 1; });
+  var need = r.length - c.paused, sent = c.submitted + c.accepted + c.closed;
+  return { c: c, need: need, sent: sent, wait: c.due + c.redo, all: need > 0 && sent === need };
+}
+function failDue(x) { return x.due ? dt(new Date(Date.parse(x.due) - 60000).toISOString()) : ''; }
+function failCard(x) {
+  var s = failStat(x), cul = (x.culprits || []);
+  return '<div class="card v3 failcard' + (x.mine ? '' : ' new') + '" data-a="failOpen" data-id="' + x.id + '" role="button" tabindex="0"><div class="row"><h3 style="margin:0">Цена слова' + (x.num ? ' №' + x.num : '') + '</h3><span class="spacer"></span>' + I('chevron') + '</div>' +
+    '<div class="failtags">' + (x.mine ? '' : tag('новая', 'red')) + (s.need ? tag(s.all ? 'все сдали' : 'сдано ' + s.sent + ' из ' + s.need, s.all ? 'green' : 'amber') : '') + (s.c.submitted ? tag('на проверке ' + s.c.submitted, 'amber') : '') + (s.wait ? tag('не сдали ' + s.wait, 'red') : '') + '</div>' +
+    '<div class="small" style="margin-top:6px"><b>За что:</b> ' + failWhat(x) + ' · неделя ' + x.week + '</div>' +
+    '<div class="small"><b>Из-за кого:</b> ' + (cul.length ? cul.map(function (c) { return esc(c.name); }).join(', ') : '—') + '</div>' +
+    '<div class="small"><b>У кого:</b> ' + (x.whose === 'Вся команда' ? 'вся команда' : (x.reports || []).length ? (x.reports || []).length + ' чел.' : esc(x.whose || '—')) + (x.due ? ' · <b>срок</b> ' + failDue(x) : '') + '</div>' +
+    '</div>';
+}
+function failPerson(q) {
+  var rs = FAILRS[q.status] || ['', ''], h = '<div class="card v3 failperson"><div class="between"><h3 style="margin:0">' + esc(q.name) + '</h3>' + tag(rs[0] + (q.left ? ' · выбыл' : ''), rs[1]) + '</div>';
+  if (q.late) h += '<div class="small">Просрочено: по ней новая «Цена слова»</div>';
+  if (q.due) h += '<div class="small">Личный срок: ' + dt(new Date(Date.parse(q.due) - 60000).toISOString()) + '</div>';
+  if ((q.status === 'redo' || q.status === 'closed') && (q.reason || q.checker)) h += '<div class="small">' + (q.reason ? 'Причина: ' + esc(q.reason) : 'Причина не указана') + (q.checker ? ' · ' + esc(q.checker) : '') + '</div>';
+  if (q.submitted_at) h += '<div class="small">Отправлено: ' + dt(q.submitted_at) + '</div>';
+  if (q.brick) h += '<div class="small" style="margin-top:6px">С кирпичом</div>' + fileView(q.brick);
+  if (q.burpee) h += '<div class="small" style="margin-top:6px">Берпи</div>' + fileView(q.burpee);
+  if (q.status === 'submitted') h += '<div class="row" style="margin-top:10px">' + vbtn('Принял', 'chk', 'sm', 'check', ' data-id="' + q.id + '" data-x="1"') + vbtn('Есть нарушения', 'chk', 'ghost sm', '', ' data-id="' + q.id + '" data-x="0"') + '</div>';
+  return h + '</div>';
+}
+var V_fails9 = V.fails;
+V.fails = function () {
+  var f = S.f; if (!f) return V_fails9();
+  var open = null; (f.fails || []).forEach(function (x) { if (x.id === S.failId) open = x; });
+  if (!open) {
+    var h = vhead('Цена слова', 'Случаи по порядку. Нажми на карточку, чтобы увидеть всех, кто должен сдать.', f.new ? tag(f.new + ' новых', 'red') : '');
+    if (!(f.fails || []).length) return h + '<div class="card v3 empty">Пока пусто</div>';
+    return h + '<div class="grid g2">' + f.fails.map(failCard).join('') + '</div>';
+  }
+  var s = failStat(open), ord = { submitted: 0, redo: 1, due: 2, accepted: 3, closed: 4, paused: 5 }, reps = (open.reports || []).slice().sort(function (a, b) { return (ord[a.status] - ord[b.status]) || String(a.name).localeCompare(String(b.name)); });
+  return '<button class="link" data-a="failOpen" data-id="">‹ Все «Цены слова»</button>' + vhead('Цена слова' + (open.num ? ' №' + open.num : ''), failWhat(open) + ' · неделя ' + open.week, s.need ? tag(s.all ? 'все сдали' : 'сдано ' + s.sent + ' из ' + s.need, s.all ? 'green' : 'amber') : '') +
+    '<div class="card v3"><div class="small"><b>Из-за кого</b></div>' + ((open.culprits || []).map(function (c) { return '<div class="between" style="padding:4px 0"><b>' + esc(c.name) + '</b><span class="small" style="text-align:right">' + esc(c.detail || '') + '</span></div>'; }).join('') || '<div class="small">—</div>') +
+    '<div class="small" style="margin-top:8px"><b>У кого:</b> ' + esc(open.whose || '') + '</div>' + (open.due ? '<div class="small"><b>Видео сдать до:</b> ' + failDue(open) + '</div>' : '') +
+    (open.acks ? '<div class="small" style="margin-top:6px">Приняли к сведению: ' + esc(open.acks) + '</div>' : '') + (open.mine ? '' : '<div style="margin-top:10px">' + vbtn('Принял к сведению', 'ack', 'sm', '', ' data-id="' + open.id + '"') + '</div>') + '</div>' +
+    (reps.length ? vsection('Кто должен сдать · ' + reps.length, '<div class="grid g2">' + reps.map(failPerson).join('') + '</div>') : '<div class="card v3 empty" style="margin-top:12px">Видео по этому случаю не требуется</div>');
+};
+A.failOpen = function (id) { S.failId = id || null; render(); window.scrollTo(0, 0); };
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
