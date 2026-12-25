@@ -1550,7 +1550,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261225-055326', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261225-074533', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2363,6 +2363,7 @@ A.failOpen = function (id) { S.failId = id || null; render(); window.scrollTo(0,
 /* при входе на страницу «Цена слова» всегда открывается список, а не последний открытый случай */
 var A_page9f = A.page;
 A.page = function (id) { S.failId = null; return A_page9f.apply(this, arguments); };
+ERR.past_deadline = 'Срок уже прошёл. Проверьте дату и время: срок должен быть в будущем';
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
