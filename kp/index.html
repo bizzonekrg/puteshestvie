@@ -318,6 +318,10 @@ button.listline{width:100%;text-align:left;color:var(--text);font:inherit;cursor
 body.kbd .bottom{display:none}
 .failcard{cursor:pointer}.failcard.new{border-color:rgba(239,83,73,.55)}.failcard .row svg{width:18px;height:18px;flex:none;opacity:.6}.failperson .between{gap:10px;align-items:flex-start}
 .failtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.failtags .tag{flex:none}.failtags:empty{display:none}
+.wardline{align-items:center;gap:10px}.wardline .grow{cursor:pointer;min-width:0}
+.wardrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line,#2a2f3a)}
+.wardrow:first-of-type{border-top:0}.wardrow .wardname{flex:1;min-width:0}
+.wardrow select.wardsel{width:auto;max-width:55%;margin:0}
 
 </style>
 </head>
@@ -1551,7 +1555,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261226-160214', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261228-052008', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2365,6 +2369,73 @@ A.failOpen = function (id) { S.failId = id || null; render(); window.scrollTo(0,
 var A_page9f = A.page;
 A.page = function (id) { S.failId = null; return A_page9f.apply(this, arguments); };
 ERR.past_deadline = 'Срок уже прошёл. Проверьте дату и время: срок должен быть в будущем';
+
+/* ===== Подопечные: за участником закреплён ведущий старший из его малой группы ===== */
+async function loadWards() { S.wd = null; if (!lead()) return; try { S.wd = await rpc('kap_wards_state', P()); } catch (e) { S.wd = null; } }
+var L_day_w = L.day; L.day = async function () { await L_day_w(); await loadWards(); }; L.rits = L.day;
+var L_review_w = L.review; L.review = async function () { await L_review_w(); await loadWards(); };
+var L_groups_w = L.groups; L.groups = async function () { await L_groups_w(); await loadWards(); };
+function wardN(w) { return (w.dz || 0) + (w.cs || 0) + (w.inv || 0) + (w.goal || 0); }
+function wardLine(w) {
+  var a = [], m = [];
+  if (w.dz) a.push('Домашнее задание: ' + w.dz); if (w.cs) a.push('Цена слова: ' + w.cs); if (w.inv) a.push('Вовлечение: ' + w.inv); if (w.goal) a.push('Цель: ' + w.goal);
+  if (w.no_morning && w.no_evening) m.push('ритуалы вчера'); else if (w.no_morning) m.push('утренний ритуал вчера'); else if (w.no_evening) m.push('вечерний ритуал вчера');
+  if (w.cs_due) m.push('Цена слова: ' + w.cs_due); if (w.dz_miss) m.push('задание после срока: ' + w.dz_miss); if (w.back) m.push('доработка задания: ' + w.back);
+  return (a.length ? '<p class="small">Проверить · ' + a.join(' · ') + '</p>' : '') + (m.length ? '<p class="small warm">Не сдано · ' + m.join(' · ') + '</p>' : '') + (!a.length && !m.length ? '<p class="small pos">Всё проверено и сдано</p>' : '');
+}
+function wardsBlock() {
+  var d = S.wd; if (!d) return '';
+  var ws = d.wards || [], n = 0, h = ''; ws.forEach(function (w) { n += wardN(w); });
+  if (ws.length) h += vsection('Мои подопечные · ' + ws.length, '<div class="card v3">' + ws.map(function (w) {
+    return '<div class="listline wardline"><div class="avatar">' + ini(w.name) + '</div><div class="grow" data-a="openMember" data-id="' + w.user_id + '" role="button" tabindex="0"><h3>' + esc(w.name) + '</h3>' + wardLine(w) + '</div>' + (wardN(w) ? vbtn('Проверить', 'wardCheck', 'sm') : '') + '</div>'; }).join('') + '</div>', tag(n ? 'проверить: ' + n : 'всё проверено', n ? 'red' : 'green'));
+  if (d.can_edit && d.free) h += '<button class="card v3 clickcard" data-a="page" data-id="groups" style="margin-top:12px;text-align:left"><h3>Без ведущего старшего: ' + d.free + '</h3><p class="small">Закрепить участников за старшими можно в разделе «Малые группы».</p></button>';
+  return h;
+}
+var V_day_w = V.day;
+V.day = function () {
+  var h = V_day_w(), b = lead() && S.day && !S.day.is_member ? wardsBlock() : ''; if (!b) return h;
+  var k = h.indexOf('<div class="section"><div class="sectionhead"><h2>Что происходит сегодня');
+  return k < 0 ? h + b : h.slice(0, k) + b + h.slice(k);
+};
+A.wardCheck = function () { S.wardOnly = true; return A.page('review'); };
+A.wardMode = function (id) { S.wardOnly = id === 'mine'; render(); };
+var V_review_w = V.review;
+V.review = function () {
+  var d = S.wd, ws = (d && d.wards) || [];
+  if (!ws.length) return V_review_w();
+  var ids = {}, nm = {}, n = 0; ws.forEach(function (w) { ids[w.user_id] = 1; nm[w.name] = 1; n += wardN(w); });
+  var sw = '<div class="row wardsw" style="gap:8px;margin:0 0 14px;flex-wrap:wrap">' + vbtn('Мои подопечные · ' + n, 'wardMode', (S.wardOnly ? '' : 'secondary ') + 'sm', '', ' data-id="mine"') + vbtn('Все участники', 'wardMode', (S.wardOnly ? 'secondary ' : '') + 'sm', '', ' data-id="all"') + '</div>';
+  var h;
+  if (S.wardOnly) {
+    var mine = function (x) { return x.user_id ? !!ids[x.user_id] : !!(nm[x.name] || nm[x.by]); };
+    var rv = S.rv, iv = S.inv, gl = S.gl;
+    try {
+      if (rv) S.rv = Object.assign({}, rv, { queue: (rv.queue || []).filter(mine), done: (rv.done || []).filter(mine), back: (rv.back || []).filter(mine) });
+      if (iv && iv.queue) S.inv = Object.assign({}, iv, { queue: iv.queue.filter(function (v) { return v.user_id ? !!ids[v.user_id] : !!nm[v.by]; }) });
+      if (gl && gl.queue) S.gl = Object.assign({}, gl, { queue: gl.queue.filter(function (g) { return g.user_id ? !!ids[g.user_id] : !!nm[g.name]; }) });
+      h = V_review_w();
+    } finally { S.rv = rv; S.inv = iv; S.gl = gl; }
+    sw += '<p class="small muted" style="margin:-6px 0 14px">Показаны только работы ваших подопечных. Счётчики сверху и «Цена слова» считаются по всем участникам.</p>';
+  } else h = V_review_w();
+  var k = h.indexOf('<div class="section">');
+  return k < 0 ? sw + h : h.slice(0, k) + sw + h.slice(k);
+};
+var V_groups_w = V.groups;
+V.groups = function () {
+  var h = V_groups_w(), d = S.wd; if (!d || !lead() || !(d.groups || []).length) return h;
+  var b = '<h2>Кто из старших ведёт участника</h2>' + (d.can_edit ? '<p class="small muted" style="margin:0 0 10px">Выберите старшего напротив участника, сохраняется сразу. Выбирать можно из старших его малой группы.</p>' : '<p class="small muted" style="margin:0 0 10px">Закрепляют кураторы и организатор.</p>');
+  d.groups.forEach(function (g) {
+    var sn = {}; g.staff.forEach(function (s) { sn[s.id] = s.name; });
+    b += '<div class="card"><div class="b">' + esc(g.title) + '</div>' + (!g.staff.length ? '<div class="small muted" style="margin-top:6px">В группе нет старших. Сначала назначьте старших группы.</div>' : (g.members.map(function (m) {
+      return '<div class="wardrow"><span class="wardname">' + esc(m.name) + '</span>' + (d.can_edit ? '<select class="wardsel" data-u="' + m.id + '" aria-label="Ведущий старший: ' + esc(m.name) + '"><option value="">не закреплён</option>' + g.staff.map(function (s) { return '<option value="' + s.id + '"' + (m.mentor === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' : '<span class="small' + (m.mentor ? '' : ' warm') + '">' + (m.mentor ? esc(sn[m.mentor] || '') : 'не закреплён') + '</span>') + '</div>'; }).join('') || '<div class="small muted" style="margin-top:6px">В группе пока нет участников.</div>')) + '</div>';
+  });
+  return h + b;
+};
+document.addEventListener('change', function (ev) {
+  var t = ev.target; if (!t.classList || !t.classList.contains('wardsel')) return;
+  run(async function () { await rpc('kap_mentor_set', P({ p_user: t.getAttribute('data-u'), p_mentor: t.value || null })); await loadWards(); S.info = 'Сохранено'; });
+});
+ERR.bad_mentor = 'Этот старший не ведёт малую группу участника. Выберите старшего из его группы';
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
