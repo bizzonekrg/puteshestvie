@@ -322,6 +322,7 @@ body.kbd .bottom{display:none}
 .wardrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line,#2a2f3a)}
 .wardrow:first-of-type{border-top:0}.wardrow .wardname{flex:1;min-width:0}
 .wardrow select.wardsel{width:auto;max-width:55%;margin:0}
+.top,.mobile-sub,.bottom,.overlay,.toast{translate:0 var(--vvoff,0px)}
 
 </style>
 </head>
@@ -1555,7 +1556,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261228-052329', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261228-053034', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2436,6 +2437,25 @@ document.addEventListener('change', function (ev) {
   run(async function () { await rpc('kap_mentor_set', P({ p_user: t.getAttribute('data-u'), p_mentor: t.value || null })); await loadWards(); S.info = 'Сохранено'; });
 });
 ERR.bad_mentor = 'Этот старший не ведёт малую группу участника. Выберите старшего из его группы';
+
+/* iPhone: видимая область иногда остаётся сдвинутой вниз относительно страницы (после клавиатуры или возврата в приложение).
+   Тогда шапка уезжает за верх экрана, а нижняя панель встаёт посреди экрана. Сдвиг измеряется и компенсируется. */
+(function () {
+  var vv = window.visualViewport, cur = -1, raf = 0; if (!vv) return;
+  function typing() { var t = document.activeElement; return !!(t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !/^(checkbox|radio|file|button|submit|range)$/i.test(t.type || '')))); }
+  function fix() {
+    raf = 0;
+    var off = (!typing() && Math.abs((vv.scale || 1) - 1) < 0.01) ? Math.round(vv.offsetTop || 0) : 0;
+    if (off < 2) off = 0;
+    if (off === cur) return;
+    cur = off; document.documentElement.style.setProperty('--vvoff', off + 'px');
+  }
+  function later() { if (!raf) raf = requestAnimationFrame(fix); }
+  vv.addEventListener('scroll', later); vv.addEventListener('resize', later);
+  window.addEventListener('scroll', later, { passive: true }); window.addEventListener('pageshow', later);
+  document.addEventListener('visibilitychange', later); document.addEventListener('focusout', function () { setTimeout(fix, 300); });
+  setInterval(fix, 1000);
+})();
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
