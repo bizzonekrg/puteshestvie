@@ -1555,7 +1555,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261228-052008', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261228-052329', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2423,11 +2423,11 @@ V.review = function () {
 var V_groups_w = V.groups;
 V.groups = function () {
   var h = V_groups_w(), d = S.wd; if (!d || !lead() || !(d.groups || []).length) return h;
-  var b = '<h2>Кто из старших ведёт участника</h2>' + (d.can_edit ? '<p class="small muted" style="margin:0 0 10px">Выберите старшего напротив участника, сохраняется сразу. Выбирать можно из старших его малой группы.</p>' : '<p class="small muted" style="margin:0 0 10px">Закрепляют кураторы и организатор.</p>');
+  var b = '<h2>Кто из старших ведёт участника</h2>' + '<p class="small muted" style="margin:0 0 10px">Выберите старшего напротив участника, сохраняется сразу. Кураторы и организатор закрепляют в любой группе, капитаны капитанов — в своей.</p>';
   d.groups.forEach(function (g) {
-    var sn = {}; g.staff.forEach(function (s) { sn[s.id] = s.name; });
+    var sn = {}; g.staff.forEach(function (s) { sn[s.id] = s.name; }); var ed = g.edit != null ? g.edit : d.can_edit;
     b += '<div class="card"><div class="b">' + esc(g.title) + '</div>' + (!g.staff.length ? '<div class="small muted" style="margin-top:6px">В группе нет старших. Сначала назначьте старших группы.</div>' : (g.members.map(function (m) {
-      return '<div class="wardrow"><span class="wardname">' + esc(m.name) + '</span>' + (d.can_edit ? '<select class="wardsel" data-u="' + m.id + '" aria-label="Ведущий старший: ' + esc(m.name) + '"><option value="">не закреплён</option>' + g.staff.map(function (s) { return '<option value="' + s.id + '"' + (m.mentor === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' : '<span class="small' + (m.mentor ? '' : ' warm') + '">' + (m.mentor ? esc(sn[m.mentor] || '') : 'не закреплён') + '</span>') + '</div>'; }).join('') || '<div class="small muted" style="margin-top:6px">В группе пока нет участников.</div>')) + '</div>';
+      return '<div class="wardrow"><span class="wardname">' + esc(m.name) + '</span>' + (ed ? '<select class="wardsel" data-u="' + m.id + '" aria-label="Ведущий старший: ' + esc(m.name) + '"><option value="">не закреплён</option>' + g.staff.map(function (s) { return '<option value="' + s.id + '"' + (m.mentor === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select>' : '<span class="small' + (m.mentor ? '' : ' warm') + '">' + (m.mentor ? esc(sn[m.mentor] || '') : 'не закреплён') + '</span>') + '</div>'; }).join('') || '<div class="small muted" style="margin-top:6px">В группе пока нет участников.</div>')) + '</div>';
   });
   return h + b;
 };
