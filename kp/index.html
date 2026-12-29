@@ -1556,7 +1556,7 @@ async function v3boot() {
 }
 
 /* ---- обновление установленного приложения: сверка версии с сервером ---- */
-var BUILD = '20261228-053034', UPD = { latest: null, at: 0, timer: null };
+var BUILD = '20261229-122916', UPD = { latest: null, at: 0, timer: null };
 function updOn() { return BUILD.indexOf('__') !== 0 && typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:/.test(location.protocol); }
 function updBusy() {
   if (S.busy || S.modal) return true;
@@ -2416,8 +2416,10 @@ V.review = function () {
       if (gl && gl.queue) S.gl = Object.assign({}, gl, { queue: gl.queue.filter(function (g) { return g.user_id ? !!ids[g.user_id] : !!nm[g.name]; }) });
       h = V_review_w();
     } finally { S.rv = rv; S.inv = iv; S.gl = gl; }
-    sw += '<p class="small muted" style="margin:-6px 0 14px">Показаны только работы ваших подопечных. Счётчики сверху и «Цена слова» считаются по всем участникам.</p>';
+    sw += '<p class="small muted" style="margin:-6px 0 14px">Показаны только работы ваших подопечных. Счётчики считаются по всем участникам.</p>';
   } else h = V_review_w();
+  var cl = (d.cs_list || []);
+  if (S.wardOnly && cl.length) sw += vsection('Цена слова моих подопечных', '<div class="card v3">' + cl.map(function (c) { return '<div class="item wrap"><div class="iwrap">' + I('shield') + '</div><div class="spacer"><h3>' + esc(c.name) + '</h3><div class="small">Цена слова' + (c.num ? ' №' + c.num : '') + ' · видео отправлено ' + dt(c.at) + '</div></div>' + vbtn('Открыть', 'wardFail', 'sm', '', ' data-id="' + c.fail + '"') + '</div>'; }).join('') + '</div>', tag(String(cl.length), 'red'));
   var k = h.indexOf('<div class="section">');
   return k < 0 ? sw + h : h.slice(0, k) + sw + h.slice(k);
 };
@@ -2456,6 +2458,8 @@ ERR.bad_mentor = 'Этот старший не ведёт малую групп�
   document.addEventListener('visibilitychange', later); document.addEventListener('focusout', function () { setTimeout(fix, 300); });
   setInterval(fix, 1000);
 })();
+
+A.wardFail = function (id) { return Promise.resolve(A.page('cs')).then(function () { S.failId = id; render(); window.scrollTo(0, 0); }); };
 
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && S.view === 'login') A.login(); });
 setInterval(tick, 1000);
